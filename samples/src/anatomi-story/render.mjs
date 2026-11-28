@@ -11,7 +11,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
 page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
-await page.goto(`http://localhost:${server.address().port}/index.html`);
+await page.goto(`http://localhost:${server.address().port}/${process.env.PAGE || 'index.html'}`);
 await page.waitForFunction(() => window.ready === true, null, { timeout: 180000 });
 const [mode, a, b] = process.argv.slice(2);
 const shot = (type) => page.screenshot({ type, ...(type === 'jpeg' ? { quality: 95 } : {}) });
@@ -20,12 +20,13 @@ if (mode === 'stills') {
   for (const t of a.split(',').map(Number)) { const t0 = Date.now(); await page.evaluate(t => renderAt(t), t); fs.writeFileSync(path.join(b, `t_${t.toFixed(2)}.png`), await shot('png')); console.log('still', t, Date.now() - t0, 'ms'); }
 } else {
   const fps = 30, dur = await page.evaluate(() => window.DURATION), n = Math.round(dur * fps);
+  const f0 = +(b || 0), f1 = Math.min(n, +(process.argv[5] || n));
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', a], { stdio: ['pipe', 'inherit', 'inherit'] });
   const T0 = Date.now();
-  for (let f = 0; f < n; f++) {
+  for (let f = f0; f < f1; f++) {
     await page.evaluate(t => renderAt(t), f / fps);
     const buf = await shot('png'); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-    if (f % 30 === 0) console.log(`frame ${f}/${n} ${((Date.now() - T0) / (f + 1)).toFixed(0)} ms/frame`);
+    if (f % 30 === 0) console.log(`frame ${f}/${f1} ${((Date.now() - T0) / (f - f0 + 1)).toFixed(0)} ms/frame`);
   }
   ff.stdin.end(); await new Promise(r => ff.on('close', r));
 }

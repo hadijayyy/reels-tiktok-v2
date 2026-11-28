@@ -48,7 +48,20 @@ Catatan: BodyParts3D tidak punya otot perut lurus (rectus abdominis), jadi lapis
 
 Atribusi model: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. (Kredit ini juga tampil kecil di video.)
 
-## Storytelling anatomi 3D: "Perjalanan Satu Napas" (engine)
+## Storytelling anatomi 3D: "Perjalanan Satu Napas"
+
+| File | Durasi | Isi |
+|---|---|---|
+| `anatomi-story.perjalanan-satu-napas.mp4` | 59,6 s | Oksi si molekul oksigen: hidung → paru-paru → darah → jantung → otak & otot kaki → kembali sebagai CO₂ dan keluar lewat hidung. Narasi bahasa Indonesia (edge-tts, suara Ardi), caption per kata, angka fakta, musik + SFX sintetis |
+
+Fakta di narasi: ±20.000 napas per hari, ±480 juta alveoli, ±100.000 km pembuluh darah, otak ±2% berat badan tapi memakai ±20% oksigen, darah keliling tubuh dalam ±1 menit.
+
+Render ulang (dari `src/anatomi-story/`):
+1. `python3 scripts/vo_id.py ardi/script.json ardi/audio id-ID-ArdiNeural +12% +3Hz` → `vo.wav` + timing per kata.
+2. `python3 scripts/story_audio2.py ardi/audio/vo.wav ardi/mix.wav ardi/audio_cfg.json` → `ardi/mix.wav` (musik, detak jantung, whoosh, riser, dentuman, VO di atasnya).
+3. `PAGE=ardi.html node render.mjs video ardi/silent.mp4 [f0] [f1]` (bisa dipecah jadi beberapa proses), lalu gabung dengan `mix.wav` + `loudnorm=I=-14`.
+
+### Engine
 
 Source di `src/anatomi-story/`: seluruh tubuh dari BodyParts3D (kulit transparan, kerangka, otak, jantung, paru-paru, arteri, vena, otot kaki), "Oksi" si molekul oksigen yang bergerak di jalur anatomi asli (hidung → batang tenggorok → paru-paru → jantung → aorta → karotis → otak), caption per kata, label organ, dan gelombang cahaya dari jantung ke seluruh arteri.
 
