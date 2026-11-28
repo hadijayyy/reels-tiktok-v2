@@ -31,3 +31,19 @@ Catatan:
 | `animate` | `animate-emil.mp4` | 13,6 s |
 
 Skill ini menghasilkan kode animasi UI, bukan video. Video ini demo UI (daftar tugas) yang animasinya mengikuti tabel skill tersebut: stagger 50 ms, tombol press 0,97, toast keluar lewat jalan masuknya, dropdown 180 ms dari tombolnya, modal 250 ms dari skala 0,96, hold-to-confirm 2 s linear, dan shortcut keyboard tanpa animasi. Kurva: `cubic-bezier(0.23, 1, 0.32, 1)` (ease-out), `cubic-bezier(0.77, 0, 0.175, 1)` (ease-in-out), `cubic-bezier(0.32, 0.72, 0, 1)` (drawer).
+
+## Custom: `/breakdown` anatomi torso
+
+| File | Durasi | Isi |
+|---|---|---|
+| `breakdown.torso-anatomi.mp4` | 10,5 s | Torso manusia diurai 6 lapisan: otot dada, tulang rusuk, jantung, paru-paru, organ perut, tulang belakang |
+
+Gaya `/breakdown` (latar gelap, label bernomor di kanan) dengan model anatomi asli. Source di `src/breakdown-torso/`:
+- `scripts/anat_build.py`: menggabungkan, memotong dan menyederhanakan mesh BodyParts3D per organ jadi GLB.
+- `scripts/anat_lungs.py`: memisahkan pohon bronkus, arteri dan vena pulmonalis.
+- `scripts/anat_lungvol.py`: BodyParts3D tidak punya permukaan paru-paru, jadi bentuknya dibuat dari rongga di dalam tulang rusuk (convex hull) dikurangi jantung, pembuluh besar, tulang belakang dan kubah organ perut.
+- `index.html` + `render.mjs`: scene three.js dan perender frame-per-frame (Playwright + ffmpeg). Sebelum render, buat symlink `three` dan `node_modules` ke `kit/node_modules/three` dan `kit/node_modules` milik repo animation-skills, lalu jalankan `node render.mjs video out.mp4`.
+
+Catatan: BodyParts3D tidak punya otot perut lurus (rectus abdominis), jadi lapisan otot berisi pectoralis mayor, serratus anterior dan oblique eksternal.
+
+Atribusi model: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. (Kredit ini juga tampil kecil di video.)
