@@ -47,3 +47,15 @@ Gaya `/breakdown` (latar gelap, label bernomor di kanan) dengan model anatomi as
 Catatan: BodyParts3D tidak punya otot perut lurus (rectus abdominis), jadi lapisan otot berisi pectoralis mayor, serratus anterior dan oblique eksternal.
 
 Atribusi model: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. (Kredit ini juga tampil kecil di video.)
+
+## Storytelling anatomi 3D: "Perjalanan Satu Napas" (engine)
+
+Source di `src/anatomi-story/`: seluruh tubuh dari BodyParts3D (kulit transparan, kerangka, otak, jantung, paru-paru, arteri, vena, otot kaki), "Oksi" si molekul oksigen yang bergerak di jalur anatomi asli (hidung → batang tenggorok → paru-paru → jantung → aorta → karotis → otak), caption per kata, label organ, dan gelombang cahaya dari jantung ke seluruh arteri.
+
+- `scripts/body_build.py`: mesh seluruh tubuh + titik jalur (`models/points.json`).
+- `scripts/transcribe.py`: timing per kata dari voice over apa pun (faster-whisper, bahasa Indonesia).
+- `scripts/vo_id.py`: voice over bahasa Indonesia (edge-tts, suara Ardi/Gadis) dengan timing per kata.
+- `scripts/story_audio.py`: drone, detak jantung, desir napas, riser, dentuman, di-mix di bawah suara.
+- `index.html` + `render.mjs`: scene dan perender frame-per-frame.
+
+Versi tes (`anatomi-story.tes-vo.mp4`, 17,6 s) memakai klip audio pihak ketiga, jadi file videonya tidak di-commit ke repo.
