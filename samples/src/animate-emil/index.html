@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>animate demo</title>
+<style>
+@font-face { font-family: Inter; font-weight: 500; src: url(fonts/inter-500-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(fonts/inter-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(fonts/inter-700-normal.woff2); }
+@font-face { font-family: InterTight; font-weight: 800; src: url(fonts/inter-tight-latin-800-normal.woff2); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #efeeea; font-family: Inter, sans-serif; color: #17171a; }
+.abs { position: absolute; }
+#kicker { left: 120px; top: 236px; font-size: 30px; font-weight: 600; color: #8a8985; letter-spacing: .02em; }
+#kicker b { color: #17171a; }
+#card { left: 120px; top: 300px; width: 840px; height: 990px; background: #fff; border-radius: 48px; overflow: hidden;
+        box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 24px 60px -30px rgba(0,0,0,.25); }
+#title { left: 56px; top: 64px; font-family: InterTight; font-weight: 800; font-size: 60px; letter-spacing: -.02em; }
+#date { left: 58px; top: 140px; font-size: 28px; font-weight: 500; color: #9a9994; }
+#sort { right: 48px; top: 70px; height: 72px; padding: 0 28px; border-radius: 36px; background: #f2f1ee; font-size: 28px; font-weight: 600;
+        display: flex; align-items: center; gap: 12px; transform-origin: center; }
+#sort svg { width: 22px; height: 22px; }
+.row { left: 40px; width: 760px; height: 112px; border-radius: 28px; display: flex; align-items: center; gap: 28px; padding: 0 28px; font-size: 34px; font-weight: 600; }
+.row .dot { width: 44px; height: 44px; border-radius: 50%; border: 4px solid #d3d2cd; flex: none; }
+.row .dot.done { background: #17171a; border-color: #17171a; }
+.row .tag { margin-left: auto; font-size: 24px; font-weight: 600; color: #8a8985; background: #f2f1ee; padding: 8px 18px; border-radius: 20px; }
+.row.sel { background: #fbf3f1; }
+#save, #del { top: 812px; height: 112px; border-radius: 56px; font-size: 34px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+#save { left: 40px; width: 470px; background: #17171a; color: #fff; }
+#del { left: 530px; width: 270px; background: #fff; color: #d6452f; border: 4px solid #f1cfc8; }
+#toast { left: 40px; top: 790px; width: 760px; height: 140px; border-radius: 36px; background: #17171a; color: #fff;
+         display: flex; align-items: center; gap: 24px; padding: 0 36px; font-size: 32px; font-weight: 600; }
+#toast .ok { width: 56px; height: 56px; border-radius: 50%; background: #3ec47a; display: flex; align-items: center; justify-content: center; flex: none; }
+#menu { right: 48px; top: 158px; width: 380px; padding: 14px; border-radius: 32px; background: #fff;
+        box-shadow: 0 0 0 2px #ecebe7, 0 30px 60px -20px rgba(0,0,0,.28); transform-origin: top right; }
+#menu div { height: 84px; border-radius: 20px; display: flex; align-items: center; padding: 0 24px; font-size: 30px; font-weight: 600; color: #3a3a3e; }
+#menu div.hi { background: #f2f1ee; color: #17171a; }
+#backdrop { left: 0; top: 0; width: 840px; height: 990px; background: rgba(23,23,26,.38); }
+#modal { left: 70px; top: 290px; width: 700px; height: 410px; border-radius: 44px; background: #fff; padding: 56px 52px; transform-origin: center;
+         box-shadow: 0 40px 80px -30px rgba(0,0,0,.4); }
+#modal h3 { font-family: InterTight; font-weight: 800; font-size: 46px; letter-spacing: -.01em; }
+#modal p { margin-top: 18px; font-size: 30px; font-weight: 500; color: #77766f; line-height: 1.35; }
+#hold { left: 52px; top: 270px; width: 596px; height: 96px; border-radius: 48px; background: #fbe9e5; overflow: hidden; }
+#hold .fill { position: absolute; inset: 0; background: #d6452f; transform-origin: left center; }
+#hold span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: #d6452f; }
+#hold span.w { color: #fff; }
+#palette { left: 70px; top: 230px; width: 700px; border-radius: 36px; background: #17171a; color: #fff; padding: 28px; }
+#palette .in { height: 80px; border-radius: 22px; background: #2a2a2f; display: flex; align-items: center; padding: 0 26px; font-size: 30px; color: #9d9da4; }
+#palette .it { height: 76px; display: flex; align-items: center; padding: 0 26px; font-size: 30px; font-weight: 600; margin-top: 8px; border-radius: 20px; }
+#palette .it.hi { background: #2a2a2f; }
+#kbd { left: 290px; top: 712px; display: flex; gap: 14px; }
+#kbd div { min-width: 84px; height: 84px; padding: 0 20px; border-radius: 20px; background: #fff; border: 3px solid #d9d8d3; box-shadow: 0 5px 0 #d9d8d3;
+           display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; }
+#touch { left: 0; top: 0; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: rgba(23,23,26,.16); border: 4px solid rgba(23,23,26,.45); }
+#cap { left: 120px; top: 1330px; width: 840px; }
+.cap { position: absolute; left: 0; top: 0; width: 840px; }
+.cap .n { font-size: 28px; font-weight: 700; color: #d6452f; letter-spacing: .06em; text-transform: uppercase; }
+.cap .t { margin-top: 14px; font-family: InterTight; font-weight: 800; font-size: 50px; line-height: 1.12; letter-spacing: -.015em; }
+.cap .t i { font-style: normal; color: #8a8985; }
+</style>
+</head>
+<body>
+<div id="kicker" class="abs"><b>/animate</b> · aturan motion Emil Kowalski</div>
+
+<div id="card" class="abs">
+  <div id="title" class="abs">Tugas hari ini</div>
+  <div id="date" class="abs">Sabtu, 28 November</div>
+  <div id="sort" class="abs"><span id="sortLabel">Urutkan</span>
+    <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="#17171a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="row abs" id="r0"><div class="dot done"></div>Edit reel bajak laut<div class="tag">Video</div></div>
+  <div class="row abs" id="r1"><div class="dot"></div>Tulis caption<div class="tag">Teks</div></div>
+  <div class="row abs" id="r2"><div class="dot"></div>Balas komentar<div class="tag">Komunitas</div></div>
+  <div class="row abs" id="r3"><div class="dot"></div>Upload jam 19.00<div class="tag">Jadwal</div></div>
+  <div class="row abs" id="r4"><div class="dot"></div>Cek insight minggu ini<div class="tag">Data</div></div>
+  <div id="save" class="abs">Simpan</div>
+  <div id="del" class="abs">Hapus</div>
+  <div id="toast" class="abs"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Perubahan tersimpan</div>
+  <div id="menu" class="abs"><div id="m0">Prioritas</div><div id="m1">Terbaru</div><div id="m2">Deadline</div></div>
+  <div id="kbd" class="abs"><div>Ctrl</div><div>K</div></div>
+  <div id="palette" class="abs"><div class="in">Cari perintah…</div><div class="it hi">Tugas baru</div><div class="it">Buka kalender</div><div class="it">Pengaturan</div></div>
+  <div id="backdrop" class="abs"></div>
+  <div id="modal" class="abs">
+    <h3>Hapus tugas ini?</h3>
+    <p>“Balas komentar” akan hilang dari daftar hari ini.</p>
+    <div id="hold" class="abs"><div class="fill" id="fill"></div><span>Tahan untuk hapus</span><span class="w" id="holdW">Tahan untuk hapus</span></div>
+  </div>
+</div>
+<div id="touch" class="abs"></div>
+
+<div id="cap" class="abs">
+  <div class="cap" id="c0"><div class="n">01 · Stagger</div><div class="t">List masuk bergantian, <i>jeda 50 ms tiap baris</i></div></div>
+  <div class="cap" id="c1"><div class="n">02 · Feedback</div><div class="t">Tombol mengecil ke 0,97. <i>Toast keluar lewat jalan masuknya.</i></div></div>
+  <div class="cap" id="c2"><div class="n">03 · Dropdown</div><div class="t">180 ms, ease-out, <i>tumbuh dari tombolnya</i></div></div>
+  <div class="cap" id="c3"><div class="n">04 · Modal</div><div class="t">250 ms, mulai dari skala 0,96, <i>tetap di tengah</i></div></div>
+  <div class="cap" id="c4"><div class="n">05 · Tahan untuk konfirmasi</div><div class="t">Isi 2 detik linear, <i>respons sistem 200 ms</i></div></div>
+  <div class="cap" id="c5"><div class="n">06 · Shortcut keyboard</div><div class="t">Dipakai 100+ kali sehari? <i>Tanpa animasi sama sekali.</i></div></div>
+</div>
+
+<script>
+// cubic-bezier solver (same maths as CSS)
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e / d; }
+    let lo = 0, hi = 1; for (let i = 0; i < 30 && Math.abs(sx(t) - x) > 1e-6; i++) { if (sx(t) < x) lo = t; else hi = t; t = (lo + hi) / 2; }
+    return sy(t);
+  };
+}
+// the skill's tables
+const OUT = bezier(0.23, 1, 0.32, 1);        // --ease-out: enter / exit
+const INOUT = bezier(0.77, 0, 0.175, 1);     // --ease-in-out: on-screen movement
+const DRAWER = bezier(0.32, 0.72, 0, 1);     // --ease-drawer
+const LIN = x => Math.min(1, Math.max(0, x));
+const p = (t, start, dur, ease = OUT) => ease(LIN((t - start) / dur));
+const mix = (a, b, k) => a + (b - a) * k;
+const $ = id => document.getElementById(id);
+const set = (id, o, tr) => { const e = $(id); e.style.opacity = o; e.style.transform = tr || 'none'; e.style.visibility = o <= 0.001 ? 'hidden' : 'visible'; };
+
+const ROW_Y = [214, 334, 454, 574, 694];
+// touch path: [time, x, y]  (page coordinates); movement uses ease-in-out
+const CARD = { x: 120, y: 300 };
+const TP = {
+  save: [120 + 40 + 235, 300 + 812 + 56], sort: [960 - 48 - 100, 300 + 106], opt: [960 - 48 - 190, 300 + 158 + 14 + 84 + 42],
+  del: [120 + 530 + 135, 300 + 812 + 56], hold: [120 + 70 + 52 + 298, 300 + 290 + 270 + 48], rest: [560, 1262],
+};
+const MOVES = [[0.9, 'rest', 'rest'], [1.0, 'rest', 'save'], [3.5, 'save', 'sort'], [4.75, 'sort', 'opt'], [5.75, 'opt', 'del'], [7.2, 'del', 'hold'], [10.3, 'hold', 'rest']];
+const MOVE_DUR = 0.55;
+const TAPS = [1.65, 4.3, 5.3, 6.4];   // quick taps
+const DURATION = 13.6;
+
+function touchAt(t) {
+  let pos = TP.rest;
+  for (const [s, a, b] of MOVES) if (t >= s) { const k = p(t, s, MOVE_DUR, INOUT); pos = [mix(TP[a][0], TP[b][0], k), mix(TP[a][1], TP[b][1], k)]; }
+  let sc = 1;
+  for (const s of TAPS) { if (t >= s - 0.02 && t < s + 0.4) sc = t < s + 0.12 ? mix(1, 0.8, p(t, s, 0.12)) : mix(0.8, 1, p(t, s + 0.12, 0.2)); }
+  if (t >= 8.0 && t < 10.0) sc = mix(1, 0.8, p(t, 8.0, 0.12));
+  if (t >= 10.0 && t < 10.4) sc = mix(0.8, 1, p(t, 10.0, 0.2));
+  const o = t < 0.9 ? 0 : Math.min(p(t, 0.9, 0.25), 1 - p(t, 10.35, 0.25));
+  set('touch', o, `translate(${pos[0]}px, ${pos[1]}px) scale(${sc})`);
+}
+
+function press(t, at, down = 0.12, up = 0.16) {      // button press 0.97, 100-160 ms
+  if (t < at || t > at + down + up + 0.05) return 1;
+  return t < at + down ? mix(1, 0.97, p(t, at, down)) : mix(0.97, 1, p(t, at + down, up));
+}
+
+window.renderAt = function (t) {
+  // header fades, rows stagger 50 ms (300 ms each, translateY 16px -> 0)
+  set('title', p(t, 0, 0.3), `translateY(${mix(10, 0, p(t, 0, 0.3))}px)`);
+  set('date', p(t, 0.05, 0.3), `translateY(${mix(10, 0, p(t, 0.05, 0.3))}px)`);
+  set('kicker', p(t, 0, 0.3));
+  set('sort', p(t, 0.1, 0.3), `scale(${press(t, 4.3)})`);
+  // delete of row 2 at 10.0: exits (scale .97 + fade, 200 ms) then rows below slide up (ease-in-out 300 ms)
+  const gone = p(t, 10.05, 0.2), slide = p(t, 10.2, 0.3, INOUT);
+  for (let i = 0; i < 5; i++) {
+    const s = 0.2 + i * 0.05, k = p(t, s, 0.3);
+    let y = ROW_Y[i] + mix(16, 0, k), o = k, sc = 1;
+    if (i === 2) { o *= 1 - gone; sc = mix(1, 0.97, gone); }
+    if (i > 2) y -= 120 * slide;
+    const r = $('r' + i); r.style.top = y + 'px';
+    r.classList.toggle('sel', i === 2 && t >= 6.4 && t < 10.05);
+    set('r' + i, o, `scale(${sc})`);
+  }
+  set('save', p(t, 0.45, 0.3), `scale(${press(t, 1.65)})`);
+  set('del', p(t, 0.5, 0.3), `scale(${press(t, 6.4)})`);
+
+  // toast: enters from below (400 ms drawer curve), leaves the same way (300 ms ease-out)
+  let ty = 160;
+  if (t >= 1.8) ty = mix(160, 0, p(t, 1.8, 0.4, DRAWER));
+  if (t >= 3.2) ty = mix(0, 160, p(t, 3.2, 0.3));
+  set('toast', t >= 1.8 && t < 3.55 ? 1 : 0, `translateY(${ty}%)`);
+
+  // dropdown: 180 ms open from the trigger (scale .95 + fade), 150 ms close
+  let mo = 0, ms = 0.95;
+  if (t >= 4.35 && t < 5.4) { const k = p(t, 4.35, 0.18); mo = k; ms = mix(0.95, 1, k); }
+  if (t >= 5.4) { const k = p(t, 5.4, 0.15); mo = 1 - k; ms = mix(1, 0.95, k); }
+  set('menu', mo, `scale(${ms})`);
+  ['m0', 'm1', 'm2'].forEach((m, i) => $(m).classList.toggle('hi', i === 1 && t >= 5.25));
+  $('sortLabel').textContent = t >= 5.45 ? 'Terbaru' : 'Urutkan';
+
+  // modal: 250 ms, centred, scale .96 -> 1; exit 200 ms
+  let bo = 0, mdo = 0, mds = 0.96;
+  if (t >= 6.5 && t < 10.0) { const k = p(t, 6.5, 0.25); bo = k; mdo = k; mds = mix(0.96, 1, k); }
+  if (t >= 10.0) { const k = p(t, 10.0, 0.2); bo = 1 - k; mdo = 1 - k; mds = mix(1, 0.96, k); }
+  set('backdrop', bo); set('modal', mdo, `scale(${mds})`);
+  // hold-to-confirm: 2 s linear fill while held, released at 10.0
+  const f = t < 8.0 ? 0 : t < 10.0 ? (t - 8.0) / 2.0 : 1;
+  $('fill').style.transform = `scaleX(${f})`;
+  $('holdW').style.clipPath = `inset(0 ${100 - f * 100}% 0 0)`;
+
+  // keyboard shortcut: the palette toggles instantly, no animation
+  const kb = t >= 10.8 && t < 13.1;
+  set('kbd', kb ? 1 : 0);
+  const keyDown = (t >= 11.3 && t < 11.45) || (t >= 12.3 && t < 12.45);
+  document.querySelectorAll('#kbd div').forEach(d => { d.style.transform = keyDown ? 'translateY(4px)' : 'none'; d.style.boxShadow = keyDown ? '0 1px 0 #d9d8d3' : '0 5px 0 #d9d8d3'; });
+  set('palette', t >= 11.3 && t < 12.3 ? 1 : 0);
+
+  // captions: crossfade 200 ms
+  const CAPS = [[0.0, 1.6], [1.6, 4.2], [4.2, 6.3], [6.3, 7.9], [7.9, 10.6], [10.6, DURATION + 1]];
+  CAPS.forEach(([a, b], i) => {
+    const o = Math.min(p(t, a + 0.12, 0.2), 1 - p(t, b, 0.12, LIN));
+    set('c' + i, o, `translateY(${mix(10, 0, p(t, a + 0.12, 0.3))}px)`);
+  });
+  touchAt(t);
+};
+window.DURATION = DURATION;
+window.ready = document.fonts.ready.then(() => true);
+renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 0);
+</script>
+</body>
+</html>
