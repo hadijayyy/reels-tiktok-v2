@@ -64,12 +64,20 @@ Format ini lahir dari bedah reel viral @lucacadi (Bandung danau purba, `referenc
 | 1 | **Konteks hari ini** | 5-10 s | Kenapa penonton harus peduli sekarang (angka yang dekat dengan mereka) | ticker muncul di nilai sekarang |
 | 2 | **Tarik grafik ke kiri** | 10-12 s | (tanpa VO atau 3-4 kata) | `.pc-sweep`, peta berubah hitam-putih, ticker mundur |
 | 3-7 | **Bab 01-05** | 6-9 s per bab | Satu kalimat, satu kejadian, satu perubahan di peta/ticker | `.pc-bab`, ticker menggambar maju, price tag di tempat kejadian |
-| 8 | **Pelajaran + pertanyaan** | 5-7 s | "Pelajarannya: …" + satu pertanyaan ke penonton | peta kembali berwarna, ticker di nilai sekarang |
+| 8 | **Hitungan Cuan** | 6-8 s | Segmen tetap: satu hitungan dari angka yang sudah dicek ("Rp10 juta di 1997 → nilainya dalam dolar setahun kemudian") | `.pc-calc` di atas peta yang diblur gelap |
+| 9 | **Pelajaran + pertanyaan** | 4-6 s | "Pelajarannya: …" + satu pertanyaan ke penonton | peta kembali berwarna |
 
 Aturan naskah:
 - Bahasa santai tapi rapi, kalimat aktif, angka dieja di VO dan ditulis angka di layar.
 - **Edukasi, bukan saran.** Tidak menyebut "beli/jual/pasti naik", tidak menyebut produk investasi tertentu sebagai rekomendasi, tidak menjanjikan hasil. Proyeksi selalu diberi label dan sumber.
 - Tidak ada em dash di caption. Tidak memakai "Tahukah kamu" dan "Begini kisahnya".
+
+## Gaya standar: kamera atas + grafik di peta + Hitungan Cuan
+
+Dipilih user (opsi 1 + 2 di `projects/sample-gaya/sample-gaya.png`). Wajib untuk video peta:
+- **Kamera atas**: pitch 55-75° (hampir dari atas), ketinggian 4-9 km, gerak pelan (pan/zoom), tanpa terbang rendah sinematik. Close-up boleh sesekali, tetap ≥ 2 km.
+- **Grafik di peta**: seri ticker digambar sebagai garis besar di atas kota (SVG overlay atau tube di bidang tanah), grid putus-putus tipis, tiap titik kejadian diberi pin vertikal ke lokasinya di peta + label gelap. Garis menggambar sendiri mengikuti narasi. Ticker kecil di kiri atas tetap ada.
+- **Hitungan Cuan** (segmen tetap di akhir, sebelum pelajaran): kartu kertas `.pc-calc` dengan judul "Hitungan Cuan", satu pertanyaan, dua baris angka (sebelum → sesudah), kotak kesimpulan gelap dengan satu angka stabilo. Hanya pakai angka yang sudah dicek dan hitungan sederhana (kali/bagi); tulis rumusnya di file sumber. Bukan saran investasi.
 
 ## Elemen peta khas keuangan
 
@@ -112,6 +120,7 @@ Data: elevasi AWS Terrain Tiles (Terrarium), citra Sentinel-2 cloudless 2016 © 
 - [ ] Tidak ada elemen dari daftar "Jangan pernah dipakai".
 - [ ] Ticker: simbol + satuan jelas, nilai cocok dengan narasi, format Indonesia (`Rp16.800`, `−86%`).
 - [ ] Maksimal 5 bab, tiap bab ada perubahan yang kelihatan.
+- [ ] Kamera atas + grafik di peta dipakai; segmen Hitungan Cuan ada dan hitungannya dicek.
 - [ ] Satu stabilo per layar; hijau = naik, merah = turun, konsisten.
 - [ ] Semua angka punya sumber tercatat; proyeksi diberi label.
 - [ ] "Edukasi, bukan ajakan beli/jual." dan atribusi data peta tampil; tidak ada handle akun.

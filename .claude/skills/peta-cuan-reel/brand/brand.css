@@ -81,3 +81,18 @@
 .pc-sweep { position: absolute; inset: 0; }
 .pc-sweep .lbl { position: absolute; left: 60px; top: 820px; font: 700 64px/1.05 'PC Head'; letter-spacing: -1.5px; color: var(--paper); }
 .pc-sweep .lbl span { display: block; font: 500 24px 'PC Num'; letter-spacing: 2px; color: var(--stabilo); margin-bottom: 14px; }
+
+/* ---- Hitungan Cuan: fixed end segment ---- */
+.pc-calc { position: absolute; left: 60px; right: 60px; top: 430px; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 34px 38px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.pc-calc .h { font: 700 58px/1 'PC Head'; letter-spacing: -1.5px; }
+.pc-calc .h i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--stabilo); border: 3px solid var(--ink); margin-left: 8px; vertical-align: 8px; }
+.pc-calc .q { font: 600 30px/1.3 'PC Body'; margin-top: 18px; color: #39414d; }
+.pc-calc .row { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px dashed #cfcac0; margin-top: 22px; padding-top: 20px; }
+.pc-calc .row .k { font: 500 22px 'PC Num'; letter-spacing: 1px; color: #6b7380; }
+.pc-calc .row .v { font: 600 64px/1 'PC Num'; letter-spacing: -2px; }
+.pc-calc .row .v.turun { color: #D93445; } .pc-calc .row .v.naik { color: #0E8F68; }
+.pc-calc .tot { margin-top: 26px; background: var(--ink); color: var(--paper); border-radius: 14px; padding: 18px 22px; font: 700 34px/1.3 'PC Head'; }
+.pc-calc .tot b { color: var(--stabilo); }
+/* chart drawn over the map: grid + pins (SVG classes) */
+.pc-grid { stroke: rgba(245,242,234,.22); stroke-dasharray: 6 8; }
+.pc-pin { stroke: var(--paper); stroke-width: 2; opacity: .8; }

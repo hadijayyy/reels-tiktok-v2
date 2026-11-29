@@ -48,6 +48,8 @@ Grade peta: hari ini `saturate(.72) contrast(1.06) brightness(.92)` (`.grade-now
 - **`.pc-place`** pil kertas nama tempat. **`.pc-tag`** price tag gelap: nama + nilai mono berwarna (stabilo netral, hijau naik, merah turun) + tangkai ke titik di peta.
 - **`.pc-cap`** kartu caption kertas, y ±1210, rata kiri, kata kunci boleh hijau tua `<b>`.
 - **`.pc-sweep`** transisi: garis harga stabilo menyapu layar + label "Kita mundur ke …".
+- **`.pc-calc`** segmen tetap "Hitungan Cuan" di akhir video (lihat SKILL.md). Contoh: `projects/sample-gaya/sample-gaya.png` (opsi 2).
+- **Grafik di peta**: garis seri besar di atas kota + `.pc-grid` + pin `.pc-pin` ke lokasi kejadian, dengan kamera dari atas (opsi 1).
 - **`.pc-disc`** "Edukasi, bukan ajakan beli/jual." selalu ada di bawah (di atas zona UI aplikasi). Tanpa handle akun.
 
 ## Gaya pembuka (rumus)
