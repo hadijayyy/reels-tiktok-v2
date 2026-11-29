@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Peta Tubuh · sample kurang tidur</title>
+<link rel="stylesheet" href="../../.claude/skills/peta-cuan-reel/brand/brand.css">
+<style>
+:root{--stabilo:#B9A4FF}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+.f{position:absolute;inset:0;display:none;overflow:hidden}.bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.opt{position:absolute;left:44px;top:40px;font:600 20px 'PC Num';letter-spacing:2px;color:var(--ink);background:var(--stabilo);padding:7px 14px;border-radius:8px;z-index:9}
+.demo{position:absolute;right:40px;top:46px;font:500 16px 'PC Num';color:rgba(245,242,234,.6);z-index:9}
+.src{position:absolute;left:44px;top:1572px;font:500 16px 'PC Num';color:var(--kabut)}
+.pc-open .to{font-size:170px}
+.pc-delta.buruk{color:var(--stabilo);background:rgba(185,164,255,.16)}
+</style></head><body>
+<div class="f" id="f1"><img class="bg" src="body_3.jpg"><div class="pc-scrim"></div>
+ <div class="opt">PETA TUBUH · PEMBUKA</div><div class="demo">CONTOH</div>
+ <div class="pc-open"><div class="tag">SETELAH 17–19 JAM TANPA TIDUR</div><div class="from">Fokus normal</div><div class="to">≈0,05%</div>
+  <div class="pc-head">Di sebagian tes, kamu setara orang dengan <span class="pc-mark">kadar alkohol 0,05%</span>.</div></div>
+ <div class="pc-cap">Melek 17–19 jam, refleks dan fokusmu di sebagian tes setara orang dengan <b>kadar alkohol darah 0,05%</b>.</div>
+ <div class="src">Williamson & Feyer, Occup Environ Med 2000</div><div class="pc-disc">Edukasi, bukan saran medis.</div></div>
+<div class="f" id="f2"><img class="bg" src="body_36.jpg"><div class="grade-tint"></div>
+ <div class="opt">PETA TUBUH · TENGAH CERITA</div><div class="demo">CONTOH</div>
+ <div class="pc-ticker"><div class="row"><span class="sym">AMIGDALA · REAKTIVITAS</span><span class="span">JAM KE-35</span></div>
+  <div class="row"><div class="val">+60%</div><span class="pc-delta buruk">vs tidur normal</span></div><svg id="sp" width="592" height="58"></svg></div>
+ <div class="pc-bab"><span class="chip">BAB 02/04</span><div class="title">Emosi gampang meledak</div></div>
+ <svg id="ov" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+ <div class="pc-tag" style="left:860px;top:1000px;transform:translate(-50%,0)"><div class="t"><div class="n">Amigdala</div><div class="v">&gt;60% lebih reaktif</div></div></div>
+ <div class="pc-tag" style="left:230px;top:900px;transform:translate(-50%,0)"><div class="t"><div class="n">Korteks prefrontal</div><div class="v" style="color:var(--paper)">kontrol melemah</div></div></div>
+ <div class="pc-cap">Setelah ±35 jam melek, pusat emosi di otak lebih dari <b>60% lebih reaktif</b> dibanding setelah tidur normal.</div>
+ <div class="src">Yoo et al., Current Biology 2007 (n=26)</div><div class="pc-disc">Edukasi, bukan saran medis.</div></div>
+<div class="f" id="f3"><img class="bg" src="body_3.jpg" style="filter:blur(6px) brightness(.5)">
+ <div class="opt">PETA TUBUH · HITUNGAN SEHAT</div><div class="demo">CONTOH</div>
+ <div class="pc-calc"><div class="h">Hitungan Sehat<i></i></div>
+  <div class="q">Cuma tidur 4 jam semalam. Apa yang terjadi ke kerja insulinmu besok?</div>
+  <div class="row"><div class="k">TIDUR NORMAL</div><div class="v">100%</div></div>
+  <div class="row"><div class="k">TIDUR 4 JAM · 1 MALAM</div><div class="v turun">±75%</div></div>
+  <div class="tot">Satu malam kurang tidur, kepekaan insulin <b>turun ±25%</b>. Badan butuh insulin lebih banyak untuk gula yang sama.</div></div>
+ <div class="pc-cap" style="top:1250px">Diukur pada 9 orang sehat. Angka ini dari satu studi kecil, bukan patokan pribadi.</div>
+ <div class="src">Donga et al., J Clin Endocrinol Metab 2010</div><div class="pc-disc">Edukasi, bukan saran medis.</div></div>
+<script>
+const s=document.getElementById('sp'),p=[];for(let h=0;h<=35;h++){const v=h<16?0:Math.pow((h-16)/19,1.6);p.push(`${(4+h/35*580).toFixed(1)},${(52-v*44).toFixed(1)}`)}
+s.innerHTML=`<polyline points="${p.join(' ')}" fill="none" stroke="#B9A4FF" stroke-width="3.5"/><circle cx="584" cy="8" r="7" fill="#B9A4FF" stroke="#0B0F14" stroke-width="3"/>`;
+document.getElementById('ov').innerHTML=`<circle cx="700" cy="710" r="34" fill="none" stroke="#B9A4FF" stroke-width="4"/><circle cx="700" cy="710" r="56" fill="none" stroke="#B9A4FF" stroke-width="2" opacity=".5"/><circle cx="420" cy="560" r="26" fill="none" stroke="#F5F2EA" stroke-width="3" stroke-dasharray="6 6"/><polyline points="720,740 860,1000" stroke="#B9A4FF" stroke-width="2.5" fill="none"/><polyline points="410,585 230,900" stroke="#F5F2EA" stroke-width="2" fill="none"/>`;
+document.getElementById(new URLSearchParams(location.search).get('f')||'f1').style.display='block';document.fonts.ready.then(()=>window.ready=true);
+</script></body></html>
