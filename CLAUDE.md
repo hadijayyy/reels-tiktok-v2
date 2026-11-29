@@ -10,5 +10,6 @@
 
 ## Konten
 - Skill utama: `/peta-cuan-reel` (niche keuangan, brand kit di `.claude/skills/peta-cuan-reel/brand/`).
+- Semua video untuk akun pribadi user, dua seri dengan satu sistem desain (`brand.css`): **Peta Cuan** (keuangan, aksen lime `#C8FF3D`) dan **Peta Tubuh** (kesehatan, aksen lavender `#B9A4FF`, engine anatomi `samples/src/anatomi-story`, disclaimer "Edukasi, bukan saran medis.").
 - Video tanpa handle/watermark akun.
 - Jangan meniru identitas visual kreator referensi (lihat daftar di SKILL.md).
