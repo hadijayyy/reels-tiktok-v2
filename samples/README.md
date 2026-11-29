@@ -87,3 +87,11 @@ Source di `src/stick-sel-darah/` (folder reel untuk engine `skills/stick-figure/
 - `audio.py`: musik dan SFX sintetis di bawah suara.
 
 Render: buat VO dengan `GAP=.5 GAP_Q=.65 python scripts/vo_id.py script.json audio id-ID-ArdiNeural +0% +2Hz` (dari `src/anatomi-story`), `python audio.py`, lalu `node <engine>/tools/render.js segments 0,1,...,15` dan gabungkan `seg/shot_*.mp4` dengan `audio/mix.wav`.
+
+## `/geo-time-machine-reel`: "Jakarta Tenggelam Pelan-pelan"
+
+| File | Durasi | Isi |
+|---|---|---|
+| `projects/jakarta-tenggelam/jakarta-tenggelam.mp4` | 68,0 s | Mesin waktu di atas peta 3D Jakarta: cold open skenario 2050 → Jakarta hari ini → putar balik ke 1527 → Batavia & banjir 1621 → Banjir Kanal Barat → kota menyedot air tanah dan ambles → masjid Wal Adhuna di balik tanggul → skenario 2050 → Tokyo. Narasi edge-tts Ardi, musik + SFX sintetis |
+
+Source, data, dan cara render ulang: `projects/jakarta-tenggelam/README.md`. Naskah + cek fakta: `projects/jakarta-tenggelam/storyboard.md`.
