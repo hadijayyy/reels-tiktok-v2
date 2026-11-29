@@ -85,7 +85,19 @@ Aturan narasi:
 
 ## Produksi (engine di repo ini)
 
-Pola render sama dengan engine yang sudah ada: halaman three.js dengan `window.renderAt(t)` + `window.DURATION`, dirender frame-per-frame oleh Playwright lalu dipipe ke ffmpeg. Contoh lengkap: `samples/src/anatomi-story/render.mjs`. Three.js ada di `claude-animation-skills/kit/node_modules` (jalankan `bash claude-animation-skills/kit/setup.sh` kalau belum ada).
+**Engine yang sudah jadi: `projects/jakarta-tenggelam/`** (lihat README-nya). Untuk tempat baru, salin folder itu, ganti bbox di `data/build_data.py`, jalankan `build_data.py` + `build_coast.py`, lalu tulis ulang bagian label, sungai, `SHOTS` dan `state(t)` di `engine/main.js`. HUD, caption, judul, label, air/banjir, kota instanced, sungai menggambar sendiri, hujan, dan `render.mjs` bisa dipakai apa adanya.
+
+Pelajaran dari produksi Jakarta (wajib dicek di tempat baru):
+- **DEM dataran rendah berisik** (atap, pohon ±5-15 m). Haluskan dulu, dan pakai eksagerasi kecil untuk dataran (±5x), lebih besar untuk gunung. Tanpa ini kota datar kelihatan seperti pegunungan runcing.
+- **Setelah dihaluskan, paksa dasar laut di bawah muka air**, kalau tidak terrain menutupi laut dekat pantai jadi bercak hitam.
+- **Sentinel-2 cloudless 2016 masih ada awan** di puncak gunung. Tambal pakai normalized blur (`declouded()` di `build_data.py`). Versi 2018+ lisensinya non-komersial.
+- **Masker laut**: DEM lama menganggap pulau reklamasi sebagai laut; pakai warna satelit untuk koreksi, lalu flood-fill dari tepi peta.
+- **Skala model**: gedung 50-100 m, landmark dibesarkan 3-5x. Tembok/tanggul tipis (±65 m), kalau tebal jadi balok raksasa di close-up.
+- **Kamera close-up jangan lebih dekat dari ±1,5 km**: citra 19 m/px blur kalau terlalu dekat.
+- **Penurunan/kenaikan muka air perlu pembanding visual**: lembar transparan bergaris di ketinggian muka laut membuat "lebih rendah dari laut" langsung terbaca.
+- Render: ±1 s/frame satu proses swiftshader; 4 proses paralel di 4 core ±3,5 s/frame per proses.
+
+Pola render: halaman three.js dengan `window.renderAt(t)` + `window.DURATION`, dirender frame-per-frame oleh Playwright lalu dipipe ke ffmpeg. Di container ini Playwright global hanya bisa di-`require`, jadi di `.mjs` pakai `createRequire(import.meta.url)('playwright')`. Three.js: `npm install three@0.169.0` di folder engine.
 
 1. **Data terrain**: tile elevasi Terrarium (`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`, decode `h = R*256 + G + B/256 - 32768`) zoom 11-12 untuk area ±40x60 km. Citra: Sentinel-2 cloudless (EOX, cantumkan atribusi) atau sumber lain yang lisensinya jelas. Unduh sekali, jahit jadi satu heightmap PNG 16-bit + satu tekstur JPG, simpan di folder proyek. Kalau host diblokir jaringan, minta izin buka host-nya.
 2. **Mesh**: PlaneGeometry ±512x512 segmen, displacement dari heightmap di CPU (supaya bisa di-morph per era: gunung purba = heightmap + gaussian bump, kaldera = bump negatif). Satu `MeshStandardMaterial` dengan tekstur satelit, sedikit color grading per era di shader/uniform.
