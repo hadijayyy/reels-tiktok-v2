@@ -1,0 +1,98 @@
+/* Peta Cuan brand kit: tokens + components for 1080x1920 reels.
+   Link this file from an engine page (or copy it next to it) and keep fonts/ beside it. */
+@font-face { font-family: 'PC Head'; src: url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'PC Head'; src: url('fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'PC Num'; src: url('fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'PC Num'; src: url('fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'PC Body'; src: url('fonts/inter-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'PC Body'; src: url('fonts/inter-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+
+:root {
+  --ink: #0B0F14;        /* panels, text on paper */
+  --ink-2: #161D26;      /* raised panel, chart grid */
+  --paper: #F5F2EA;      /* caption card, text on ink */
+  --stabilo: #C8FF3D;    /* brand accent: highlighter behind key words, current-value dot */
+  --naik: #1FD39A;       /* up / gain */
+  --turun: #FF4D5E;      /* down / loss / risk */
+  --biru: #4C8DFF;       /* water, neutral data series */
+  --kabut: #8B95A3;      /* secondary text, axes */
+  --r: 16px;
+}
+
+/* ---- map grade: present = cool data-night, past = archival mono ---- */
+.grade-now  { filter: saturate(.72) contrast(1.06) brightness(.92); }
+.grade-past { filter: grayscale(1) contrast(1.12) brightness(.95); }
+.grade-tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,20,.7) 0%, rgba(11,15,20,.45) 20%, rgba(11,15,20,0) 34%, rgba(11,15,20,0) 62%, rgba(11,15,20,.6) 100%); }
+
+/* scrim behind big type (opener, transition) so text never fights the map */
+.pc-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,15,20,.82) 0%, rgba(11,15,20,.7) 45%, rgba(11,15,20,.25) 70%, rgba(11,15,20,.55) 100%); }
+
+/* ---- ticker (top-left): the story's progress bar is a price line that draws itself ---- */
+.pc-ticker { position: absolute; left: 40px; top: 116px; width: 640px; background: rgba(11,15,20,.9); border-radius: var(--r); padding: 20px 24px 16px; box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); color: var(--paper); }
+.pc-ticker .row { display: flex; justify-content: space-between; align-items: baseline; }
+.pc-ticker .sym { font: 500 19px 'PC Num'; letter-spacing: 1.5px; color: var(--kabut); }
+.pc-ticker .span { font: 500 19px 'PC Num'; color: var(--kabut); }
+.pc-ticker .val { font: 600 62px/1 'PC Num'; letter-spacing: -1px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.pc-ticker .val small { font-size: 26px; color: var(--kabut); letter-spacing: 0; margin-left: 6px; }
+.pc-delta { display: inline-block; font: 600 24px 'PC Num'; padding: 5px 12px; border-radius: 10px; }
+.pc-delta.naik { color: var(--naik); background: rgba(31,211,154,.14); }
+.pc-delta.turun { color: var(--turun); background: rgba(255,77,94,.14); }
+.pc-ticker svg { display: block; margin-top: 12px; }
+
+/* ---- chapter marker: "BAB 02/05" chip + sans title (no serif, no orange kicker) ---- */
+.pc-bab { position: absolute; left: 44px; top: 372px; }
+.pc-bab .chip { display: inline-block; font: 600 19px 'PC Num'; letter-spacing: 2px; color: var(--ink); background: var(--stabilo); padding: 6px 12px; border-radius: 8px; }
+.pc-bab .title { margin-top: 12px; font: 700 52px/1.05 'PC Head'; letter-spacing: -1px; color: var(--paper); text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 4px 24px rgba(0,0,0,.85); }
+
+/* ---- headline with highlighter ---- */
+.pc-head { font: 700 84px/0.98 'PC Head'; letter-spacing: -2.5px; color: var(--paper); text-shadow: 0 4px 26px rgba(0,0,0,.55); }
+.pc-mark { background: var(--stabilo); color: var(--ink); padding: 0 10px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-shadow: none; }
+
+/* ---- opener: number first ---- */
+.pc-open { position: absolute; left: 60px; right: 60px; top: 360px; }
+.pc-open .tag { font: 500 22px 'PC Num'; letter-spacing: 2px; color: var(--kabut); }
+.pc-open .from { font: 600 64px 'PC Num'; color: var(--kabut); text-decoration: line-through; text-decoration-color: var(--turun); text-decoration-thickness: 5px; margin-top: 18px; }
+.pc-open .to { font: 600 150px/1 'PC Num'; letter-spacing: -5px; color: var(--paper); margin-top: 4px; text-shadow: 0 6px 30px rgba(0,0,0,.5); }
+.pc-open .pc-head { margin-top: 30px; font-size: 72px; }
+
+/* ---- map labels ---- */
+.pc-place { position: absolute; transform: translate(-50%, -50%); background: var(--paper); color: var(--ink); font: 600 24px 'PC Body'; padding: 7px 16px 7px 12px; border-radius: 22px; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.pc-place i { display: inline-block; width: 10px; height: 10px; border: 3px solid var(--ink); border-radius: 50%; margin-right: 9px; vertical-align: 1px; box-sizing: border-box; }
+.pc-tag { position: absolute; transform: translate(-50%, -100%); text-align: center; }
+.pc-tag .t { position: relative; display: inline-block; background: var(--ink); color: var(--paper); border-radius: 10px 14px 14px 10px; padding: 9px 16px 9px 34px; text-align: left; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.pc-tag .t::before { content: ''; position: absolute; left: 12px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--stabilo); }
+.pc-tag .n { font: 700 24px 'PC Body'; white-space: nowrap; }
+.pc-tag .v { font: 600 22px 'PC Num'; color: var(--stabilo); white-space: nowrap; }
+.pc-tag .v.turun { color: var(--turun); } .pc-tag .v.naik { color: var(--naik); }
+.pc-tag .stem { width: 2px; margin: 0 auto; background: var(--paper); opacity: .9; }
+.pc-tag .stem::after { content: ''; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); margin: 0 0 0 -4px; position: relative; top: 100%; }
+
+/* ---- caption card (paper, left-aligned) ---- */
+.pc-cap { position: absolute; left: 60px; right: 60px; top: 1210px; background: var(--paper); color: var(--ink); border-radius: var(--r); padding: 22px 28px 24px 30px; box-sizing: border-box;
+  font: 700 40px/1.32 'PC Body'; box-shadow: 0 12px 34px rgba(0,0,0,.4); border-left: 10px solid var(--stabilo); }
+.pc-cap b { color: #0E8F68; }
+
+/* ---- small print ---- */
+.pc-disc { position: absolute; left: 44px; top: 1600px; font: 500 17px 'PC Num'; color: var(--kabut); letter-spacing: .5px; }
+
+/* ---- transition card: "tarik grafik ke kiri" (replaces any rewind card) ---- */
+.pc-sweep { position: absolute; inset: 0; }
+.pc-sweep .lbl { position: absolute; left: 60px; top: 820px; font: 700 64px/1.05 'PC Head'; letter-spacing: -1.5px; color: var(--paper); }
+.pc-sweep .lbl span { display: block; font: 500 24px 'PC Num'; letter-spacing: 2px; color: var(--stabilo); margin-bottom: 14px; }
+
+/* ---- Hitungan Cuan: fixed end segment ---- */
+.pc-calc { position: absolute; left: 60px; right: 60px; top: 430px; background: var(--paper); color: var(--ink); border-radius: 22px; padding: 34px 38px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.pc-calc .h { font: 700 58px/1 'PC Head'; letter-spacing: -1.5px; }
+.pc-calc .h i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--stabilo); border: 3px solid var(--ink); margin-left: 8px; vertical-align: 8px; }
+.pc-calc .q { font: 600 30px/1.3 'PC Body'; margin-top: 18px; color: #39414d; }
+.pc-calc .row { display: flex; justify-content: space-between; align-items: flex-end; border-top: 2px dashed #cfcac0; margin-top: 22px; padding-top: 20px; }
+.pc-calc .row .k { font: 500 22px 'PC Num'; letter-spacing: 1px; color: #6b7380; }
+.pc-calc .row .v { font: 600 64px/1 'PC Num'; letter-spacing: -2px; }
+.pc-calc .row .v.turun { color: #D93445; } .pc-calc .row .v.naik { color: #0E8F68; }
+.pc-calc .tot { margin-top: 26px; background: var(--ink); color: var(--paper); border-radius: 14px; padding: 18px 22px; font: 700 34px/1.3 'PC Head'; }
+.pc-calc .tot b { color: var(--stabilo); }
+/* chart drawn over the map: grid + pins (SVG classes) */
+.pc-grid { stroke: rgba(245,242,234,.22); stroke-dasharray: 6 8; }
+.pc-pin { stroke: var(--paper); stroke-width: 2; opacity: .8; }
