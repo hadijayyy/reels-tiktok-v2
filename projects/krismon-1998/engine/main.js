@@ -483,7 +483,7 @@ function renderAt(t) {
   renderer.render(scene, camera);
   setUI(t, s); setLabels(t);
 }
-window.renderAt = renderAt; window.DURATION = DUR;
+window.renderAt = renderAt; window.DURATION = DUR; window.__three = { camera, renderer, scene, P, sky };
 await document.fonts.ready;
 renderAt(0.5); renderAt(0);
 window.ready = true;
