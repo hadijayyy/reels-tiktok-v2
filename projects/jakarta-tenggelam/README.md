@@ -1,6 +1,6 @@
 # Jakarta Tenggelam (reel 68 s, 1080x1920)
 
-Reel format `/geo-time-machine-reel`. Naskah, storyboard, dan cek fakta ada di `storyboard.md`. Hasil akhir: `jakarta-tenggelam.mp4`.
+Reel versi awal `/peta-cuan-reel` (dulu `/geo-time-machine-reel`). **UI video ini (HUD, judul, caption) masih gaya referensi @lucacadi**: engine-nya dipakai ulang, tapi tampilannya wajib diganti dengan `.claude/skills/peta-cuan-reel/brand/` sebelum ada yang diposting. Naskah, storyboard, dan cek fakta ada di `storyboard.md`. Hasil akhir: `jakarta-tenggelam.mp4`.
 
 ## Isi folder
 

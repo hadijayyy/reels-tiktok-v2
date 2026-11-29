@@ -1,4 +1,6 @@
-# Bank ide: format mesin waktu peta 3D, tema berbeda
+# Bank ide: sejarah & geologi (format lama)
+
+> Catatan: hook di file ini masih memakai pola "Tahukah kamu… Begini kisahnya" dari referensi. Kalau dipakai, tulis ulang dengan rumus pembuka angka-dulu di `../brand/brand-kit.md`.
 
 Tiap ide sudah dipetakan ke struktur referensi: cold open klimaks → "Hari ini" → rewind → 6 titik timeline → kembali ke hari ini.
 Status fakta: ✅ sudah dicek lewat web search (29 Nov 2026), ⚠️ perlu dicek ulang sebelum produksi, 🟡 masih diperdebatkan (wajib pakai "diduga").

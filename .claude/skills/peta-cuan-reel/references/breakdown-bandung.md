@@ -1,5 +1,7 @@
 # Breakdown: "Lahar Menyumbat Sungai Citarum" (@lucacadi)
 
+> Referensi format saja. Pola umumnya boleh dipakai, identitas visual dan kalimatnya **jangan disalin**: lihat daftar "Jangan pernah dipakai" di `../SKILL.md` dan tabel di `../brand/brand-kit.md`.
+
 Sumber: screen recording 21 detik dari Instagram (diputar tanpa suara) + 4 screenshot. Dicek 29 Nov 2026.
 
 ## Angka post (saat direkam)

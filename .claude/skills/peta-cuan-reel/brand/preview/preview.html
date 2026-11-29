@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peta Cuan: brand kit preview</title>
+<link rel="stylesheet" href="../brand.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  .frame { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .demo { position: absolute; right: 36px; top: 1880px; font: 500 15px 'PC Num'; color: rgba(245,242,234,.45); letter-spacing: 1px; }
+  /* brand sheet */
+  .sheet { padding: 90px 70px; box-sizing: border-box; color: var(--paper); font-family: 'PC Body'; }
+  .logo { font: 700 96px/1 'PC Head'; letter-spacing: -3px; }
+  .logo i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--stabilo); margin-left: 6px; vertical-align: 6px; }
+  .logo-sub { font: 500 22px 'PC Num'; color: var(--kabut); letter-spacing: 2px; margin-top: 14px; }
+  h3 { font: 600 19px 'PC Num'; letter-spacing: 3px; color: var(--kabut); margin: 64px 0 18px; font-weight: 600; }
+  .sw { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .sw div { height: 150px; border-radius: 14px; padding: 14px; box-sizing: border-box; font: 600 19px/1.35 'PC Num'; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ty div { margin-bottom: 26px; }
+  .ty .a { font: 700 70px/1 'PC Head'; letter-spacing: -2px; }
+  .ty .b { font: 600 56px/1 'PC Num'; letter-spacing: -1px; }
+  .ty .c { font: 700 38px/1.3 'PC Body'; }
+  .ty small { display: block; font: 500 18px 'PC Num'; color: var(--kabut); letter-spacing: 1px; margin-top: 8px; }
+  .rules { font: 600 25px/1.55 'PC Body'; color: #d9d6cf; }
+  .rules b { color: var(--stabilo); }
+</style>
+</head>
+<body>
+
+<!-- 1. opener: number first -->
+<div class="frame" id="f1">
+  <img class="bg grade-now" src="map-now.jpg"><div class="pc-scrim"></div>
+  <div class="pc-open">
+    <div class="tag">JUNI 1997 → JUNI 1998</div>
+    <div class="from">Rp2.380</div>
+    <div class="to">Rp16.800</div>
+    <div class="pc-head">Satu dolar jadi <span class="pc-mark">7 kali lebih mahal</span> dalam setahun.</div>
+  </div>
+  <div class="pc-cap">Juni 1997 satu dolar masih <b>Rp2.380</b>. Setahun kemudian, Rp16.800. Ini yang terjadi di Jakarta.</div>
+  <div class="pc-handle">@akunlo</div><div class="pc-disc">Edukasi, bukan ajakan beli/jual.</div>
+  <div class="demo">CONTOH TAMPILAN</div>
+</div>
+
+<!-- 2. mid-story: ticker + chapter + map labels + caption -->
+<div class="frame" id="f2">
+  <img class="bg grade-now" src="map-now.jpg"><div class="grade-tint"></div>
+  <div class="pc-ticker">
+    <div class="row"><span class="sym">RP/US$ · KURS</span><span class="span">JAN 1998</span></div>
+    <div class="row"><div class="val">±17.000<small>Rp</small></div><span class="pc-delta turun">▼ −86%</span></div>
+    <svg id="spark2" width="592" height="58"></svg>
+  </div>
+  <div class="pc-bab"><span class="chip">BAB 02/05</span><div class="title">Krisis merambat<br>ke bank</div></div>
+  <div class="pc-place" style="left:330px;top:820px"><i></i>Kota Tua</div>
+  <div class="pc-place" style="left:640px;top:760px"><i></i>Monas</div>
+  <div class="pc-tag" style="left:560px;top:1118px"><div class="t"><div class="n">Jl. MH Thamrin</div><div class="v turun">antre tarik tunai</div></div><div class="stem" style="height:70px"></div></div>
+  <div class="pc-cap">Nasabah ramai-ramai menarik tabungan. Bank yang kehabisan uang tunai mulai <b>ditutup</b>.</div>
+  <div class="pc-handle">@akunlo</div><div class="pc-disc">Edukasi, bukan ajakan beli/jual.</div>
+  <div class="demo">CONTOH TAMPILAN · ANGKA BELUM DICEK</div>
+</div>
+
+<!-- 3. transition: pull the chart left (archival mono past) -->
+<div class="frame" id="f3">
+  <img class="bg grade-past" src="map-past.jpg"><div class="pc-scrim" style="opacity:.75"></div>
+  <svg class="pc-sweep" width="1080" height="1920" id="sweep"></svg>
+  <div class="pc-sweep"><div class="lbl"><span>TARIK GRAFIK KE KIRI</span>Kita mundur<br>ke <span class="pc-mark" style="display:inline;font:inherit;letter-spacing:inherit;color:var(--ink);margin:0">Juni 1997</span></div></div>
+  <div class="pc-handle">@akunlo</div>
+  <div class="demo">CONTOH TAMPILAN</div>
+</div>
+
+<!-- 4. brand sheet -->
+<div class="frame sheet" id="f4">
+  <div class="logo">Peta Cuan<i></i></div>
+  <div class="logo-sub">CERITA UANG DI ATAS PETA</div>
+  <h3>WARNA</h3>
+  <div class="sw">
+    <div style="background:#0B0F14;border:2px solid #263040">INK<br>#0B0F14</div>
+    <div style="background:#F5F2EA;color:#0B0F14">PAPER<br>#F5F2EA</div>
+    <div style="background:#C8FF3D;color:#0B0F14">STABILO<br>#C8FF3D</div>
+    <div style="background:#8B95A3;color:#0B0F14">KABUT<br>#8B95A3</div>
+    <div style="background:#1FD39A;color:#0B0F14">NAIK<br>#1FD39A</div>
+    <div style="background:#FF4D5E;color:#0B0F14">TURUN<br>#FF4D5E</div>
+    <div style="background:#4C8DFF;color:#0B0F14">BIRU<br>#4C8DFF</div>
+    <div style="background:#161D26;border:2px solid #263040">INK-2<br>#161D26</div>
+  </div>
+  <h3>HURUF</h3>
+  <div class="ty">
+    <div><div class="a">Judul <span class="pc-mark">pakai stabilo</span></div><small>SPACE GROTESK 700 · sentence case · −2,5px</small></div>
+    <div><div class="b">Rp16.800 ▼ −86%</div><small>IBM PLEX MONO 600 · semua angka, ticker, chip</small></div>
+    <div><div class="c">Caption di kartu kertas, rata kiri.</div><small>INTER 700 · 40px · caption dan label</small></div>
+  </div>
+  <h3>ATURAN</h3>
+  <div class="rules">
+    <b>01</b> Buka dengan angka, bukan "Tahukah kamu".<br>
+    <b>02</b> Progres cerita = garis harga yang menggambar sendiri.<br>
+    <b>03</b> Masa lalu hitam-putih, hari ini berwarna.<br>
+    <b>04</b> Satu stabilo per layar. Hijau naik, merah turun.<br>
+    <b>05</b> Tiap angka punya sumber. Edukasi, bukan saran.
+  </div>
+</div>
+
+<script>
+// deterministic demo series for the sparklines and the sweep chart
+function series(n, seed, drift) { let s = seed, v = 0, out = []; for (let i = 0; i < n; i++) { s = (s * 9301 + 49297) % 233280; v += (s / 233280 - .5) * 1.2 + drift; out.push(v); } return out; }
+function spark(id, data, color, upto) {
+  const el = document.getElementById(id), w = +el.getAttribute('width'), h = +el.getAttribute('height');
+  const mn = Math.min(...data), mx = Math.max(...data), X = (i) => i / (data.length - 1) * (w - 12) + 4, Y = (v) => h - 6 - (v - mn) / (mx - mn) * (h - 12);
+  const k = Math.round(upto * (data.length - 1)), pts = data.slice(0, k + 1).map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
+  el.innerHTML = `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <line x1="4" x2="${w - 8}" y1="${h - 6}" y2="${h - 6}" stroke="#263040" stroke-width="1.5"/>
+    <polygon points="${X(0)},${h - 6} ${pts.join(' ')} ${X(k)},${h - 6}" fill="url(#g${id})"/>
+    <polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${X(k)}" cy="${Y(data[k])}" r="7" fill="#C8FF3D" stroke="#0B0F14" stroke-width="3"/>`;
+}
+const kurs = series(60, 7, .55);
+spark('spark2', kurs, '#FF4D5E', .62);
+(() => { const el = document.getElementById('sweep'), d = series(80, 3, .5), mn = Math.min(...d), mx = Math.max(...d);
+  const pts = d.map((v, i) => `${(i / 79 * 1240 - 80).toFixed(1)},${(1500 - (v - mn) / (mx - mn) * 900).toFixed(1)}`);
+  el.innerHTML = `<polyline points="${pts.join(' ')}" fill="none" stroke="#C8FF3D" stroke-width="8" stroke-linejoin="round" opacity=".95"/>
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#fadeL)"/><defs><linearGradient id="fadeL"><stop offset="0" stop-color="#0B0F14" stop-opacity=".0"/><stop offset=".7" stop-color="#0B0F14" stop-opacity="0"/><stop offset="1" stop-color="#0B0F14" stop-opacity=".55"/></linearGradient></defs>`; })();
+const f = new URLSearchParams(location.search).get('f') || 'f1'; document.getElementById(f).style.display = 'block';
+document.fonts.ready.then(() => { window.ready = true; });
+</script>
+</body>
+</html>

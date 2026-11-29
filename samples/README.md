@@ -88,7 +88,7 @@ Source di `src/stick-sel-darah/` (folder reel untuk engine `skills/stick-figure/
 
 Render: buat VO dengan `GAP=.5 GAP_Q=.65 python scripts/vo_id.py script.json audio id-ID-ArdiNeural +0% +2Hz` (dari `src/anatomi-story`), `python audio.py`, lalu `node <engine>/tools/render.js segments 0,1,...,15` dan gabungkan `seg/shot_*.mp4` dengan `audio/mix.wav`.
 
-## `/geo-time-machine-reel`: "Jakarta Tenggelam Pelan-pelan"
+## `/peta-cuan-reel` (versi awal, UI masih gaya referensi): "Jakarta Tenggelam Pelan-pelan"
 
 | File | Durasi | Isi |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Jakarta Tenggelam Pelan-pelan: script + storyboard
 
-Format: `/geo-time-machine-reel` (mesin waktu di atas peta 3D, ala reel Bandung danau purba).
+Format: versi awal `/peta-cuan-reel` (dulu `/geo-time-machine-reel`). **Tampilan video ini masih meniru gaya @lucacadi; jangan diposting sebelum UI-nya diganti ke brand kit Peta Cuan.**
 Durasi: **68,0 detik**, 1080x1920, 30 fps. VO: edge-tts `id-ID-ArdiNeural` +10% +2Hz, sudah dibuat di `audio/` (timing per kata di `audio/words.json`, per kalimat di `audio/lines.json`).
 
 Twist terhadap referensi: counter tidak berhenti di 2026, tapi terus maju ke **2050 (skenario)**. Adegan terakhir sama dengan cold open, jadi video loop mulus.
