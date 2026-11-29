@@ -2,7 +2,7 @@
 
 "Cerita uang di atas peta." Reel keuangan/ekonomi yang terjadi di tempat nyata: kurs, harga tanah, tambang, pelabuhan, krisis, proyek besar. Contoh tampilan: `brand-kit.png` (opener, tengah cerita, transisi, lembar brand). Komponen siap pakai: `brand.css` + `fonts/`. Angka kurs di contoh: Rp2.380 (Juni 1997, Tirto), ±Rp17.000 (pertengahan Jan 1998, CNN Indonesia), ±Rp16.650-16.800 (Juni 1998, detik/Bisnis.com); cek ulang ke data BI sebelum dipakai di video. Halaman contoh: `preview/preview.html?f=f1..f4`.
 
-Nama akun di semua contoh masih `@akunlo`. Ganti dengan handle asli sebelum render.
+Tanpa handle/watermark akun di video.
 
 ## Prinsip (yang membedakan dari referensi @lucacadi)
 
@@ -48,7 +48,7 @@ Grade peta: hari ini `saturate(.72) contrast(1.06) brightness(.92)` (`.grade-now
 - **`.pc-place`** pil kertas nama tempat. **`.pc-tag`** price tag gelap: nama + nilai mono berwarna (stabilo netral, hijau naik, merah turun) + tangkai ke titik di peta.
 - **`.pc-cap`** kartu caption kertas, y ±1210, rata kiri, kata kunci boleh hijau tua `<b>`.
 - **`.pc-sweep`** transisi: garis harga stabilo menyapu layar + label "Kita mundur ke …".
-- **`.pc-handle` + `.pc-disc`** handle akun dan "Edukasi, bukan ajakan beli/jual." selalu ada di bawah (di atas zona UI aplikasi).
+- **`.pc-disc`** "Edukasi, bukan ajakan beli/jual." selalu ada di bawah (di atas zona UI aplikasi). Tanpa handle akun.
 
 ## Gaya pembuka (rumus)
 

@@ -75,8 +75,7 @@
 .pc-cap b { color: #0E8F68; }
 
 /* ---- small print ---- */
-.pc-handle { position: absolute; left: 44px; top: 1590px; font: 600 22px 'PC Num'; color: var(--paper); opacity: .85; }
-.pc-disc { position: absolute; left: 44px; top: 1626px; font: 500 17px 'PC Num'; color: var(--kabut); letter-spacing: .5px; }
+.pc-disc { position: absolute; left: 44px; top: 1600px; font: 500 17px 'PC Num'; color: var(--kabut); letter-spacing: .5px; }
 
 /* ---- transition card: "tarik grafik ke kiri" (replaces any rewind card) ---- */
 .pc-sweep { position: absolute; inset: 0; }

@@ -16,11 +16,11 @@ description: Bikin reel keuangan/ekonomi "Peta Cuan" (cerita uang di atas peta 3
 │   peta 3D   ○ Kota Tua             │  pil kertas
 │ ┃ Caption di kartu kertas,        │  kartu kertas rata kiri
 │ ┃ rata kiri, satu kalimat.        │
-│ @akunlo · Edukasi, bukan ajakan…   │
+│ Edukasi, bukan ajakan beli/jual.   │
 └────────────────────────────────────┘
 ```
 
-**Brand kit wajib dipakai:** `brand/brand-kit.md` (aturan), `brand/brand.css` + `brand/fonts/` (komponen), contoh tampilan `brand/brand-kit.png`. Handle akun masih `@akunlo`; tanyakan handle asli sebelum render final.
+**Brand kit wajib dipakai:** `brand/brand-kit.md` (aturan), `brand/brand.css` + `brand/fonts/` (komponen), contoh tampilan `brand/brand-kit.png`. Video tanpa handle/watermark akun.
 
 ## Asal format dan batas meniru
 
@@ -36,6 +36,14 @@ Format ini lahir dari bedah reel viral @lucacadi (Bandung danau purba, `referenc
 4. **Masa lalu hitam-putih, hari ini berwarna.** Penanda zaman yang langsung dimengerti.
 5. **Satu bab = satu perubahan yang kelihatan** di peta atau di ticker. Kalau tidak ada yang berubah, buang babnya.
 6. **Pelajaran di akhir.** Konten keuangan di-save kalau ada yang bisa dipakai penonton.
+
+## Hemat usage (wajib)
+
+- Kirim rencana singkat dulu untuk kerja besar (render, engine baru), kerjakan setelah disetujui.
+- Cek visual: maksimal 1 contact sheet kecil (lebar ≤360 px per frame) per putaran; jangan baca still besar satu per satu.
+- Cek fakta dalam satu putaran pencarian paralel, bukan dicicil.
+- Render penuh hanya setelah still disetujui; jangan baca ulang gambar yang tidak berubah.
+- Output perintah dipotong (`tail`, `grep`), jangan tampilkan log panjang.
 
 ## Steps
 
@@ -106,5 +114,5 @@ Data: elevasi AWS Terrain Tiles (Terrarium), citra Sentinel-2 cloudless 2016 © 
 - [ ] Maksimal 5 bab, tiap bab ada perubahan yang kelihatan.
 - [ ] Satu stabilo per layar; hijau = naik, merah = turun, konsisten.
 - [ ] Semua angka punya sumber tercatat; proyeksi diberi label.
-- [ ] Handle asli + "Edukasi, bukan ajakan beli/jual." tampil; atribusi data peta tampil.
+- [ ] "Edukasi, bukan ajakan beli/jual." dan atribusi data peta tampil; tidak ada handle akun.
 - [ ] Teks aman dari UI IG/TikTok (tombol kanan, caption bawah) dan bisa dipahami tanpa suara.
