@@ -10,14 +10,15 @@ def toNew(x):
     for i in range(len(A) - 1):
         if x <= A[i + 1][0]: k = (x - A[i][0]) / (A[i + 1][0] - A[i][0]); return A[i][1] + k * (A[i + 1][1] - A[i][1])
     return x - A[-1][0] + A[-1][1]
-DUR = 58.8
+DUR = WARP['new_end'] + 1.2
 N = int(DUR * SR)
 rng = np.random.default_rng(3)
 def T(n): return np.arange(n) / SR
 def env(n, a=.005, d=.2, curve=4):
     t = T(n); e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) * curve / max(d, 1e-4)); return e
+RAW = False
 def place(buf, x, at, g=1.0):
-    i = int(toNew(at) * SR); j = min(len(buf), i + len(x))
+    i = int((at if RAW else toNew(at)) * SR); j = min(len(buf), i + len(x))
     if i < 0 or i >= len(buf): return
     buf[i:j] += x[:j - i] * g
 def bp(x, lo, hi, order=2):
@@ -93,7 +94,7 @@ for i in range(26): place(sfx, pop(450 + R.random() * 700), 1.95 + i * .045, .22
 place(sfx, pop(900), 4.6, .45); place(sfx, chime(1568, .6), 4.62, .25)
 for i in range(22): place(sfx, pop(500 + R.random() * 600), 6.62 + i * .07, .2)
 # C: dive into the bone
-place(sfx, riser(1.1), 8.2, .45); place(sfx, chime(2093, .7), 8.4, .25)
+place(sfx, riser(toNew(9.3) - toNew(8.2)), 8.2, .45); place(sfx, chime(2093, .7), 8.4, .25)
 # D1: lid lifts, factory pops up, label
 place(sfx, whoosh(.5), 9.8, .3); place(sfx, thud(70, .4, .6), 10.3); place(sfx, boing(260, .4), 10.35, .4); place(sfx, sparkle_sfx(), 11.0, .3)
 # D2: three bones light up
@@ -116,7 +117,7 @@ for i in range(30): place(sfx, tick(), 25.75 + i * .05 + R.random() * .02, .18)
 place(sfx, chime(1319, .9), 26.45, .3); place(sfx, sparkle_sfx(), 27.5, .35)
 # H: cap drops, tension, nucleus ejected
 place(sfx, boing(350, .4), 29.95, .45); place(sfx, sparkle_sfx(), 29.7, .3)
-place(sfx, riser(1.15), 30.9, .5); place(sfx, thud(50, .6, 1.0), 32.05); place(sfx, pop(300), 32.05, .7); place(sfx, whoosh(.5), 32.1, .4); place(sfx, boing(500, .5), 32.15, .3)
+place(sfx, riser(toNew(32.05) - toNew(30.9)), 30.9, .5); place(sfx, thud(50, .6, 1.0), 32.05); place(sfx, pop(300), 32.05, .7); place(sfx, whoosh(.5), 32.1, .4); place(sfx, boing(500, .5), 32.15, .3)
 # I: relief, oxygen pours in, 1 billion
 place(sfx, boing(180, .6), 33.1, .3)
 for i in range(24): place(sfx, pop(1000 + R.random() * 800), 34.25 + i * .09, .14)
@@ -133,7 +134,7 @@ place(sfx, whoosh(.4), 46.25, .4); place(sfx, thud(70, .35, .7), 46.6); place(sf
 place(sfx, pop(700), 47.55, .5); place(sfx, whoosh(1.2), 47.6, .3); place(sfx, sparkle_sfx(), 49.15, .45)
 # M: over 100 million
 for i in range(50): place(sfx, pop(450 + R.random() * 800), 50.15 + i * .07, .13)
-place(sfx, riser(1.0), 51.95, .4); place(sfx, chime(2093, 1.0), 52.97, .4); place(sfx, sparkle_sfx(), 53.0, .4)
+place(sfx, riser(toNew(52.97) - toNew(51.95)), 51.95, .4); place(sfx, chime(2093, 1.0), 52.97, .4); place(sfx, sparkle_sfx(), 53.0, .4)
 # N: trophy, confetti, button
 place(sfx, sparkle_sfx(), 55.0, .45); place(sfx, boing(330, .4), 55.05, .35)
 for i in range(16): place(sfx, pop(900 + R.random() * 900), 55.1 + i * .06, .12)
@@ -171,7 +172,7 @@ def drone(t0, t1, g=1.0):
     place(music, x * .25, t0, g)
 # ---- whimsical comedic underscore (replaces jig) ----
 music = np.zeros(N)
-BEAT = 60 / 112
+BEAT = 60 / 100
 def pizz(m, dur=.45, g=1.0):
     k = ('pz', m, round(dur, 2))
     if k not in plk_cache:
@@ -219,18 +220,21 @@ def sneak(t0, t1, g=1.0):
         t += BEAT * (1 if i % 2 == 0 else 1); i += 1
 
 music = np.zeros(N)
-playful(0, 8.2, DMAJ, .8, glock_on=False)
-place(music, strings((50, 57, 62, 66), 1.3, .4), 8.2)
-playful(9.3, 19.3, DMAJ, .8)
-playful(19.3, 22.35, DM, .7, glock_on=False)
-place(music, strings((50, 57, 62, 65), 3.0, .3), 19.3)
-playful(22.5, 30.9, DMAJ, .85)
-place(music, strings((50, 56, 62), 1.2, .45), 30.9)
-playful(32.2, 45.0, DMAJ, .85)
-playful(45.0, 47.6, DM, .55, glock_on=False, stabs=False)
-playful(47.6, 57.2, DMAJ, .9)
-place(music, strings((50, 57, 62, 66), 1.6, .5), 57.15)
-for m in (62, 66, 69, 74): place(music, pizz(m - 12, .8, .5), 57.2); place(music, glock(m + 12, 1.3, .25), 57.2)
+RAW = True
+n_ = toNew
+playful(0, n_(8.2), DMAJ, .8, glock_on=False)
+place(music, strings((50, 57, 62, 66), 1.3, .4), n_(8.2))
+playful(n_(9.3), n_(19.3), DMAJ, .8)
+playful(n_(19.3), n_(22.35), DM, .7, glock_on=False)
+place(music, strings((50, 57, 62, 65), 3.0, .3), n_(19.3))
+playful(n_(22.5), n_(30.9), DMAJ, .85)
+place(music, strings((50, 56, 62), 1.2, .45), n_(30.9))
+playful(n_(32.2), n_(45.0), DMAJ, .85)
+playful(n_(45.0), n_(47.6), DM, .55, glock_on=False, stabs=False)
+playful(n_(47.6), n_(57.2), DMAJ, .9)
+place(music, strings((50, 57, 62, 66), 1.6, .5), n_(57.15))
+for m in (62, 66, 69, 74): place(music, pizz(m - 12, .8, .5), n_(57.2)); place(music, glock(m + 12, 1.3, .25), n_(57.2))
+RAW = False
 music = lp(music, 6000)
 
 # ---------------- VO + mix ----------------

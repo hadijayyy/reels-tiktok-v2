@@ -26,12 +26,12 @@ async def main():
         lead = words[0]['s'] if words else 0
         for w in words: allw.append({'w': w['w'], 's': round(t + w['s'] - lead, 3), 'e': round(t + w['e'] - lead, 3), 'line': i})
         segs.append({'i': i, 'start': round(t, 3), 'dur': round(dur, 3), 'text': line})
-        gap = 0.32 if line.rstrip().endswith(('?', '!')) else 0.22
+        gap = float(os.environ.get('GAP_Q', .32)) if line.rstrip().endswith(('?', '!')) else float(os.environ.get('GAP', .22))
         t += dur + gap
     with open(f'{out}/list.txt', 'w') as f:
         for s in segs:
             f.write(f"file 's{s['i']:02d}.wav'\n")
-            gap = 0.32 if s['text'].rstrip().endswith(('?', '!')) else 0.22
+            gap = float(os.environ.get('GAP_Q', .32)) if s['text'].rstrip().endswith(('?', '!')) else float(os.environ.get('GAP', .22))
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r=48000:cl=mono', '-t', str(gap), f"{out}/g{s['i']:02d}.wav"], check=True)
             f.write(f"file 'g{s['i']:02d}.wav'\n")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{out}/list.txt', '-c', 'pcm_s16le', f'{out}/vo.wav'], check=True)

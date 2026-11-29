@@ -336,8 +336,9 @@ function confetti(ctx, t, t0, n = 60, seed = 8) {
 // ---------- counter HUD (cells made since the video started: about 2 million per second) ----------
 const fmtID = n => Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 function drawHUD(ctx, t) {
-  const a = clamp((t - 4.6) / .25); if (a <= 0) return;
-  let big = kf(t, [[49.9, 0], [50.5, 1], [54.5, 1], [54.9, 0]]);
+  const to = toOld(t);
+  const a = clamp((to - 4.6) / .25); if (a <= 0) return;
+  let big = kf(to, [[49.9, 0], [50.5, 1], [54.5, 1], [54.9, 0]]);
   const x = 540, y = lerp(255, 760, big), k = lerp(1, 1.75, big) * (.8 + .2 * backOut(a));
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(k, k);
   ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;

@@ -77,13 +77,13 @@ Versi tes (`anatomi-story.tes-vo.mp4`, 17,6 s) memakai klip audio pihak ketiga, 
 
 | File | Durasi | Isi |
 |---|---|---|
-| `stick-figure.sel-darah-merah.mp4` | 58,2 s | Kisah sel darah merah: pabrik di sumsum tulang merah (pinggul, dada, tulang belakang), sel punca membelah, ginjal kirim sinyal saat oksigen turun, ±1 minggu diisi hemoglobin, inti sel dibuang, membawa ±1 miliar molekul oksigen, menyelip di pembuluh sempit, hidup ±120 hari, ditangkap limpa, zat besi didaur ulang |
+| `stick-figure.sel-darah-merah.mp4` | 69,2 s | Kisah sel darah merah: pabrik di sumsum tulang merah (pinggul, dada, tulang belakang), sel punca membelah, ginjal kirim sinyal saat oksigen turun, ±1 minggu diisi hemoglobin, inti sel dibuang, membawa ±1 miliar molekul oksigen, menyelip di pembuluh sempit, hidup ±120 hari, ditangkap limpa, zat besi didaur ulang |
 
-Gaya `/stick-figure` (dunia kartun cerah, garis tebal, whip transition, caption 1–2 kata) dengan narasi bahasa Indonesia edge-tts (Ardi, +12%, +3Hz). Penghitung di atas layar menghitung 2 juta sel per detik sejak video mulai, jadi saat kalimat "lebih dari seratus juta" diucapkan angkanya memang sudah lewat 100.000.000.
+Gaya `/stick-figure` (dunia kartun cerah, garis tebal, whip transition, caption 1–2 kata) dengan narasi bahasa Indonesia edge-tts (Ardi, kecepatan normal +0%, +2Hz, jeda antarkalimat 0,5 s). Penghitung di atas layar menghitung 2 juta sel per detik sejak video mulai, jadi saat kalimat "lebih dari seratus juta" diucapkan angkanya memang sudah lewat 100.000.000.
 
 Source di `src/stick-sel-darah/` (folder reel untuk engine `skills/stick-figure/engine`):
-- `script.json`: narasi; `audio/words.json` timing per kata dari edge-tts, `audio/words_new.json` versi caption (tanda baca dan angka).
+- `script.json`: narasi; `audio/words.json` timing per kata dari edge-tts, `audio/words_new.json` versi caption (tanda baca dan angka). Shot di `shots.js` ditulis dengan timing versi pertama (`audio/words_ref.json`, lebih cepat); `audio/warp.json` memetakannya ke narasi yang sekarang, jadi animasi dan SFX ikut melambat.
 - `web/env2.js`: properti baru (sel darah merah, sel muda + inti, sel punca, tulang, kerangka, ginjal, limpa, pabrik, penghitung); `web/shots.js`: 16 shot.
 - `audio.py`: musik dan SFX sintetis di bawah suara.
 
-Render: buat VO dengan `scripts/vo_id.py script.json audio id-ID-ArdiNeural +12% +3Hz` (dari `src/anatomi-story`), `python audio.py`, lalu `node <engine>/tools/render.js segments 0,1,...,15` dan gabungkan `seg/shot_*.mp4` dengan `audio/mix.wav`.
+Render: buat VO dengan `GAP=.5 GAP_Q=.65 python scripts/vo_id.py script.json audio id-ID-ArdiNeural +0% +2Hz` (dari `src/anatomi-story`), `python audio.py`, lalu `node <engine>/tools/render.js segments 0,1,...,15` dan gabungkan `seg/shot_*.mp4` dengan `audio/mix.wav`.
