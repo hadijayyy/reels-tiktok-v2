@@ -150,7 +150,7 @@ const water = (() => {
         float cd = 0.0;
         if (inside) {
           cd = texture2D(tCoast, uv).r * 12.75;
-          float thr = uFlood > 0.02 ? uFlood + (fbm(vW.xz * 0.9) - 0.5) * 1.6 : 0.03;
+          float thr = uFlood > 0.02 ? max(uFlood + (fbm(vW.xz * 0.9) - 0.5) * 1.6, 0.03) : 0.03;
           if (cd > thr) discard;
         } else if (vW.z > -uMapH * 0.5 + 6.0) discard;
         vec3 v = normalize(cameraPosition - vW);
@@ -335,9 +335,7 @@ function label(type, text, ll, dy, t0, t1, cls = '', stem = 60) {
 }
 const MJ = () => MASJID, MON = [-6.1754, 106.8272];
 // S0 cold open (2050)
-label('call', 'TANGGUL PANTAI', [-6.1035, 106.787], 0.16, 0.6, 4.7, 'teal', 50);
-label('pill', 'Pluit', [-6.123, 106.792], 0.05, 0.9, 4.7); label('pill', 'Muara Baru', [-6.108, 106.810], 0.05, 1.1, 4.7);
-label('pill', 'Ancol', [-6.124, 106.842], 0.05, 1.2, 4.7); label('pill', 'Monas', MON, 0.56, 1.4, 4.7);
+label('call', 'TANGGUL PANTAI', [-6.1015, 106.803], 0.12, 0.6, 4.7, 'teal', 50); label('pill', 'Ancol', [-6.124, 106.842], 0.05, 1.2, 4.7); label('pill', 'Monas', MON, 0.56, 1.4, 4.7);
 // S1 prolog
 label('call', 'MONAS', MON, 0.56, 5.2, 10.4, '', 70);
 label('pill', 'Kota Tua', [-6.1352, 106.8133], 0.06, 5.5, 10.4); label('pill', 'Pluit', [-6.117, 106.790], 0.06, 5.7, 10.4);
