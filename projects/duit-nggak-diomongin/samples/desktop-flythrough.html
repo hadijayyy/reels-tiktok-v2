@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>sample desktop-flythrough</title>
+<link rel="stylesheet" href="fonts.css">
+<style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#sub{position:absolute;left:50%;top:1560px;transform:translateX(-50%);background:rgba(26,26,32,.72);color:#fff;border-radius:22px;padding:20px 36px;font:700 42px 'Instrument Sans';white-space:nowrap}
+#disc{position:absolute;left:60px;top:1680px;font:500 20px 'IBM Plex Mono';letter-spacing:.12em;color:rgba(40,36,30,.75)}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div id="sub">Setahun? Empat belas juta.</div><div id="disc">EDUKASI, BUKAN SARAN KEUANGAN.</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+await Promise.all(['700 40px "Instrument Sans"', '500 40px "Instrument Sans"', '600 40px "IBM Plex Mono"', '500 40px "IBM Plex Mono"'].map(f => document.fonts.load(f)));
+
+const W = 1080, H = 1920;
+const COL = { paper: '#e5e9ed', dot: '#c8cfd7', card: '#fdfdfc', ink: '#20252b', mute: '#7f8790', line: '#e0e4e8', red: '#d23a3a', yel: '#f6d33c' };
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.setPixelRatio(1);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#d9d2c6'); scene.fog = new THREE.FogExp2('#d9d2c6', 0.11);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.25;
+
+let s = 3; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
+  const im = g.getImageData(0, 0, w, h); for (let i = 0; i < im.data.length; i += 4) { const n = (rnd() - .5) * 6; im.data[i] += n; im.data[i + 1] += n; im.data[i + 2] += n; } g.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const mat = (o) => new THREE.MeshStandardMaterial({ roughness: .85, metalness: 0, ...o });
+
+// ---- desk (light oak planks)
+const oak = canvasTex(2048, 2048, (g, w, h) => {
+  const pw = 256; for (let p = 0; p < w / pw; p++) { const b = 200 + rnd() * 18; g.fillStyle = `rgb(${b},${b * .8},${b * .6})`; g.fillRect(p * pw, 0, pw, h);
+    for (let k = 0; k < 70; k++) { g.strokeStyle = `rgba(120,80,40,${.04 + rnd() * .06})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); const x = p * pw + rnd() * pw; g.moveTo(x, 0);
+      for (let y = 0; y <= h; y += 64) g.lineTo(x + Math.sin(y * .004 + k) * 6, y); g.stroke(); }
+    g.fillStyle = 'rgba(90,60,30,.25)'; g.fillRect(p * pw, 0, 3, h); }
+});
+oak.wrapS = oak.wrapT = THREE.RepeatWrapping; oak.repeat.set(2, 2);
+const desk = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), mat({ map: oak, roughness: .7 })); desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+
+// ---- dotted paper mat
+const MW = 2.4, MH = 3.6;
+const dots = canvasTex(1200, 1800, (g, w, h) => { g.fillStyle = COL.paper; g.fillRect(0, 0, w, h); g.fillStyle = COL.dot; const step = w / (MW / 0.03) * 1;
+  for (let y = step / 2; y < h; y += step) for (let x = step / 2; x < w; x += step) { g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); } });
+const matM = new THREE.Mesh(new RoundedBoxGeometry(MW, 0.006, MH, 2, 0.003), [mat({ color: COL.paper }), mat({ color: COL.paper }), mat({ map: dots }), mat({ color: COL.paper }), mat({ color: COL.paper }), mat({ color: COL.paper })]);
+matM.position.set(0, 0.003, 0.2); matM.receiveShadow = true; scene.add(matM);
+
+// ---- a card = rounded slab with a printed top
+function card(w, d, th, tex, color = COL.card) {
+  const grp = new THREE.Group();
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(w, th, d, 3, Math.min(w, d) * 0.08), mat({ color, roughness: .8 })); slab.castShadow = slab.receiveShadow = true; grp.add(slab);
+  if (tex) { const top = new THREE.Mesh(new THREE.PlaneGeometry(w * .94, d * .96), mat({ map: tex, roughness: .9 })); top.rotation.x = -Math.PI / 2; top.position.y = th / 2 + 0.0005; top.receiveShadow = true; grp.add(top); }
+  scene.add(grp); return grp;
+}
+// phone: dark bezel + calculator UI
+const calc = canvasTex(600, 1240, (g, w, h) => {
+  g.fillStyle = COL.card; g.fillRect(0, 0, w, h);
+  g.fillStyle = COL.ink; g.font = '600 26px "IBM Plex Mono"'; g.fillText('21.04', 40, 52); g.textAlign = 'right'; g.fillText('25 · 87%', w - 40, 52); g.textAlign = 'left';
+  g.font = '700 46px "Instrument Sans"'; g.fillText('Kalkulator', 40, 150);
+  g.fillStyle = COL.line; g.fillRect(40, 180, w - 80, 3);
+  g.fillStyle = COL.mute; g.textAlign = 'right'; g.font = '600 50px "IBM Plex Mono"'; g.fillText('1.227.000 × 12 =', w - 40, 380);
+  g.fillStyle = COL.red; g.font = '700 108px "Instrument Sans"'; g.fillText('14.724.000', w - 34, 520);
+  g.fillStyle = COL.mute; g.font = '500 24px "IBM Plex Mono"'; g.fillText('R U P I A H  ·  S E T A H U N', w - 40, 574);
+  const keys = ['C', '÷', '×', '⌫', '7', '8', '9', '−', '4', '5', '6', '+', '1', '2', '3', '='];
+  keys.forEach((k, i) => { const x = 40 + (i % 4) * 132, y = 660 + Math.floor(i / 4) * 132; g.fillStyle = k === '=' ? COL.ink : '#eef1f4'; g.beginPath(); g.roundRect(x, y, 116, 112, 26); g.fill();
+    g.fillStyle = k === '=' ? '#fff' : COL.ink; g.textAlign = 'center'; g.font = '600 44px "IBM Plex Mono"'; g.fillText(k, x + 58, y + 72); });
+});
+const phone = card(0.5, 1.02, 0.03, null, '#23272e'); phone.position.set(0.24, 0.021, 0.12); phone.rotation.y = -0.06;
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.93), mat({ map: calc, roughness: .55 })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.0155; scr.receiveShadow = true; phone.add(scr);
+
+// receipt cards (the four installments)
+const items = [['SEPATU', 'Rp189.000', '4/6'], ['HP', 'Rp450.000', '7/12'], ['TIKET KONSER', 'Rp276.000', '2/3'], ['HEADPHONE', 'Rp312.000', '3/6']];
+items.forEach(([n, v, k], i) => {
+  const t = canvasTex(560, 300, (g, w, h) => { g.fillStyle = COL.card; g.fillRect(0, 0, w, h); g.fillStyle = COL.mute; g.font = '600 30px "IBM Plex Mono"'; g.fillText(n.split('').join(' '), 34, 70);
+    g.fillStyle = COL.ink; g.font = '700 82px "Instrument Sans"'; g.fillText(v, 30, 180); g.fillStyle = COL.mute; g.font = '500 28px "IBM Plex Mono"'; g.fillText('/ BULAN · CICILAN ' + k, 34, 250); });
+  const cd = card(0.4, 0.22, 0.012, t); cd.position.set(-0.43 + (i % 2) * 0.03, 0.01, -0.27 + i * 0.27); cd.rotation.y = 0.07 - i * 0.045;
+});
+
+// monitor at the back (screen off, matte) + yellow sticky note #1
+const mon = new THREE.Group(); scene.add(mon);
+const body = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.75, 0.05, 3, 0.02), mat({ color: '#2a2d33', roughness: .6 })); body.position.y = 0.62; body.castShadow = true; mon.add(body);
+const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.22, 0.67), mat({ color: '#1a1c20', roughness: .35 })); glass.position.set(0, 0.62, 0.0255); mon.add(glass);
+const neck = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.05), mat({ color: '#9aa0a8', metalness: .6, roughness: .4 })); neck.position.set(0, 0.17, -0.05); neck.castShadow = true; mon.add(neck);
+const foot = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.02, 0.3, 2, 0.01), mat({ color: '#9aa0a8', metalness: .6, roughness: .4 })); foot.position.set(0, 0.01, -0.05); foot.castShadow = true; mon.add(foot);
+mon.position.set(0, 0, -0.92);
+const stex = canvasTex(400, 400, (g, w, h) => { g.fillStyle = COL.yel; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.06)'; g.fillRect(0, 0, w, 60);
+  g.fillStyle = 'rgba(32,37,43,.55)'; g.font = '500 26px "IBM Plex Mono"'; g.fillText('# 1  ·  M A L A M  I N I', 30, 110);
+  g.fillStyle = COL.ink; g.font = '700 64px "Instrument Sans"'; ['iDebKu.', 'Jumlahin.', 'Max 30%.'].forEach((l, i) => g.fillText(l, 30, 200 + i * 76)); });
+const note = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36, 8, 8), mat({ map: stex, side: THREE.DoubleSide, roughness: .9 }));
+const pa = note.geometry.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); pa.setZ(i, y < 0 ? (y * y) * 0.5 : 0); } pa.needsUpdate = true; note.geometry.computeVertexNormals();
+note.position.set(-0.4, 0.5, 0.03); note.rotation.z = 0.05; note.castShadow = true; mon.add(note);
+
+// props: mug, pen, earbuds case
+const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.1, 0.24, 40), mat({ color: '#c9d6df', roughness: .45 })); mug.position.set(0.6, 0.12, -0.55); mug.castShadow = true; scene.add(mug);
+const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 16), mat({ color: COL.ink, roughness: .4 })); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.5; pen.position.set(-0.28, 0.013, 0.86); pen.castShadow = true; scene.add(pen);
+const buds = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.08, 0.15, 4, 0.035), mat({ color: '#f4f4f2', roughness: .35 })); buds.position.set(0.66, 0.04, 0.82); buds.castShadow = true; scene.add(buds);
+
+// ---- voxel cast: the notification bell (pixel sprite popped up into a toy)
+const SPR = [
+  '.....rr.....', '....rrrr....', '...rrrrrr...', '..rrrrrrrr..', '..rkrrrrkr..', '..rkrrrrkr..', '..rrrrrrrr..', '.rrrrrrrrrr.', 'rrrrrrrrrrrr', '.....yy.....'];
+const pal = { r: '#e0483e', k: '#111111', y: '#f2c94c' }, PX = 0.0085;
+const vox = new THREE.Group(); const bg = new RoundedBoxGeometry(PX * .96, PX * .96, 1, 1, PX * .18);
+SPR.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === '.') return; const depth = ch === 'k' ? PX * 3.4 : PX * (2.2 + Math.min(i, 11 - i) * .5);
+  const m = new THREE.Mesh(bg, mat({ color: pal[ch], roughness: .55 })); m.scale.z = depth; m.position.set((i - 5.5) * PX, (SPR.length - j) * PX, 0); m.castShadow = true; vox.add(m); }));
+vox.position.set(0.12, 0.007, -0.6); vox.rotation.y = 0.12; vox.scale.setScalar(2.4); scene.add(vox);
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.09, 0.1, 64), new THREE.MeshBasicMaterial({ color: COL.red, transparent: true, opacity: .55 })); ring.rotation.x = -Math.PI / 2; ring.position.set(0.12, 0.008, -0.6); ring.scale.setScalar(1.6); scene.add(ring);
+
+// ---- light: low warm sun from back-left + sky/ground fill
+const sun = new THREE.DirectionalLight('#ffe2b8', 2.3); sun.position.set(-3.2, 1.6, -2.2); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -2.2, right: 2.2, top: 2.2, bottom: -2.2, near: 0.1, far: 10 }); sun.shadow.radius = 4; sun.shadow.bias = -0.0004; scene.add(sun);
+scene.add(new THREE.HemisphereLight('#bcd3ff', '#d8b98e', 0.7));
+// window light patches
+const wl = canvasTex(512, 512, (g, w, h) => { g.filter = 'blur(26px)'; g.fillStyle = 'rgba(255,214,160,.9)'; [[60, 60], [270, 60], [60, 270], [270, 270]].forEach(([x, y]) => g.fillRect(x, y, 180, 180)); });
+const patch = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: wl, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false }));
+patch.rotation.x = -Math.PI / 2; patch.rotation.z = 0.6; patch.position.set(0.5, 0.008, 0.2); scene.add(patch);
+
+// ---- camera: steep, subject held ~110 px above centre
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.05, 30); cam.position.set(0, 2.75, 2.55); cam.lookAt(0, 0.22, -0.2);
+cam.setViewOffset(W, H, 0, 40, W, H);
+r.render(scene, cam);
+window.READY = true;
+</script></body></html>
