@@ -59,4 +59,5 @@ window.render = t => { TC = t; SH = shutterAt(t); caps(t); post.composer.render(
 window.EV = ev;
 applyAt(0, 0, 0); renderer.compile(scene, camera);
 window.READY = true;
+window.CAM = camera;
 window.DBG = (t, names = []) => { applyAt(t, 0, 0); const r = { cam: camera.position.toArray().map(v => +v.toFixed(3)), tg: rig.target(t).toArray().map(v => +v.toFixed(3)) }; for (const n of names) r[n] = ctx.subj[n](t).toArray().map(v => +v.toFixed(3)); return r; };

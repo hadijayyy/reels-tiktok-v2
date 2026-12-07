@@ -21,7 +21,7 @@ export const CARDS = {
   r3: { c: V(-.45, 0, .30), w: .27, h: .14, yaw: -.05 },
   ojk: { c: V(.38, 0, -.10), w: .34, h: .42, yaw: -.04 },
   pad: { c: V(-.20, 0, -.46), w: .16, h: .16, yaw: .06 },
-  end: { c: V(.34, 0, .56), w: .40, h: .28, yaw: -.06 },
+  end: { c: V(.16, 0, .80), w: .40, h: .28, yaw: -.05 },
 };
 export const at = (n, u, v, y = TOP) => { const d = CARDS[n]; return V(u / 1000 - d.w / 2, y, v / 1000 - d.h / 2).applyAxisAngle(YAX, d.yaw).add(d.c); };
 const MON = { c: V(.02, 0, -.78), w: .86, h: .50, lift: .17 };
@@ -91,7 +91,7 @@ function screen(c, st) {
     } else {   // dark glass: the office lights reflected
       const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.48, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.10)'); g.addColorStop(.56, 'rgba(255,255,255,0)');
       c.fillStyle = g; K.rr(c, 11, 11, w - 22, h - 22, 28); c.fill();
-      c.fillStyle = 'rgba(255,248,230,.16)'; for (let i = 0; i < 3; i++) { K.rr(c, 60 + i * 64, 70, 40, 150, 6); c.fill(); }
+      c.fillStyle = 'rgba(255,248,230,.10)'; K.rr(c, 70, 60, 160, 26, 6); c.fill(); K.rr(c, 70, 104, 160, 26, 6); c.fill();
     }
   } else if (st.mode === 'call') {
     frame(c, w, h);
@@ -213,8 +213,8 @@ export function build(ctx) {
   // ── cast: four tagihan slips ──
   const cast = HUES.map(([a, b], i) => makeMonster(toArt(SLIP, { X: a, S: b, K: '#0d0d0d' }), .0068, 'slip' + i));
   cast.forEach(m => scene.add(m.root));
-  const slipRest = i => at('phone', 52, 294 + i * 74, .013);
-  const onReceipt = i => at('r' + i, 220, 84, .007);
+  const slipRest = i => at('phone', 300, 294 + i * 74, .013);
+  const onReceipt = i => at('r' + i, 262, 70, .007);
   const onGrid = at('ojk', 300, 248, .006);
 
   // ── sound + cue events ──
@@ -231,15 +231,15 @@ export function build(ctx) {
   Object.assign(subj, {
     phone: () => at('phone', 150, 300, 0), phoneTop: () => at('phone', 150, 200, 0), tent: () => V(-.06, .07, .07),
     rcpt: () => V(-.44, 0, .03), calcNum: () => at('phone', 160, 290, 0), ojk: () => at('ojk', 170, 200, 0),
-    pad: () => V(S.c.x, 0, S.c.z), monNote: () => noteMonPos.clone().setY(MON.lift + .08), wide: () => V(0, 0, -.06), endc: () => V(E.c.x - .1, 0, E.c.z - .12),
+    pad: () => V(S.c.x, 0, S.c.z), monNote: () => noteMonPos.clone().setY(MON.lift + .08), wide: () => V(0, 0, -.06), endc: () => V(-.02, 0, .2),
   });
 
   // big red number that rises out of the calculator
   const [bcv, bc] = K.canvas(420, 110, 3); bc.clearRect(0, 0, 420, 110); K.txt(bc, '14.724.000', 210, 58, { size: 84, wt: 700, font: K.SANS, col: C.red, align: 'center' });
-  const big = new THREE.Mesh(new THREE.PlaneGeometry(.42, .11), new THREE.MeshStandardMaterial({ map: world.tex(bcv), transparent: true, alphaTest: .2, side: THREE.DoubleSide, roughness: .5 }));
+  const big = new THREE.Mesh(new THREE.PlaneGeometry(.30, .0786), new THREE.MeshStandardMaterial({ map: world.tex(bcv), transparent: true, alphaTest: .2, side: THREE.DoubleSide, roughness: .5 }));
   big.castShadow = true; scene.add(big);
   const [ycv, yc] = K.canvas(300, 70, 3); yc.clearRect(0, 0, 300, 70); yc.fillStyle = C.ink; K.rr(yc, 0, 6, 300, 58, 29); yc.fill(); K.txt(yc, 'RUPIAH · SETAHUN', 150, 36, { size: 22, wt: 600, col: '#fff', align: 'center', ls: 3 });
-  const yr = new THREE.Mesh(new THREE.PlaneGeometry(.2, .047), new THREE.MeshStandardMaterial({ map: world.tex(ycv), transparent: true, alphaTest: .2, side: THREE.DoubleSide })); scene.add(yr);
+  const yr = new THREE.Mesh(new THREE.PlaneGeometry(.15, .035), new THREE.MeshStandardMaterial({ map: world.tex(ycv), transparent: true, alphaTest: .2, side: THREE.DoubleSide })); scene.add(yr);
 
   const M4 = new THREE.Matrix4(), Qn = new THREE.Quaternion(), Sv = new THREE.Vector3();
   return t => {
@@ -288,8 +288,8 @@ export function build(ctx) {
     // ── the big number ──
     const br = pop(t, T.rise, .55, .03), bu = seg(t, T.rise, T.rise + .5), bfall = seg(t, T.ojk - .6, T.ojk - .2);
     big.visible = yr.visible = t >= T.rise && bfall < 1;
-    if (big.visible) { const base = at('phone', 150, 300, .02); big.position.copy(base).add(V(0, .05 + .07 * eo(bu) + br.y, -.06)); big.quaternion.copy(ctx.camera.quaternion); const s = (.6 + .5 * back(bu, 2.4)) * (1 - ei(bfall)); big.scale.setScalar(Math.max(.001, s));
-      yr.position.copy(big.position).add(V(0, -.075 * s, 0)); yr.quaternion.copy(ctx.camera.quaternion); yr.scale.setScalar(Math.max(.001, s * eo(seg(t, T.rise + .25, T.rise + .5)))); }
+    if (big.visible) { const base = at('phone', 150, 300, .02); big.position.copy(base).add(V(0, .09 + .07 * eo(bu) + br.y, -.2)); big.quaternion.copy(ctx.camera.quaternion); const s = (.55 + .35 * back(bu, 2.4)) * (1 - ei(bfall)); big.scale.setScalar(Math.max(.001, s));
+      yr.position.copy(big.position).add(V(0, -.062 * s, 0)); yr.quaternion.copy(ctx.camera.quaternion); yr.scale.setScalar(Math.max(.001, s * eo(seg(t, T.rise + .25, T.rise + .5)))); }
 
     // ── the four slips ──
     cast.forEach((m, i) => {
@@ -300,11 +300,11 @@ export function build(ctx) {
       pos = hp.pos; if (hp.air !== null) sq = squash(t, [ti + .45], [ti - .05], hp.air);
       if (t >= ti + .45) { const bb = beatBounce(t, ti + .45, T.calc - .3, .008, i * .12); pos.y += bb.y; sq *= bb.sq; }
       // into the calculator: all four hop back onto the phone and get squashed by the sum
-      const tc = T.calcK[i], hp2 = hops(t, [{ t0: tc - .1, t1: tc + .3, from: onReceipt(i), to: at('phone', 60 + i * 60, 470, .013), h: .1 }], null);
+      const tc = T.calcK[i], hp2 = hops(t, [{ t0: tc - .1, t1: tc + .3, from: onReceipt(i), to: at('phone', 60 + i * 60, 470, .013), h: .1 }], onReceipt(i));
       if (t >= tc - .1) { pos = hp2.pos; if (hp2.air !== null) sq = squash(t, [tc + .3], [tc - .1], hp2.air); }
       if (t >= T.year) { const s2 = seg(t, T.year, T.year + .2); sq *= 1 - .35 * Math.sin(Math.PI * s2); }
       // the context: slip 1 hops onto the OJK grid ("persis kayak gua"); the rest stay on the phone
-      if (i === 1) { const hp3 = hops(t, [{ t0: T.meToo, t1: T.meToo + .5, from: at('phone', 120, 470, .013), to: onGrid, h: .16 }], null); if (t >= T.meToo) { pos = hp3.pos; if (hp3.air !== null) sq = squash(t, [T.meToo + .5], [T.meToo], hp3.air); } }
+      if (i === 1) { const hp3 = hops(t, [{ t0: T.meToo, t1: T.meToo + .5, from: at('phone', 120, 470, .013), to: onGrid, h: .16 }], at('phone', 120, 470, .013)); if (t >= T.meToo) { pos = hp3.pos; if (hp3.air !== null) sq = squash(t, [T.meToo + .5], [T.meToo], hp3.air); } }
       // the peak: each slip flattens back into a sticker and fades as its app is deleted
       const td = T.del[i] + .35; if (t >= td) { const rp = seg(t, td, td + .3); hinge = 1 - ss(rp); e = 1 - ss(rp); scale = 1 - ei(seg(t, td + .2, td + .5)); }
       yaw = i === 1 && t >= T.meToo ? -.3 : 0;
@@ -324,30 +324,30 @@ export function build(ctx) {
 export function keys(ctx) {
   const T = ctx.T, R = { ease: 1 };
   return [
-    [0, 'phone', .78, .32, .95, 40],
-    [T.inMoney, 'phone', .74, .26, .98, 40],
-    [T.tent + .2, 'phoneTop', .86, .16, .82, 40],
-    [T.items[0] - .45, 'phoneTop', .88, .12, .84, 40, null, R],
-    [T.items[0] + .1, 'rcpt', 1.0, .36, 1.02, 40],
-    [T.items[3] + .6, 'rcpt', .92, .30, 1.05, 40, null, R],
-    [T.calc + .15, 'calcNum', .74, -.05, 1.12, 40],
-    [T.rise - .2, 'calcNum', .68, -.04, 1.14, 40, null, R],
-    [T.rise + .4, 'calcNum', .84, .0, .92, 40],
-    [T.unused - .2, 'calcNum', .9, .05, .9, 40, null, R],
-    [T.unused + .3, 'rcpt', 1.05, .3, 1.0, 40],
-    [T.ojk - .35, 'rcpt', 1.0, .28, 1.0, 40, null, R],
-    [T.ojk + .2, 'ojk', .86, -.22, 1.08, 40],
-    [T.meToo + .8, 'ojk', .82, -.18, 1.1, 40, null, R],
-    [T.home + .1, 'phone', .7, .08, .9, 40],
-    [T.dark + .8, 'phone', .56, .04, .78, 38, null, R],
-    [T.pad + .1, 'pad', .7, .25, .78, 40],
-    [T.write[2] + .7, 'pad', .62, .22, .82, 40, null, R],
-    [T.stick + .55, 'monNote', .7, .12, .38, 40],
-    [T.call - .4, 'monNote', .66, .08, .36, 40, null, R],
-    [T.call + .3, 'phone', .8, -.12, 1.0, 40],
-    [T.endCard - .3, 'phone', .86, -.1, 1.02, 40, null, R],
-    [T.endCard + .4, 'wide', 2.15, .08, 1.0, 40],
-    [ctx.DUR, 'wide', 2.22, .12, 1.02, 40],
+    [0, 'phone', 1.22, .16, 1.0, 40],
+    [T.inMoney, 'phone', 1.18, .12, 1.02, 40],
+    [T.tent + .2, 'phoneTop', 1.3, .1, .92, 40],
+    [T.items[0] - .45, 'phoneTop', 1.32, .08, .92, 40, null, R],
+    [T.items[0] + .1, 'rcpt', 1.3, .12, 1.08, 40],
+    [T.items[3] + .6, 'rcpt', 1.24, .1, 1.1, 40, null, R],
+    [T.calc + .15, 'calcNum', 1.0, -.03, 1.1, 40],
+    [T.rise - .2, 'calcNum', .96, -.02, 1.12, 40, null, R],
+    [T.rise + .4, 'calcNum', 1.08, .0, .98, 40],
+    [T.unused - .2, 'calcNum', 1.1, .03, .96, 40, null, R],
+    [T.unused + .3, 'rcpt', 1.3, .14, 1.06, 40],
+    [T.ojk - .35, 'rcpt', 1.26, .12, 1.06, 40, null, R],
+    [T.ojk + .2, 'ojk', 1.12, -.08, 1.1, 40],
+    [T.meToo + .8, 'ojk', 1.08, -.06, 1.12, 40, null, R],
+    [T.home + .1, 'phone', 1.22, .05, .98, 40],
+    [T.dark + .8, 'phone', 1.14, .03, .92, 38, null, R],
+    [T.pad + .1, 'pad', .86, .2, .86, 40],
+    [T.write[2] + .7, 'pad', .8, .18, .9, 40, null, R],
+    [T.stick + .55, 'monNote', 1.0, .1, .42, 40],
+    [T.call - .4, 'monNote', .96, .08, .4, 40, null, R],
+    [T.call + .3, 'phone', 1.05, -.06, 1.02, 40],
+    [T.endCard - .3, 'phone', 1.1, -.05, 1.04, 40, null, R],
+    [T.endCard + .4, 'endc', 2.95, .04, 1.05, 40],
+    [ctx.DUR, 'endc', 3.05, .06, 1.06, 40],
   ];
 }
 export const shakes = ctx => [[ctx.T.rise, .003, 9], [ctx.T.stick + .45, .004, 9], [ctx.T.endCard + .35, .005, 8]];

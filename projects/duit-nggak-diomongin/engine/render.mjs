@@ -20,7 +20,7 @@ const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
 page.on('pageerror', e => console.log('PAGE ERR', e.message));
 page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text().slice(0, 300)); });
 await page.goto(`http://127.0.0.1:${server.address().port}/engine/index.html?eps=${eps}&n=${n}`);
-await page.waitForFunction(() => window.READY === true, null, { timeout: 300000 });
+await page.waitForFunction(() => window.READY === true, null, { timeout: 240000 }).catch(e => { console.log('READY timeout'); process.exit(1); });
 const DUR = await page.evaluate(() => window.DUR);
 const shot = async (t, file, type = 'jpeg') => { await page.evaluate(t => window.render(t), t); return page.screenshot({ path: file, type, ...(type === 'jpeg' ? { quality: 88 } : {}) }); };
 

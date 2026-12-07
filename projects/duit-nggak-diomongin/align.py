@@ -2,7 +2,7 @@
 Usage: python align.py eps1  ->  <eps>/audio/subs.json  {dur, lines:[{id,t0,t1}], cues:[{line,show,say,t0,t1,words:[[w,t0,t1]]}]}"""
 import os, sys, json, re, difflib
 from faster_whisper import WhisperModel
-import soundfile as sf
+import soundfile as sf, librosa
 
 HERE = os.path.dirname(os.path.abspath(__file__)); EPS = sys.argv[1]
 S = json.load(open(f"{HERE}/{EPS}/script.json")); LINES = json.load(open(f"{HERE}/{EPS}/audio/lines.json"))
@@ -11,7 +11,8 @@ model = WhisperModel("small", device="cpu", compute_type="int8")
 cues, report = [], []
 for ln, lt in zip(S["lines"], LINES):
     wav = f"{HERE}/{EPS}/audio/line_{ln['id']}.wav"; dur = sf.info(wav).duration
-    segs, _ = model.transcribe(wav, language="id", word_timestamps=True, beam_size=5, vad_filter=False)
+    a16, _ = librosa.load(wav, sr=16000, mono=True)
+    segs, _ = model.transcribe(a16, language="id", word_timestamps=True, beam_size=5, vad_filter=False)
     hyp = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
     ref = [(ci, w) for ci, c in enumerate(ln["cues"]) for w in c["say"].split()]
     a, b = [norm(w) for _, w in ref], [norm(w) for w, _, _ in hyp]
