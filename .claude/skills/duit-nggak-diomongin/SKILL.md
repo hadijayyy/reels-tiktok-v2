@@ -51,7 +51,7 @@ VoxCPM2 (engine VoiceStudio, Apache-2.0), clone dari `audio/voice/narator_ref.wa
 
 - Engine: `cd engine && npm install` (three@0.170, @fontsource instrument-sans + ibm-plex-mono). Playwright global sudah ada.
 - Suara: venv Python dengan `torch torchaudio` (index CPU pytorch) + `voxcpm==2.0.3`; model `openbmb/VoxCPM2` (±5 GB, unduh otomatis). Timing: `faster-whisper`.
-- Render ±1 s/frame/proses di 4 sub-frame (kualitas "Standar", tanpa DOF); 4 proses paralel.
+- Render ±9 s/frame/proses di 4 sub-frame (kualitas "Standar", tanpa DOF, swiftshader); 4 proses paralel → episode 80 s ≈ 1,5 jam. Jalankan di background.
 
 ## QA sebelum serah
 
