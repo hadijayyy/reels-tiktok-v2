@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Krismon 1998 · Peta Cuan</title>
+<link rel="stylesheet" href="brand/brand.css">
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B0F14; }
+#stage, #ui { position: absolute; inset: 0; } #ui { pointer-events: none; }
+canvas { position: absolute; left: 0; top: 0; }
+#labels { position: absolute; inset: 0; }
+#dip { position: absolute; inset: 0; background: #0B0F14; opacity: 0; }
+#open { opacity: 0; } #openHead em { font-style: normal; }
+#sweep { position: absolute; inset: 0; opacity: 0; }
+#sweepSvg { position: absolute; left: 0; top: 0; }
+.pc-stat { position: absolute; left: 60px; top: 560px; background: rgba(11,15,20,.92); border-radius: 16px; padding: 22px 30px 26px; box-shadow: 0 12px 34px rgba(0,0,0,.4); transform-origin: left top; }
+.pc-stat .k { font: 500 20px 'PC Num'; letter-spacing: 2px; color: var(--kabut); }
+.pc-stat .n { font: 600 120px/1.05 'PC Num'; letter-spacing: -4px; color: var(--turun); margin-top: 6px; }
+.pc-stat .s { font: 700 32px 'PC Head'; color: var(--paper); letter-spacing: -.5px; }
+#ask { position: absolute; left: 60px; right: 60px; top: 760px; opacity: 0; }
+.attr { position: absolute; left: 44px; top: 1636px; font: 500 13px 'PC Num'; color: rgba(245,242,234,.5); }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ui">
+  <div class="grade-tint"></div>
+  <div id="labels"></div>
+  <div id="dip"></div>
+  <div id="scrim" class="pc-scrim"></div>
+  <div id="open" class="pc-open">
+    <div class="tag">JUNI 1997 → JUNI 1998 · RP/US$</div>
+    <div class="from" id="openFrom">Rp2.380</div>
+    <div class="to" id="openTo">Rp2.380</div>
+    <div class="pc-head" id="openHead">Satu dolar jadi <span class="pc-mark">7 kali lebih mahal</span> dalam setahun.</div>
+  </div>
+  <div id="sweep"><svg id="sweepSvg" width="1080" height="1920"></svg>
+    <div class="pc-sweep"><div class="lbl"><span>TARIK GRAFIK KE KIRI</span>Kita mundur<br>ke <span class="pc-mark" style="display:inline;font:inherit;letter-spacing:inherit;color:var(--ink);margin:0">Juni 1997</span></div></div></div>
+  <div id="ticker" class="pc-ticker" style="opacity:0">
+    <div class="row"><span class="sym">RP/US$ · KURS</span><span class="span" id="tkSpan"></span></div>
+    <div class="row"><div class="val" id="tkVal"></div><span class="pc-delta turun" id="tkDelta"></span></div>
+    <svg id="tkSpark" width="592" height="58"></svg>
+  </div>
+  <div id="bab" class="pc-bab" style="opacity:0"><span class="chip" id="babChip"></span><div class="title" id="babTitle"></div></div>
+  <div id="stat" class="pc-stat" style="opacity:0"><div class="k" id="statK"></div><div class="n" id="statN"></div><div class="s" id="statS"></div></div>
+  <div id="ask" class="pc-head">Kalau kamu atau keluargamu mengalami masa itu, <span class="pc-mark">apa yang paling terasa?</span></div>
+  <div id="cap" class="pc-cap" style="opacity:0"></div>
+  <div class="pc-disc">Edukasi, bukan ajakan beli/jual.</div>
+  <div class="attr">Peta: Sentinel-2 cloudless 2016 © EOX (CC BY 4.0) · AWS Terrain Tiles · Visualisasi disederhanakan</div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

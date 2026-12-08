@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Peta Cuan · Pinjol anak muda</title>
+<link rel="stylesheet" href="brand/brand.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,20,.92) 0%,rgba(11,15,20,.7) 22%,rgba(11,15,20,0) 40%,rgba(11,15,20,0) 60%,rgba(11,15,20,.55) 72%,rgba(11,15,20,.9) 100%)}
+#fade{position:absolute;inset:0;background:#0B0F14;opacity:0}
+.sc{position:absolute;inset:0;opacity:0}
+.tagl{position:absolute;left:60px;top:300px;font:500 22px 'PC Num';letter-spacing:2px;color:var(--kabut)}
+.tagl b{color:var(--stabilo);font-weight:600}
+.head{position:absolute;left:60px;right:60px}
+.head .pc-head{font-size:76px;line-height:1.08}
+.o{opacity:0}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font:600 26px 'PC Num';letter-spacing:1px;color:var(--paper);background:rgba(11,15,20,.82);padding:8px 14px;border-radius:10px;border:2px solid rgba(245,242,234,.25)}
+.lab.red{border-color:var(--turun);color:var(--turun)}
+.lab.lime{border-color:var(--stabilo);color:var(--stabilo)}
+
+#sum{position:absolute;left:60px;right:60px;top:760px;display:flex;justify-content:space-between;align-items:baseline}
+#sum .k{font:500 22px 'PC Num';letter-spacing:2px;color:var(--kabut)}
+#sum .v{font:600 54px 'PC Num';color:var(--turun);letter-spacing:-1.5px;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+
+#s1big{position:absolute;left:60px;top:340px;font:600 150px/1 'PC Num';color:var(--stabilo);letter-spacing:-6px}
+#s1big small{font:500 30px 'PC Num';color:var(--kabut);letter-spacing:1px;margin-right:16px;vertical-align:52px}
+#s1h{top:510px}
+
+#s2v{position:absolute;left:60px;top:340px;font:600 150px/1 'PC Num';color:var(--paper);letter-spacing:-6px}
+#s2v small{font-size:60px;letter-spacing:-2px;margin-left:8px;color:var(--kabut)}
+#s2k{position:absolute;left:64px;top:505px;font:700 44px 'PC Head';color:var(--paper);letter-spacing:-.5px}
+#s2d{position:absolute;left:64px;top:572px}
+
+#s3k{position:absolute;left:60px;top:340px;font:700 56px/1.02 'PC Head';color:var(--paper);letter-spacing:-1.5px}
+#s3n{position:absolute;left:62px;top:466px;font:500 22px 'PC Num';color:var(--kabut)}
+#s3v{position:absolute;right:60px;top:330px;font:600 120px/1 'PC Num';color:var(--paper);letter-spacing:-5px;text-align:right}
+
+#tips{top:300px;left:40px;right:auto;width:744px;padding:30px 32px}
+#tips .h{font-size:48px}
+#tips .tip{display:flex;gap:18px;align-items:flex-start;border-top:2px dashed #cfcac0;margin-top:20px;padding-top:18px;opacity:0}
+#tips .no{flex:none;width:56px;height:56px;border-radius:14px;background:var(--stabilo);color:var(--ink);font:600 34px/56px 'PC Num';text-align:center}
+#tips .tt{font:700 37px/1.12 'PC Head';letter-spacing:-.8px}
+#tips .ev{margin-top:8px;font:500 21px/1.35 'PC Num';color:#5d6572}
+#tips .tot{font-size:31px;opacity:0}
+
+#s6h{top:330px}
+#cta{position:absolute;left:60px;right:60px;top:330px}
+#cta .pc-head{font-size:92px;line-height:1.04}
+#cta .sub{margin-top:30px;font:600 32px/1.35 'PC Body';color:var(--kabut)}
+
+#sub{position:absolute;left:60px;right:60px;top:1268px;min-height:150px;background:var(--paper);color:var(--ink);border-radius:18px;border-left:10px solid var(--stabilo);
+  padding:20px 30px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;font:700 50px/1.25 'PC Body';letter-spacing:-.5px;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+#sub span{padding:0 7px;margin:0 1px;border-radius:8px}
+#sub span.on{background:var(--stabilo)}
+#sub span.fut{color:rgba(11,15,20,.32)}
+#src{position:absolute;left:44px;right:44px;top:1560px;font:500 17px/1.4 'PC Num';color:var(--kabut);letter-spacing:.2px}
+.pc-disc{top:1612px}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<div id="root">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="tint"></div>
+
+<div class="sc" id="s0">
+  <div class="tagl">PETA CUAN · <b>UTANG KECIL</b></div>
+  <div class="head" style="top:350px"><div class="pc-head"><span id="h0a" class="o">Bahaya pinjol bukan cuma bunganya.</span><br><span id="h0b" class="o">Tapi <span class="pc-mark">utang kecil</span> yang dianggap sepele.</span></div></div>
+  <div id="sum"><span class="k">TOTAL SEBULAN · ILUSTRASI</span><span class="v" id="sumV">Rp0</span></div>
+</div>
+
+<div class="sc" id="s1">
+  <div class="tagl">DATA OJK · <b>KREDIT MACET PINJOL</b></div>
+  <div id="s1big"><small>LEBIH DARI</small>1/2</div>
+  <div class="head" id="s1h"><div class="pc-head" style="font-size:60px">kredit macet pinjol<br><span id="s1m" class="o">ada di usia <span class="pc-mark">19–34 tahun</span></span></div></div>
+</div>
+
+<div class="sc" id="s2">
+  <div class="tagl">PINJAMAN DARING · <b>SEPT 2026</b></div>
+  <div id="s2v">Rp<span id="s2n">0</span><small>T</small></div>
+  <div id="s2k">utang pinjol orang Indonesia</div>
+  <div id="s2d" class="pc-delta turun o">+17% dalam setahun</div>
+</div>
+
+<div class="sc" id="s3">
+  <div id="s3k">Kredit macet<br>pinjol</div>
+  <div id="s3n">TWP90 · DANA TELAT BAYAR &gt; 90 HARI</div>
+  <div id="s3v">0,00%</div>
+  <div class="lab" id="lA">AGU 2026 · 4,73%</div>
+  <div class="lab lime" id="lB">SEPT 2026 · 5,36%</div>
+  <div class="lab red" id="lL">BATAS AMAN OJK · 5%</div>
+  <div class="lab red o" id="lX" style="background:var(--turun);color:var(--paper)">LEWAT BATAS AMAN</div>
+</div>
+
+<div class="sc" id="s4">
+  <div class="pc-calc" id="tips">
+    <div class="h">Simpan: 3 hal sebelum pinjam<i></i></div>
+    <div class="tip" id="k1"><div class="no">1</div><div><div class="tt">Cek legalitasnya di OJK</div><div class="ev">Pastikan aplikasinya ada di daftar pinjaman daring berizin OJK</div></div></div>
+    <div class="tip" id="k2"><div class="no">2</div><div><div class="tt">Total cicilan maks 30% gaji</div><div class="ev">Gaji Rp5 jt → semua cicilan maks Rp1,5 jt · aturan OJK 2026</div></div></div>
+    <div class="tip" id="k3"><div class="no">3</div><div><div class="tt">Telat bayar bukan hal sepele</div><div class="ev">Telat lebih dari 90 hari tercatat di SLIK OJK</div></div></div>
+    <div class="tot" id="ktot">Riwayat kredit jelek → <b>pengajuan KPR</b> bisa terganjal.</div>
+  </div>
+</div>
+
+<div class="sc" id="s6">
+  <div class="tagl">PELAJARANNYA</div>
+  <div class="head" id="s6h"><div class="pc-head" style="font-size:80px">Jangan sampai barang hari ini jadi <span class="pc-mark">beban bertahun-tahun</span>.</div></div>
+</div>
+
+<div class="sc" id="s7">
+  <div id="cta"><div class="pc-head">Kirim ke temen yang <span class="pc-mark">perlu dengar ini</span>.</div><div class="sub">Simpan juga, buat dicek lagi sebelum klik "ajukan pinjaman".</div></div>
+</div>
+
+<div id="fade"></div>
+<div id="sub"></div>
+<div id="src"></div>
+<div class="pc-disc">Edukasi, bukan saran keuangan.</div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>

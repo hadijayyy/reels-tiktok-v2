@@ -47,3 +47,51 @@ Gaya `/breakdown` (latar gelap, label bernomor di kanan) dengan model anatomi as
 Catatan: BodyParts3D tidak punya otot perut lurus (rectus abdominis), jadi lapisan otot berisi pectoralis mayor, serratus anterior dan oblique eksternal.
 
 Atribusi model: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. (Kredit ini juga tampil kecil di video.)
+
+## Storytelling anatomi 3D: "Perjalanan Satu Napas"
+
+| File | Durasi | Isi |
+|---|---|---|
+| `anatomi-story.perjalanan-satu-napas.mp4` | 59,6 s | Oksi si molekul oksigen: hidung → paru-paru → darah → jantung → otak & otot kaki → kembali sebagai CO₂ dan keluar lewat hidung. Narasi bahasa Indonesia (edge-tts, suara Ardi), caption per kata, angka fakta, musik + SFX sintetis |
+
+Fakta di narasi: ±20.000 napas per hari, ±480 juta alveoli, ±100.000 km pembuluh darah, otak ±2% berat badan tapi memakai ±20% oksigen, darah keliling tubuh dalam ±1 menit.
+
+Render ulang (dari `src/anatomi-story/`):
+1. `python3 scripts/vo_id.py ardi/script.json ardi/audio id-ID-ArdiNeural +12% +3Hz` → `vo.wav` + timing per kata.
+2. `python3 scripts/story_audio2.py ardi/audio/vo.wav ardi/mix.wav ardi/audio_cfg.json` → `ardi/mix.wav` (musik, detak jantung, whoosh, riser, dentuman, VO di atasnya).
+3. `PAGE=ardi.html node render.mjs video ardi/silent.mp4 [f0] [f1]` (bisa dipecah jadi beberapa proses), lalu gabung dengan `mix.wav` + `loudnorm=I=-14`.
+
+### Engine
+
+Source di `src/anatomi-story/`: seluruh tubuh dari BodyParts3D (kulit transparan, kerangka, otak, jantung, paru-paru, arteri, vena, otot kaki), "Oksi" si molekul oksigen yang bergerak di jalur anatomi asli (hidung → batang tenggorok → paru-paru → jantung → aorta → karotis → otak), caption per kata, label organ, dan gelombang cahaya dari jantung ke seluruh arteri.
+
+- `scripts/body_build.py`: mesh seluruh tubuh + titik jalur (`models/points.json`).
+- `scripts/transcribe.py`: timing per kata dari voice over apa pun (faster-whisper, bahasa Indonesia).
+- `scripts/vo_id.py`: voice over bahasa Indonesia (edge-tts, suara Ardi/Gadis) dengan timing per kata.
+- `scripts/story_audio.py`: drone, detak jantung, desir napas, riser, dentuman, di-mix di bawah suara.
+- `index.html` + `render.mjs`: scene dan perender frame-per-frame.
+
+Versi tes (`anatomi-story.tes-vo.mp4`, 17,6 s) memakai klip audio pihak ketiga, jadi file videonya tidak di-commit ke repo.
+
+## Custom: `/stick-figure` "2 juta sel darah merah per detik"
+
+| File | Durasi | Isi |
+|---|---|---|
+| `stick-figure.sel-darah-merah.mp4` | 69,2 s | Kisah sel darah merah: pabrik di sumsum tulang merah (pinggul, dada, tulang belakang), sel punca membelah, ginjal kirim sinyal saat oksigen turun, ±1 minggu diisi hemoglobin, inti sel dibuang, membawa ±1 miliar molekul oksigen, menyelip di pembuluh sempit, hidup ±120 hari, ditangkap limpa, zat besi didaur ulang |
+
+Gaya `/stick-figure` (dunia kartun cerah, garis tebal, whip transition, caption 1–2 kata) dengan narasi bahasa Indonesia edge-tts (Ardi, kecepatan normal +0%, +2Hz, jeda antarkalimat 0,5 s). Penghitung di atas layar menghitung 2 juta sel per detik sejak video mulai, jadi saat kalimat "lebih dari seratus juta" diucapkan angkanya memang sudah lewat 100.000.000.
+
+Source di `src/stick-sel-darah/` (folder reel untuk engine `skills/stick-figure/engine`):
+- `script.json`: narasi; `audio/words.json` timing per kata dari edge-tts, `audio/words_new.json` versi caption (tanda baca dan angka). Shot di `shots.js` ditulis dengan timing versi pertama (`audio/words_ref.json`, lebih cepat); `audio/warp.json` memetakannya ke narasi yang sekarang, jadi animasi dan SFX ikut melambat.
+- `web/env2.js`: properti baru (sel darah merah, sel muda + inti, sel punca, tulang, kerangka, ginjal, limpa, pabrik, penghitung); `web/shots.js`: 16 shot.
+- `audio.py`: musik dan SFX sintetis di bawah suara.
+
+Render: buat VO dengan `GAP=.5 GAP_Q=.65 python scripts/vo_id.py script.json audio id-ID-ArdiNeural +0% +2Hz` (dari `src/anatomi-story`), `python audio.py`, lalu `node <engine>/tools/render.js segments 0,1,...,15` dan gabungkan `seg/shot_*.mp4` dengan `audio/mix.wav`.
+
+## `/peta-cuan-reel` (versi awal, UI masih gaya referensi): "Jakarta Tenggelam Pelan-pelan"
+
+| File | Durasi | Isi |
+|---|---|---|
+| `projects/jakarta-tenggelam/jakarta-tenggelam.mp4` | 68,0 s | Mesin waktu di atas peta 3D Jakarta: cold open skenario 2050 → Jakarta hari ini → putar balik ke 1527 → Batavia & banjir 1621 → Banjir Kanal Barat → kota menyedot air tanah dan ambles → masjid Wal Adhuna di balik tanggul → skenario 2050 → Tokyo. Narasi edge-tts Ardi, musik + SFX sintetis |
+
+Source, data, dan cara render ulang: `projects/jakarta-tenggelam/README.md`. Naskah + cek fakta: `projects/jakarta-tenggelam/storyboard.md`.

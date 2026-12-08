@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Sample gaya Peta Cuan</title>
+<link rel="stylesheet" href="../../.claude/skills/peta-cuan-reel/brand/brand.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+.f{position:absolute;inset:0;display:none;overflow:hidden}
+.bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.opt{position:absolute;left:44px;top:40px;font:600 20px 'PC Num';letter-spacing:2px;color:var(--ink);background:var(--paper);padding:7px 14px;border-radius:8px;z-index:9}
+.demo{position:absolute;right:40px;top:46px;font:500 16px 'PC Num';color:rgba(245,242,234,.6);letter-spacing:1px;z-index:9}
+.note{font:500 17px 'PC Num';fill:var(--paper)}
+.calc{position:absolute;left:60px;right:60px;top:430px;background:var(--paper);color:var(--ink);border-radius:22px;padding:34px 38px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.calc .h{font:700 58px/1 'PC Head';letter-spacing:-1.5px}
+.calc .h i{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--stabilo);border:3px solid var(--ink);margin-left:8px;vertical-align:8px}
+.calc .q{font:600 30px/1.3 'PC Body';margin-top:18px;color:#39414d}
+.calc .row{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px dashed #cfcac0;margin-top:22px;padding-top:20px}
+.calc .row .k{font:500 22px 'PC Num';letter-spacing:1px;color:#6b7380}
+.calc .row .v{font:600 64px/1 'PC Num';letter-spacing:-2px}
+.calc .row .v.turun{color:#D93445}
+.calc .tot{margin-top:26px;background:var(--ink);color:var(--paper);border-radius:14px;padding:18px 22px;font:700 34px/1.3 'PC Head'}
+.calc .tot b{color:var(--stabilo)}
+.light{background:var(--paper)}
+.light .head{position:absolute;left:60px;right:60px;top:250px;font:700 86px/.98 'PC Head';letter-spacing:-3px;color:var(--ink)}
+.light .head .pc-mark{color:var(--ink)}
+.light .sub{position:absolute;left:62px;top:540px;font:500 22px 'PC Num';letter-spacing:2px;color:#6b7380}
+.light .src{position:absolute;left:62px;top:1560px;font:500 16px 'PC Num';color:#6b7380}
+</style></head><body>
+
+<div class="f" id="f1">
+  <img class="bg grade-now" src="map-top.jpg"><div class="grade-tint"></div>
+  <div class="opt">OPSI 1 · KAMERA ATAS + GRAFIK DI PETA</div><div class="demo">CONTOH</div>
+  <div class="pc-ticker" style="top:116px"><div class="row"><span class="sym">RP/US$ · KURS</span><span class="span">JAN 1998</span></div>
+    <div class="row"><div class="val">17.000<small>Rp</small></div><span class="pc-delta turun">▼ RUPIAH −86%</span></div><svg id="sp1" width="592" height="58"></svg></div>
+  <svg id="chartMap" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  <div class="pc-cap">Grafiknya digambar <b>langsung di atas Jakarta</b>, tiap titik nyantol ke tempat kejadiannya.</div>
+  <div class="pc-disc">Edukasi, bukan ajakan beli/jual.</div>
+</div>
+
+<div class="f" id="f2">
+  <img class="bg grade-past" src="map-top.jpg" style="filter:grayscale(1) blur(6px) brightness(.55)">
+  <div class="opt">OPSI 2 · SEGMEN TETAP "HITUNGAN CUAN"</div><div class="demo">CONTOH</div>
+  <div class="calc">
+    <div class="h">Hitungan Cuan<i></i></div>
+    <div class="q">Kalau tabunganmu Rp10 juta di Juni 1997, nilainya dalam dolar jadi berapa setahun kemudian?</div>
+    <div class="row"><div><div class="k">JUNI 1997 · KURS RP2.380</div></div><div class="v">US$4.202</div></div>
+    <div class="row"><div><div class="k">JUNI 1998 · KURS RP16.800</div></div><div class="v turun">US$595</div></div>
+    <div class="tot">Rupiahnya tetap Rp10 juta, tapi daya belinya terhadap dolar <b>tinggal ±14%</b>.</div>
+  </div>
+  <div class="pc-cap" style="top:1240px">Satu segmen yang selalu muncul di akhir tiap video. Penonton nunggu bagian ini, dan bagian ini yang di-save.</div>
+  <div class="pc-disc">Edukasi, bukan ajakan beli/jual.</div>
+</div>
+
+<div class="f light" id="f3">
+  <div class="opt" style="background:var(--ink);color:var(--paper)">OPSI 3 · TANPA PETA, GRAFIK + ARSIP</div><div class="demo" style="color:#6b7380">CONTOH</div>
+  <div class="head">Setahun rupiah <span class="pc-mark">kehilangan 86%</span> nilainya.</div>
+  <div class="sub">RP PER US$ · JUN 1997 → JUN 1998</div>
+  <svg id="chartBig" width="1080" height="1920" style="position:absolute;left:0;top:0"></svg>
+  <div class="src">Sumber titik data: Tirto, CNN Indonesia, detik, Bisnis.com. Garis antar titik = interpolasi.</div>
+  <div class="pc-disc" style="color:#6b7380">Edukasi, bukan ajakan beli/jual.</div>
+</div>
+
+<script>
+const K=[[0,2380],[6,5300],[7.5,17000],[9,8560],[12,15100],[12.55,16800]];
+const kurs=m=>{for(let i=0;i<K.length-1;i++){const[a,va]=K[i],[b,vb]=K[i+1];if(m<=b)return va+(vb-va)*(m-a)/(b-a)}return 16800};
+function pts(x0,x1,y0,y1,upto=12.55){const o=[];for(let q=0;q<=upto+1e-6;q+=0.1)o.push([x0+q/12.55*(x1-x0),y0-kurs(q)/17500*(y0-y1)]);return o}
+const pl=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+// sparkline
+(()=>{const p=pts(4,584,52,6,7.5);document.getElementById('sp1').innerHTML=`<polyline points="${pl(p)}" fill="none" stroke="#FF4D5E" stroke-width="3.5"/><circle cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}" r="7" fill="#C8FF3D" stroke="#0B0F14" stroke-width="3"/>`})();
+// chart drawn on the map (perspective-ish: chart plane on the ground)
+(()=>{const X0=90,X1=990,Y0=1120,Y1=560,p=pts(X0,X1,Y0,Y1,7.5);let g='';
+ for(let v=0;v<=15000;v+=5000){const y=Y0-v/17500*(Y0-Y1);g+=`<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="rgba(245,242,234,.22)" stroke-dasharray="6 8"/><text x="${X1-8}" y="${y-8}" text-anchor="end" class="note" opacity=".7">${v?v.toLocaleString('id-ID'):'0'}</text>`}
+ const ev=[[2.45,'14 AGU · BI LEPAS RUPIAH'],[5,'1 NOV · 16 BANK DITUTUP'],[7.5,'JAN 1998 · ±17.000']];
+ let e='';ev.forEach(([m,t],i)=>{const x=X0+m/12.55*(X1-X0),y=Y0-kurs(m)/17500*(Y0-Y1);e+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${Y0+30}" stroke="#F5F2EA" stroke-width="2" opacity=".8"/><circle cx="${x}" cy="${Y0+30}" r="7" fill="#F5F2EA"/><circle cx="${x}" cy="${y}" r="9" fill="${i==2?'#C8FF3D':'#FF4D5E'}" stroke="#0B0F14" stroke-width="3"/><g transform="translate(${Math.min(x+14,X1-330)},${y-34-(i==2?0:0)})"><rect width="${t.length*12.5+28}" height="40" rx="9" fill="#0B0F14" opacity=".9"/><text x="14" y="27" class="note" style="font-size:19px;font-weight:600;fill:${i==2?'#C8FF3D':'#F5F2EA'}">${t}</text></g>`});
+ document.getElementById('chartMap').innerHTML=g+`<polygon points="${X0},${Y0} ${pl(p)} ${p[p.length-1][0]},${Y0}" fill="rgba(255,77,94,.18)"/><polyline points="${pl(p)}" fill="none" stroke="#FF4D5E" stroke-width="7" stroke-linejoin="round"/>`+e})();
+// big chart, light theme
+(()=>{const X0=70,X1=1010,Y0=1440,Y1=640,p=pts(X0,X1,Y0,Y1);let g='';
+ for(let v=0;v<=15000;v+=5000){const y=Y0-v/17500*(Y0-Y1);g+=`<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="#d8d3c8" stroke-width="2"/><text x="${X0}" y="${y-10}" style="font:500 20px 'PC Num';fill:#8b95a3">${v.toLocaleString('id-ID')}</text>`}
+ const ev=[[0,'JUN 97','2.380'],[2.45,'14 AGU','BI lepas'],[5,'1 NOV','16 bank'],[7.5,'JAN 98','±17.000'],[12.55,'JUN 98','16.800']];let e='';
+ ev.forEach(([m,a,b],i)=>{const x=X0+m/12.55*(X1-X0),y=Y0-kurs(m)/17500*(Y0-Y1),last=i==4,tx=Math.min(Math.max(x,X0+60),X1-60);
+  e+=`<circle cx="${x}" cy="${y}" r="${last?12:9}" fill="${last?'#C8FF3D':'#0B0F14'}" stroke="#0B0F14" stroke-width="3"/><text x="${tx}" y="${y-(i==3||last?44:22)}" text-anchor="middle" style="font:600 20px 'PC Num';fill:#6b7380">${a}</text><text x="${tx}" y="${y-(i==3||last?18:-4)+ (i==0||i==1||i==2?44:0)}" text-anchor="middle" style="font:700 26px 'PC Head';fill:#0B0F14">${b}</text>`});
+ document.getElementById('chartBig').innerHTML=g+`<polygon points="${X0},${Y0} ${pl(p)} ${X1},${Y0}" fill="rgba(255,77,94,.14)"/><polyline points="${pl(p)}" fill="none" stroke="#D93445" stroke-width="8" stroke-linejoin="round"/>`+e+`<rect x="${X0}" y="1470" width="300" height="200" rx="14" fill="#e6e1d6"/><text x="${X0+150}" y="1560" text-anchor="middle" style="font:600 20px 'PC Num';fill:#8b95a3">FOTO ARSIP</text><text x="${X0+150}" y="1590" text-anchor="middle" style="font:500 16px 'PC Num';fill:#8b95a3">(lisensi jelas)</text>`})();
+document.getElementById(new URLSearchParams(location.search).get('f')||'f1').style.display='block';
+document.fonts.ready.then(()=>window.ready=true);
+</script></body></html>

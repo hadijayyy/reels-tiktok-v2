@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Duit yang nggak diomongin</title>
+<style>
+@font-face{font-family:IS;font-weight:500;src:url(node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:IS;font-weight:600;src:url(node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:IS;font-weight:700;src:url(node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:PM;font-weight:500;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:PM;font-weight:600;src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2) format('woff2')}
+html,body{margin:0;background:#e3e1dd;overflow:hidden;width:1080px;height:1920px}
+canvas{display:block;position:absolute;left:0;top:0}
+/* subtitle: one cue at a time, a quiet ink bar above the app UI zone (bottom ~330 px belongs to Reels/TikTok) */
+#sub{position:absolute;left:50%;top:1452px;transform:translateX(-50%);display:none;max-width:900px;padding:18px 34px 20px;border-radius:22px;
+  background:rgba(32,37,43,.74);color:#fff;font:700 44px/1.22 IS;text-align:center;letter-spacing:.005em;pointer-events:none}
+#sub b{color:#ffb15c;font-weight:700}
+#disc{position:absolute;left:64px;top:1588px;font:500 19px PM;letter-spacing:.12em;color:rgba(32,37,43,.62);display:none}
+</style></head><body>
+<div id="sub"></div><div id="disc">EDUKASI, BUKAN SARAN KEUANGAN.</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="./main.js"></script>
+</body></html>
