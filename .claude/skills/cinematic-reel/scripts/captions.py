@@ -16,7 +16,7 @@ import skia
 
 from engine import HILITE, Res, ease_out_cubic, paint, ramp, text_width, draw_text
 
-MAX_WORDS = {"highlighter": 6, "clean": 9, "paper": 8, "redbar": 5}
+MAX_WORDS = {"highlighter": 5, "clean": 9, "paper": 8, "redbar": 5}
 
 
 def words_with_times(seg):
@@ -99,6 +99,10 @@ class Captions:
         gap = size * 0.28
         widths = [text_width(self.res, w, size, f, 0.03) for w in words]
         total = sum(widths) + gap * (len(words) - 1)
+        if total > self.W * 0.86:             # 9:16 is narrow: shrink a long chunk to fit
+            size *= self.W * 0.86 / total; gap = size * 0.28
+            widths = [text_width(self.res, w, size, f, 0.03) for w in words]
+            total = sum(widths) + gap * (len(words) - 1)
         x = self.W / 2 - total / 2
         a = ramp(t, c["t0"] - 0.05, 0.12)
         cur = max(i for i, (_, wt) in enumerate(c["words"]) if wt <= t + 0.02) if t >= c["words"][0][1] else 0
