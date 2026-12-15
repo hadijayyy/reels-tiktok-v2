@@ -28,7 +28,8 @@ Sisanya (looks, item, kamera, spotlight, SFX, mix, `references/*.md`) sama denga
 3. **Waktu cerita cuma maju** setelah pembuka.
 4. **Teks terbaca di HP dalam 1 detik**: huruf kondensed besar, label ≥3% tinggi frame (di 9:16: world px ≥ `0.03 * 6827 / zoom`).
 5. **Tidak ada yang dikarang tapi tampak asli.** Foto asli dicatat kreditnya; dokumen buatan kode = "rekonstruksi"; AI still hanya ilustrasi.
-6. **Cek fakta semua klaim** dalam satu putaran pencarian paralel; klaim yang sumbernya beda-beda ditulis longgar ("puluhan meter", "salah satu ... yang pernah tercatat"). Catat di `fact_notes`.
+6. **Detail, bukan bentuk dasar.** User tidak mau kotak/lingkaran polos. Tiap hero = gambar arsip asli (domain publik / CC BY-SA, dengan kredit) atau ilustrasi kode berlapis (`scripts/illus.py`: `Barograph` kertas grafik dengan jarum menggambar, `TsunamiWave` ombak gaya gravir + pantai, pohon kelapa, rumah panggung, penggaris tinggi). Hindari `Card` polos dan `PenMark("ellipse")` sebagai hero; tambah item baru di `illus.py` bila perlu (subclass `Item`: `bounds`, `draw`, `cues`).
+7. **Cek fakta semua klaim** dalam satu putaran pencarian paralel; klaim yang sumbernya beda-beda ditulis longgar ("puluhan meter", "salah satu ... yang pernah tercatat"). Catat di `fact_notes`.
 
 ## Layout 9:16
 
@@ -39,7 +40,7 @@ Sisanya (looks, item, kamera, spotlight, SFX, mix, `references/*.md`) sama denga
 ## Alur (gate = tunggu approve user)
 
 1. **Naskah** `script.json` (takes -> lines: `text`, `spoken` angka dieja, `hero`, `typed`, `gap_after`) + `fact_notes`. 25-30 dtk ≈ 7 baris, 60-90 dtk ≈ 150-230 kata. `make_beats.py` -> `beats.md`. **Gate:** beat table + fakta (boleh digabung dengan gate 3 untuk contoh pendek).
-2. **Gambar** (opsional): `photos.json`; arsip via `fetch_commons.py` (API Commons sering 429 lewat proxy - coba lagi nanti atau pakai file milik user di `assets/photos/`). Peta: `map.json` -> `make_map.py` (world-atlas via jsdelivr jalan). Lalu `get_fonts.py`, `prep_assets.py`.
+2. **Gambar** (wajib ada hero visual yang detail): `photos.json`; arsip via `fetch_commons.py`. API Commons sering 429 lewat proxy: ambil nama file dari halaman artikel Wikipedia (HTML, bukan API), cek lisensi di halaman `File:` lalu unduh `https://commons.wikimedia.org/wiki/Special:FilePath/<nama>?width=1280` (lebar thumbnail harus standar: 960/1280/1920; jeda beberapa detik antar unduhan) ke `assets/photos/`, isi `file`, `credit`, `license`. Peta: `map.json` -> `make_map.py` (world-atlas via jsdelivr jalan). Lalu `get_fonts.py`, `prep_assets.py`.
 3. **Suara**: `vo_voxcpm.py` -> `build_narration.py` -> `align_words.py`. Cek laporan "words matched".
 4. **Scene** `scene.py`, lalu `render.py --probe t1,t2,…` (1080x1920) -> **1 contact sheet** ≤360 px/frame. **Gate:** user approve still.
 5. **Suara efek & render**: `render.py --cues` -> `build_sfx.py` -> `mix_soundtrack.py` (default -14 LUFS) -> `render.py --out out/final.mp4 --audio audio/mix.m4a` (jalankan di background) -> `burn_captions.py --style highlighter` + SRT.

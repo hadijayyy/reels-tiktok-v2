@@ -1,5 +1,13 @@
 {
  "grade": "natural",
- "photos": [],
- "recreations": []
+ "photos": [
+  {"id": "A01", "file": "A01_litografi.jpg", "kind": "photo", "what": "Litografi letusan Krakatau",
+   "commons": "File:Krakatoa_eruption_lithograph.jpg", "credit": "Litografi dari The Eruption of Krakatoa and Subsequent Phenomena (Royal Society, 1888)", "license": "Public domain"},
+  {"id": "A03", "file": "A03_koral.jpg", "kind": "photo", "what": "Blok koral yang dilempar tsunami ke darat di Anyer, 1883",
+   "commons": "File:COLLECTIE_TROPENMUSEUM_Groot_brok_koraal_uit_zee_dat_bij_Anjer_op_land_is_geworpen_na_de_uitbarsting_van_de_Krakatau_in_1883._TMnr_60005541.jpg",
+   "credit": "Collectie Tropenmuseum (TM-60005541)", "license": "CC BY-SA 3.0"},
+  {"id": "A04", "file": "A04_senja.jpg", "kind": "photo", "what": "Sketsa langit senja merah setelah letusan",
+   "commons": "File:Houghton_71-1250_-_Krakatoa,_twilight_and_afterglow.jpg", "credit": "William Ascroft, 1883 (Houghton Library, Harvard)", "license": "Public domain"}
+ ],
+ "recreations": ["Kertas barograf dan ilustrasi tsunami digambar kode (ilustrasi, bukan dokumen asli)."]
 }
