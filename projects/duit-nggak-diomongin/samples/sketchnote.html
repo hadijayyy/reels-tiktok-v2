@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>sample sketchnote</title>
+<link rel="stylesheet" href="fonts.css">
+<style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#FBFAF6}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d');
+const INK = '#1E1E22', NOTE = '#5B5852', RED = '#D7262E';
+const GREY = ['rgba(100,100,110,.16)', 'rgba(80,80,92,.28)', 'rgba(52,52,64,.45)'], YEL = 'rgba(255,205,40,.80)';
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// ---------- paper
+function paper() {
+  g.fillStyle = '#FBFAF6'; g.fillRect(0, 0, 1080, 1920);
+  const im = g.getImageData(0, 0, 1080, 1920), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - .5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(im, 0, 0);
+  g.fillStyle = '#D6D2C8';
+  for (let y = 13; y < 1920; y += 26) for (let x = 13; x < 1080; x += 26) { g.beginPath(); g.arc(x, y, 1.3, 0, 7); g.fill(); }
+}
+// ---------- geometry helpers
+function resample(pts, closed, step = 3) {
+  const P = closed ? [...pts, pts[0]] : pts, out = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const [x0, y0] = P[i], [x1, y1] = P[i + 1], L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L / step));
+    for (let k = 0; k < n; k++) out.push([x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n]);
+  }
+  out.push(P[P.length - 1]); return out;
+}
+function rrect(x, y, w, h, r) {
+  const p = [], seg = 8;
+  const corner = (cx, cy, a0) => { for (let i = 0; i <= seg; i++) { const a = a0 + i / seg * Math.PI / 2; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  corner(x + w - r, y + r, -Math.PI / 2); corner(x + w - r, y + h - r, 0); corner(x + r, y + h - r, Math.PI / 2); corner(x + r, y + r, Math.PI);
+  return p;
+}
+function wobble(pts, amp, ph) {
+  return pts.map(([x, y], i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+    const o = amp * (Math.sin(i * .021 + ph) * 1.1 + Math.sin(i * .09 + ph * 2) * .45 + Math.sin(i * .5 + ph * 3) * .18);
+    return [x + nx * o, y + ny * o];
+  });
+}
+function line(pts, { closed = false, w = 3.2, col = INK, amp = 1.6 } = {}) {
+  let P = resample(pts, closed);
+  if (closed) { const k = Math.floor(rnd() * P.length), R = [...P.slice(k), ...P.slice(0, k)]; P = [...R, ...R.slice(0, 6)]; }
+  for (const [mul, al, am] of [[1, 1, 1], [.6, .5, 1.6]]) {
+    const W = wobble(P, amp * am, rnd() * 6);
+    g.save(); g.globalAlpha = al; g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let i = 1; i < W.length; i++) {
+      g.lineWidth = w * mul * (0.85 + 0.3 * Math.sin(i * .07)); g.beginPath(); g.moveTo(...W[i - 1]); g.lineTo(...W[i]); g.stroke();
+    }
+    g.restore();
+  }
+}
+function marker(pts, col, { angle = -0.5, width = 30 } = {}) {
+  g.save(); g.beginPath(); wobble(resample(pts, true), 1.2, rnd() * 6).forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.clip();
+  g.globalCompositeOperation = 'multiply'; g.strokeStyle = col; g.lineCap = 'round';
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, R = Math.hypot(Math.max(...xs) - cx, Math.max(...ys) - cy) + 20;
+  const dx = Math.cos(angle), dy = Math.sin(angle), nx = -dy, ny = dx;
+  for (let s = -R; s < R; s += width * .78) {
+    g.lineWidth = width * (0.9 + rnd() * .2); g.beginPath();
+    const bow = (rnd() - .5) * 8;
+    g.moveTo(cx + nx * s - dx * R, cy + ny * s - dy * R);
+    g.quadraticCurveTo(cx + nx * (s + bow), cy + ny * (s + bow), cx + nx * s + dx * R, cy + ny * s + dy * R); g.stroke();
+  }
+  g.restore();
+}
+function shadow(pts, dx = 10, dy = 10) { marker(pts.map(([x, y]) => [x + dx, y + dy]), GREY[1], { angle: -0.6, width: 26 }); }
+function fillPaper(pts) { g.save(); g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fillStyle = '#FBFAF6'; g.fill(); g.restore(); }
+function hand(txt, x, y, { font = '700 64px Kalam', col = INK, align = 'left', tilt = .035 } = {}) {
+  g.save(); g.font = font; g.fillStyle = col; g.textBaseline = 'alphabetic';
+  let W = g.measureText(txt).width, cx = align === 'center' ? x - W / 2 : align === 'right' ? x - W : x;
+  for (const ch of txt) {
+    const w = g.measureText(ch).width; g.save(); g.translate(cx + w / 2, y + (rnd() - .5) * 3); g.rotate((rnd() - .5) * tilt * 2);
+    g.fillText(ch, -w / 2, 0); g.restore(); cx += w;
+  }
+  g.restore(); return W;
+}
+function arrow(x0, y0, x1, y1, bend) {
+  // fat arrow: yellow body with ink outline
+  const N = 40, pts = [], L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = -uy, ny = ux;
+  const P = t => [x0 + (x1 - x0) * t + nx * Math.sin(t * Math.PI) * bend, y0 + (y1 - y0) * t + ny * Math.sin(t * Math.PI) * bend];
+  const half = 22, headL = 70, tEnd = 1 - headL / L;
+  const left = [], right = [];
+  for (let i = 0; i <= N; i++) { const t = i / N * tEnd, [px, py] = P(t), [qx, qy] = P(Math.min(1, t + .01)); let tx = qx - px, ty = qy - py; const l = Math.hypot(tx, ty); tx /= l; ty /= l;
+    left.push([px - ty * half, py + tx * half]); right.push([px + ty * half, py - tx * half]); }
+  const [hx, hy] = P(tEnd), [ex, ey] = P(1), dl = Math.hypot(ex - hx, ey - hy), tx = (ex - hx) / dl, ty = (ey - hy) / dl;
+  const shape = [...left, [hx - ty * half * 2.3, hy + tx * half * 2.3], [ex, ey], [hx + ty * half * 2.3, hy - tx * half * 2.3], ...right.reverse()];
+  shadow(shape, 8, 8); fillPaper(shape); marker(shape, YEL, { angle: Math.atan2(ty, tx), width: 26 }); line(shape, { closed: true, w: 3 });
+}
+// ---------- icons
+const icons = {
+  shoe: (x, y) => line([[x, y + 40], [x + 4, y + 8], [x + 30, y + 6], [x + 46, y + 22], [x + 84, y + 30], [x + 92, y + 44], [x + 88, y + 52], [x, y + 52]], { closed: true, w: 3 }),
+  phone: (x, y) => { line(rrect(x + 24, y - 6, 46, 66, 9), { closed: true, w: 3 }); line([[x + 40, y + 50], [x + 54, y + 50]], { w: 3 }); },
+  ticket: (x, y) => { line([[x, y + 4], [x + 92, y + 4], [x + 92, y + 22], [x + 84, y + 28], [x + 92, y + 34], [x + 92, y + 52], [x, y + 52], [x, y + 34], [x + 8, y + 28], [x, y + 22]], { closed: true, w: 3 }); line([[x + 62, y + 10], [x + 62, y + 46]], { w: 2 }); },
+  head: (x, y) => { const a = []; for (let i = 0; i <= 20; i++) { const t = Math.PI + i / 20 * Math.PI; a.push([x + 46 + Math.cos(t) * 36, y + 34 + Math.sin(t) * 36]); } line(a, { w: 3 }); line(rrect(x + 2, y + 30, 20, 30, 7), { closed: true, w: 3 }); line(rrect(x + 70, y + 30, 20, 30, 7), { closed: true, w: 3 }); },
+};
+
+document.fonts.ready.then(async () => {
+  await Promise.all(['700 64px Kalam', '400 30px "Patrick Hand"'].map(f => document.fonts.load(f)));
+  paper();
+  // banner
+  const bn = [[70, 150], [700, 150], [730, 205], [700, 260], [70, 260], [96, 205]];
+  shadow(bn); fillPaper(bn); line(bn, { closed: true });
+  marker([[120, 222], [650, 214], [654, 248], [118, 254]], YEL, { angle: -0.03, width: 24 });
+  hand('Total paylater gua', 128, 230, { font: '700 64px Kalam' });
+  hand('eps 01 · 00:21', 760, 220, { font: '400 32px "Patrick Hand"', col: NOTE });
+  // items
+  const items = [['shoe', 'Sepatu', '189rb'], ['phone', 'HP', '450rb'], ['ticket', 'Tiket konser', '276rb'], ['head', 'Headphone', '312rb']];
+  items.forEach(([ic, nm, v], i) => {
+    const y = 380 + i * 190, box = rrect(70, y, 400, 150, 22);
+    shadow(box); fillPaper(box); line(box, { closed: true });
+    marker(rrect(92, y + 40, 116, 80, 14), GREY[0], { angle: -0.7, width: 22 });
+    icons[ic](104, y + 50);
+    hand(nm, 232, y + 66, { font: '400 32px "Patrick Hand"', col: NOTE });
+    hand(v + '/bln', 232, y + 118, { font: '700 46px Kalam' });
+  });
+  // phone with calculator
+  const ph = rrect(540, 360, 470, 860, 56);
+  shadow(ph, 12, 12); fillPaper(ph); line(ph, { closed: true, w: 3.6 });
+  line(rrect(568, 420, 414, 740, 26), { closed: true, w: 2.4, col: NOTE });
+  line([[730, 392], [820, 392]], { w: 4 });
+  hand('kalkulator', 590, 480, { font: '400 30px "Patrick Hand"', col: NOTE });
+  hand('1.227.000', 960, 600, { font: '700 58px Kalam', align: 'right' });
+  hand('× 12 =', 960, 670, { font: '700 58px Kalam', align: 'right', col: NOTE });
+  // keypad sketch
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) line(rrect(596 + k * 96, 900 + r * 76, 70, 54, 14), { closed: true, w: 2, col: '#8E8A82', amp: 1 });
+  // result in red
+  hand('14.724.000', 975, 810, { font: '700 98px Kalam', align: 'right', col: RED, tilt: .02 });
+  const lp = []; for (let i = 0; i <= 60; i++) { const t = i / 60 * Math.PI * 2.1; lp.push([768 + Math.cos(t) * 236, 780 + Math.sin(t) * 74]); }
+  line(lp, { w: 3, col: RED, amp: 2.2 });
+  hand('setahun!', 640, 1120, { font: '700 44px Kalam', col: INK });
+  // fat arrow items -> phone
+  arrow(420, 1160, 600, 860, -60);
+  // sticky note (yellow)
+  g.save(); g.translate(150, 1250); g.rotate(-0.05);
+  const st = [[0, 0], [330, 0], [330, 290], [0, 290]];
+  shadow(st, 12, 14); fillPaper(st); marker(st, YEL, { angle: -0.4, width: 34 }); line(st, { closed: true, w: 2.4, col: '#6E6A60', amp: 1.2 });
+  hand('#1 malam ini', 26, 56, { font: '400 30px "Patrick Hand"', col: NOTE });
+  hand('iDebKu.', 26, 130, { font: '700 54px Kalam' }); hand('Jumlahin.', 26, 192, { font: '700 54px Kalam' }); hand('Max 30%.', 26, 254, { font: '700 54px Kalam' });
+  g.restore();
+  hand('edukasi, bukan saran keuangan.', 560, 1300, { font: '400 30px "Patrick Hand"', col: NOTE });
+  // subtitle slip + washi tape
+  const slip = [[160, 1560], [920, 1560], [920, 1660], [160, 1660]];
+  g.save(); g.shadowColor = 'rgba(0,0,0,.14)'; g.shadowBlur = 18; g.shadowOffsetY = 6; g.fillStyle = '#FFFEFA'; g.beginPath(); slip.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.fill(); g.restore();
+  g.save(); g.translate(170, 1566); g.rotate(-0.5); g.fillStyle = 'rgba(150,150,160,.45)'; g.fillRect(-50, -18, 100, 36); g.restore();
+  hand('Setahun? Empat belas juta.', 540, 1628, { font: '700 50px Kalam', align: 'center' });
+  window.READY = true;
+});
+</script></body></html>

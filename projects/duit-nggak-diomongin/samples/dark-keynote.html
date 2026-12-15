@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>sample dark-keynote</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--stage:#07090C;--s1:#11151B;--s2:#171C24;--s3:#1E242E;--t1:#E8ECF2;--t2:#9AA3B2;--t3:#5D6676;--red:#FF3B47;--acc:#FFD23F}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--stage);font-family:Inter;color:var(--t1)}
+.stage{position:absolute;inset:0;
+ background:
+  radial-gradient(1200px 700px at 50% 0%,rgba(120,140,170,.10),transparent 70%),
+  radial-gradient(700px 700px at 85% 55%,rgba(90,120,255,.06),transparent 70%),
+  var(--stage)}
+.grid{position:absolute;inset:0;
+ background-image:
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+ background-size:192px 192px,192px 192px,48px 48px,48px 48px}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%)}
+.card{position:absolute;background:var(--s2);border:1px solid rgba(255,255,255,.08);border-radius:28px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 80px rgba(0,0,0,.55)}
+.lbl{font-family:'JetBrains Mono';font-weight:500;font-size:22px;letter-spacing:.18em;color:var(--t3);text-transform:uppercase}
+/* notification stack (problem = red) */
+.notif{left:120px;width:840px;height:118px;display:flex;align-items:center;gap:26px;padding:0 34px;border-radius:26px}
+.notif .ic{width:58px;height:58px;border-radius:16px;background:var(--s3);display:grid;place-items:center;font:700 26px 'Inter Tight';color:var(--t2)}
+.notif .tx{flex:1}.notif .a{font:500 24px Inter;color:var(--t2)}.notif .b{font:700 32px Inter;color:var(--t1);margin-top:4px}
+.notif .badge{font:500 20px 'JetBrains Mono';color:var(--red);border:1px solid rgba(255,59,71,.45);padding:8px 14px;border-radius:999px;letter-spacing:.08em}
+/* calculator window */
+.calc{left:90px;top:640px;width:900px;height:560px;padding:0}
+.calc .bar{height:76px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:16px;padding:0 34px}
+.calc .glyph{width:26px;height:26px;border-radius:7px;border:2px solid var(--t3)}
+.calc .expr{position:absolute;right:56px;top:140px;font:500 54px 'JetBrains Mono';color:var(--t2);letter-spacing:-.01em}
+.calc .res{position:absolute;right:48px;top:250px;font:700 176px 'Inter Tight';letter-spacing:-.045em;color:var(--red);
+ text-shadow:0 0 40px rgba(255,59,71,.45),0 0 120px rgba(255,59,71,.25)}
+.calc .unit{position:absolute;right:56px;top:470px;font:500 26px 'JetBrains Mono';color:var(--t3);letter-spacing:.14em}
+/* sticky note = accent (the fix) */
+.sticky{position:absolute;left:690px;top:1250px;width:310px;height:300px;background:var(--acc);border-radius:6px;transform:rotate(3deg);
+ box-shadow:0 0 60px rgba(255,210,63,.22),0 24px 50px rgba(0,0,0,.6);padding:34px 30px;color:#1A1608}
+.sticky .h{font:500 20px 'JetBrains Mono';letter-spacing:.16em;opacity:.65}
+.sticky .l{font:700 40px Inter;line-height:1.2;margin-top:16px;letter-spacing:-.01em}
+.toast{position:absolute;left:90px;top:1350px;display:flex;align-items:center;gap:18px;
+ background:rgba(20,24,31,.86);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:24px 40px;box-shadow:0 20px 50px rgba(0,0,0,.5);
+ font:500 40px Inter;white-space:nowrap}
+.toast i{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.disc{position:absolute;left:90px;top:1600px;font:500 20px 'JetBrains Mono';color:var(--t3);letter-spacing:.1em}
+.tag{position:absolute;left:90px;top:120px}
+</style></head><body>
+<div class="stage"></div><div class="grid"></div>
+<div class="lbl tag">EPS 01 · PAYLATER · 00:21</div>
+<div class="card notif" style="top:205px;opacity:.38;transform:scale(.94)"><div class="ic">S</div><div class="tx"><div class="a">Tagihan sepatu · cicilan 4/6</div><div class="b">Rp189.000</div></div><div class="badge">JATUH TEMPO</div></div>
+<div class="card notif" style="top:300px;opacity:.5;transform:scale(.96)"><div class="ic">H</div><div class="tx"><div class="a">Tagihan HP · cicilan 7/12</div><div class="b">Rp450.000</div></div><div class="badge">JATUH TEMPO</div></div>
+<div class="card notif" style="top:395px;opacity:.68;transform:scale(.98)"><div class="ic">K</div><div class="tx"><div class="a">Tagihan tiket konser · 2/3</div><div class="b">Rp276.000</div></div><div class="badge">JATUH TEMPO</div></div>
+<div class="card notif" style="top:490px"><div class="ic">D</div><div class="tx"><div class="a">Tagihan headphone · 3/6</div><div class="b">Rp312.000</div></div><div class="badge">JATUH TEMPO</div></div>
+<div class="card calc"><div class="bar"><div class="glyph"></div><div class="lbl" style="color:var(--t2)">KALKULATOR</div></div>
+ <div class="expr">1.227.000 × 12 =</div><div class="res">14.724.000</div><div class="unit">RUPIAH · SETAHUN</div></div>
+<div class="sticky"><div class="h">#1 · MALAM INI</div><div class="l">iDebKu.<br>Jumlahin.<br>Max 30%.</div></div>
+<div class="toast"><i></i>Setahun? Empat belas juta.</div>
+<div class="disc">EDUKASI, BUKAN SARAN KEUANGAN.</div>
+<div class="vig"></div>
+<script>document.fonts.ready.then(()=>{window.READY=true})</script>
+</body></html>

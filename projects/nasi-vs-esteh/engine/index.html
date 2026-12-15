@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Peta Tubuh · Nasi vs es teh manis</title>
+<link rel="stylesheet" href="brand/brand.css">
+<style>
+:root{--stabilo:#B9A4FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(ellipse 45% 55% at 25% 42%,#18202b 0%,rgba(11,15,20,0) 70%),radial-gradient(ellipse 45% 55% at 75% 42%,#18202b 0%,rgba(11,15,20,0) 70%),var(--ink)}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(245,242,234,.07) 1.5px,transparent 1.6px);background-size:36px 36px}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#div{position:absolute;left:539px;top:0;width:2px;height:1920px;background:linear-gradient(180deg,rgba(245,242,234,0),rgba(245,242,234,.28) 20%,rgba(245,242,234,.28) 80%,rgba(245,242,234,0))}
+#ov{position:absolute;left:0;top:0}
+.ui{position:absolute;opacity:0}
+.side{position:absolute;top:1112px;width:540px;text-align:center}
+.side span{display:inline-block;font:700 34px 'PC Head';letter-spacing:-.5px;padding:8px 22px;border-radius:30px;background:rgba(11,15,20,.82);color:var(--paper);border:2px solid rgba(245,242,234,.5)}
+.side.r span{border-color:var(--stabilo)}
+.side small{display:block;margin-top:8px;font:500 20px 'PC Num';color:var(--kabut);letter-spacing:1px}
+.pc-open .to{font-size:170px}
+.pc-open .to small{font:600 28px 'PC Num';letter-spacing:1px;color:var(--kabut);margin-left:14px;vertical-align:20px}
+.pc-ticker .leg{font:600 20px 'PC Num';padding:5px 10px;border-radius:10px;background:rgba(245,242,234,.08);margin-left:8px}
+.pc-tag{transform:none;left:0;top:0}
+.pc-tag .v.paper{color:var(--paper)}
+#src{position:absolute;left:44px;right:44px;top:1572px;font:500 16px/1.4 'PC Num';color:var(--kabut);letter-spacing:.2px}
+#cr{position:absolute;left:44px;top:1648px;font:500 14px 'PC Num';color:rgba(139,149,163,.6)}
+.pc-disc{top:1624px}
+.pc-calc .row,.pc-calc .tot{opacity:0}
+.pc-calc .row .v.lav{color:#6B55D6}
+#tips{top:330px}
+#tips .h{font-size:54px}
+#tips .tip{display:flex;gap:20px;align-items:flex-start;border-top:2px dashed #cfcac0;margin-top:22px;padding-top:20px;opacity:0}
+#tips .no{flex:none;width:58px;height:58px;border-radius:14px;background:var(--stabilo);color:var(--ink);font:600 34px/58px 'PC Num';text-align:center}
+#tips .tt{font:700 38px/1.15 'PC Head';letter-spacing:-.8px}
+#tips .ev{margin-top:8px;font:500 20px/1.35 'PC Num';color:#5d6572}
+#tips .tot{font-size:32px}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<div id="root">
+<div id="dots"></div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="div"></div>
+<div class="pc-scrim ui" id="scrim"></div>
+<svg id="ov" width="1080" height="1920"></svg>
+<div id="tags"></div>
+<div class="side ui" id="sideL" style="left:0"><span>Nasi putih</span><small>1 PIRING · 150 G</small></div>
+<div class="side r ui" id="sideR" style="left:540px"><span>Es teh manis</span><small>1 GELAS · ±30 G GULA</small></div>
+
+<div class="pc-open ui" id="open">
+  <div class="tag">PETA TUBUH · SEPIRING NASI vs SEGELAS ES TEH</div>
+  <div class="from">±30 g gula di es teh</div>
+  <div class="to"><span id="openN">0,0×</span><small>GLUKOSA DARI NASI</small></div>
+  <div class="pc-head">Sepiring nasi bawa glukosa ke darah <span class="pc-mark">hampir 3x lebih banyak</span>.</div>
+</div>
+
+<div class="pc-ticker ui" id="tick">
+  <div class="row"><span class="sym">GULA DARAH · ILUSTRASI</span><span class="span" id="tSpan"></span></div>
+  <div class="row"><div class="val" id="tVal"></div><span><span class="leg" style="color:#F5F2EA">● NASI</span><span class="leg" style="color:#B9A4FF">● ES TEH</span></span></div>
+  <svg id="spark" width="592" height="58"></svg>
+</div>
+<div class="pc-bab ui" id="bab"><span class="chip" id="babN"></span><div class="title" id="babT"></div></div>
+
+<div class="pc-calc ui" id="calc">
+  <div class="h">Hitungan Sehat<i></i></div>
+  <div class="q">Berapa glukosa yang masuk ke darah dari satu kali makan?</div>
+  <div class="row" id="r1"><div class="k">ES TEH MANIS · 1 GELAS</div><div class="v lav">±15 g</div></div>
+  <div class="row" id="r2"><div class="k">NASI PUTIH · 150 G</div><div class="v">±42 g</div></div>
+  <div class="row" id="r3"><div class="k">DUA-DUANYA</div><div class="v turun">±57 g</div></div>
+  <div class="tot" id="tot">Nasi + es teh sekali makan: <b>hampir 60 g glukosa</b>, plus ±15 g fruktosa.</div>
+</div>
+
+<div class="pc-calc ui" id="tips">
+  <div class="h">Simpan: 3 trik gula stabil<i></i></div>
+  <div class="tip" id="k1"><div class="no">1</div><div><div class="tt">Sayur + lauk dulu, nasi belakangan</div><div class="ev">Gula darah ±37% lebih rendah di menit 60 · Shukla 2015, 11 penderita diabetes tipe 2</div></div></div>
+  <div class="tip" id="k2"><div class="no">2</div><div><div class="tt">Jalan kaki 10 menit habis makan</div><div class="ev">Gula setelah makan ±12% lebih rendah · Reynolds 2016, 41 penderita diabetes tipe 2</div></div></div>
+  <div class="tip" id="k3"><div class="no">3</div><div><div class="tt">Es teh manis → teh tawar</div><div class="ev">Hemat ±30 g gula tiap gelas</div></div></div>
+  <div class="tot" id="ktot">Nasi bukan musuh. Jangan selalu ditemani <b>gula cair</b>.</div>
+</div>
+
+<div class="pc-cap ui" id="cap"></div>
+<div id="src"></div>
+<div class="pc-disc">Edukasi, bukan saran medis.</div>
+<div id="cr">Model anatomi: BodyParts3D © DBCLS · CC BY 4.0 · hati: ilustrasi</div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>

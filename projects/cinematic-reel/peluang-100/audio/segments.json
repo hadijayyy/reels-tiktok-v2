@@ -1,0 +1,88 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01_pasti",
+   "caption": "Ada satu hal yang pasti terjadi ke kita semua.",
+   "vo": "Ada satu hal yang pasti terjadi ke kita semua.",
+   "gap_after": 2.1
+  },
+  {
+   "id": 2,
+   "scene": "T01_pasti",
+   "caption": "Kata dr. Gia Pratama: \"Peluang kita meninggal itu 100%,\"",
+   "vo": "Kata dokter Gia Pratama: peluang kita meninggal itu seratus persen,",
+   "gap_after": 1.7
+  },
+  {
+   "id": 3,
+   "scene": "T01_pasti",
+   "caption": "\"sedangkan kesempatan kita untuk hidup adalah sesuatu yang sangat berharga.\"",
+   "vo": "sedangkan kesempatan kita untuk hidup adalah sesuatu yang sangat berharga.",
+   "gap_after": 2.2
+  },
+  {
+   "id": 4,
+   "scene": "T02_hari",
+   "caption": "Kalau umur kita 70 tahun, itu cuma sekitar 25 ribu hari.",
+   "vo": "Kalau umur kita tujuh puluh tahun, itu cuma sekitar dua puluh lima ribu hari.",
+   "gap_after": 1.8
+  },
+  {
+   "id": 5,
+   "scene": "T02_hari",
+   "caption": "Dan setiap hari, satu lembar hilang. Hari ini, salah satunya.",
+   "vo": "Dan setiap hari, satu lembar hilang. Hari ini, salah satunya.",
+   "gap_after": 2.2
+  },
+  {
+   "id": 6,
+   "scene": "T03_overthinking",
+   "caption": "\"Jadi, jangan habiskan hidup yang cuma sekali ini buat overthinking.\"",
+   "vo": "Jadi, jangan habiskan hidup yang cuma sekali ini buat overthinking.",
+   "gap_after": 1.8
+  },
+  {
+   "id": 7,
+   "scene": "T03_overthinking",
+   "caption": "Pikiran yang muter-muter nggak bikin waktu berhenti. Yang kita takutin sering nggak kejadian, harinya yang keburu habis.",
+   "vo": "Pikiran yang muter muter nggak bikin waktu berhenti. Yang kita takutin sering nggak kejadian, harinya yang keburu habis.",
+   "gap_after": 2.2
+  },
+  {
+   "id": 8,
+   "scene": "T04_jalani",
+   "caption": "\"Jalani, syukuri, dan nikmati.\"",
+   "vo": "Jalani, syukuri, dan nikmati.",
+   "gap_after": 2.0
+  },
+  {
+   "id": 9,
+   "scene": "T04_jalani",
+   "caption": "Sesederhana bangun pagi, dan masih bisa bernapas.",
+   "vo": "Sesederhana bangun pagi, dan masih bisa bernapas.",
+   "gap_after": 2.3
+  },
+  {
+   "id": 10,
+   "scene": "T05_taat",
+   "caption": "\"Kita terlalu sibuk mikirin gimana caranya hidup enak,\"",
+   "vo": "Kita terlalu sibuk mikirin gimana caranya hidup enak,",
+   "gap_after": 1.6
+  },
+  {
+   "id": 11,
+   "scene": "T05_taat",
+   "caption": "\"sampai lupa mempersiapkan diri untuk mati dalam keadaan taat.\"",
+   "vo": "sampai lupa mempersiapkan diri untuk mati dalam keadaan taat.",
+   "gap_after": 2.4
+  },
+  {
+   "id": 12,
+   "scene": "T05_taat",
+   "caption": "Waktunya terus jalan. Yang bisa kita pilih: mau dipakai buat apa.",
+   "vo": "Waktunya terus jalan. Yang bisa kita pilih, mau dipakai buat apa.",
+   "gap_after": 2.2
+  }
+ ]
+}

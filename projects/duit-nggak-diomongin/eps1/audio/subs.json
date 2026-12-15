@@ -1,0 +1,1195 @@
+{
+ "dur": 77.671,
+ "lines": [
+  {
+   "id": "hook",
+   "t0": 0.6,
+   "t1": 7.304
+  },
+  {
+   "id": "pengalaman",
+   "t0": 7.854,
+   "t1": 21.826
+  },
+  {
+   "id": "twist",
+   "t0": 22.376,
+   "t1": 31.762
+  },
+  {
+   "id": "konteks",
+   "t0": 32.312,
+   "t1": 46.575
+  },
+  {
+   "id": "peak",
+   "t0": 47.125,
+   "t1": 54.304
+  },
+  {
+   "id": "solusi",
+   "t0": 54.854,
+   "t1": 69.32
+  },
+  {
+   "id": "ending",
+   "t0": 70.22,
+   "t1": 76.17
+  }
+ ],
+ "cues": [
+  {
+   "line": "hook",
+   "show": "Tanggal 25.",
+   "say": "Tanggal dua puluh lima.",
+   "t0": 0.6,
+   "t1": 1.6,
+   "words": [
+    [
+     "Tanggal",
+     0.6,
+     1.0
+    ],
+    [
+     "dua",
+     1.0,
+     1.2
+    ],
+    [
+     "puluh",
+     1.2,
+     1.4
+    ],
+    [
+     "lima.",
+     1.4,
+     1.6
+    ]
+   ]
+  },
+  {
+   "line": "hook",
+   "show": "Gaji masuk.",
+   "say": "Gaji masuk.",
+   "t0": 2.18,
+   "t1": 2.9,
+   "words": [
+    [
+     "Gaji",
+     2.18,
+     2.54
+    ],
+    [
+     "masuk.",
+     2.54,
+     2.9
+    ]
+   ]
+  },
+  {
+   "line": "hook",
+   "show": "Dan nggak ada yang tau total paylater gua.",
+   "say": "Dan nggak ada yang tau total paylater gua.",
+   "t0": 2.9,
+   "t1": 5.52,
+   "words": [
+    [
+     "Dan",
+     2.9,
+     3.46
+    ],
+    [
+     "nggak",
+     3.46,
+     3.68
+    ],
+    [
+     "ada",
+     3.68,
+     3.9
+    ],
+    [
+     "yang",
+     3.9,
+     4.06
+    ],
+    [
+     "tau",
+     4.06,
+     4.36
+    ],
+    [
+     "total",
+     4.36,
+     4.76
+    ],
+    [
+     "paylater",
+     4.76,
+     5.14
+    ],
+    [
+     "gua.",
+     5.14,
+     5.52
+    ]
+   ]
+  },
+  {
+   "line": "hook",
+   "show": "Termasuk gua sendiri.",
+   "say": "Termasuk gua sendiri.",
+   "t0": 6.02,
+   "t1": 7.1,
+   "words": [
+    [
+     "Termasuk",
+     6.02,
+     6.56
+    ],
+    [
+     "gua",
+     6.56,
+     6.78
+    ],
+    [
+     "sendiri.",
+     6.78,
+     7.1
+    ]
+   ]
+  },
+  {
+   "line": "pengalaman",
+   "show": "Gua nggak pernah ngerasa punya utang.",
+   "say": "Gua nggak pernah ngerasa punya utang.",
+   "t0": 7.854,
+   "t1": 9.634,
+   "words": [
+    [
+     "Gua",
+     7.854,
+     8.154
+    ],
+    [
+     "nggak",
+     8.154,
+     8.274
+    ],
+    [
+     "pernah",
+     8.274,
+     8.554
+    ],
+    [
+     "ngerasa",
+     8.554,
+     8.934
+    ],
+    [
+     "punya",
+     8.934,
+     9.214
+    ],
+    [
+     "utang.",
+     9.214,
+     9.634
+    ]
+   ]
+  },
+  {
+   "line": "pengalaman",
+   "show": "Sepatu, 189 ribu sebulan.",
+   "say": "Sepatu, seratus delapan puluh sembilan ribu sebulan.",
+   "t0": 10.114,
+   "t1": 13.394,
+   "words": [
+    [
+     "Sepatu,",
+     10.114,
+     10.754
+    ],
+    [
+     "seratus",
+     10.754,
+     11.189
+    ],
+    [
+     "delapan",
+     11.189,
+     11.624
+    ],
+    [
+     "puluh",
+     11.624,
+     12.059
+    ],
+    [
+     "sembilan",
+     12.059,
+     12.494
+    ],
+    [
+     "ribu",
+     12.494,
+     12.854
+    ],
+    [
+     "sebulan.",
+     12.854,
+     13.394
+    ]
+   ]
+  },
+  {
+   "line": "pengalaman",
+   "show": "HP, 450.",
+   "say": "HP, empat ratus lima puluh.",
+   "t0": 13.674,
+   "t1": 15.774,
+   "words": [
+    [
+     "HP,",
+     13.674,
+     14.014
+    ],
+    [
+     "empat",
+     14.014,
+     14.454
+    ],
+    [
+     "ratus",
+     14.454,
+     14.894
+    ],
+    [
+     "lima",
+     14.894,
+     15.334
+    ],
+    [
+     "puluh.",
+     15.334,
+     15.774
+    ]
+   ]
+  },
+  {
+   "line": "pengalaman",
+   "show": "Tiket konser, 276.",
+   "say": "Tiket konser, dua ratus tujuh puluh enam.",
+   "t0": 15.774,
+   "t1": 18.154,
+   "words": [
+    [
+     "Tiket",
+     15.774,
+     16.214
+    ],
+    [
+     "konser,",
+     16.214,
+     16.794
+    ],
+    [
+     "dua",
+     16.794,
+     17.066
+    ],
+    [
+     "ratus",
+     17.066,
+     17.338
+    ],
+    [
+     "tujuh",
+     17.338,
+     17.61
+    ],
+    [
+     "puluh",
+     17.61,
+     17.882
+    ],
+    [
+     "enam.",
+     17.882,
+     18.154
+    ]
+   ]
+  },
+  {
+   "line": "pengalaman",
+   "show": "Headphone, 312.",
+   "say": "Headphone, tiga ratus dua belas.",
+   "t0": 18.594,
+   "t1": 20.922,
+   "words": [
+    [
+     "Headphone,",
+     18.594,
+     18.954
+    ],
+    [
+     "tiga",
+     18.954,
+     19.446
+    ],
+    [
+     "ratus",
+     19.446,
+     19.938
+    ],
+    [
+     "dua",
+     19.938,
+     20.43
+    ],
+    [
+     "belas.",
+     20.43,
+     20.922
+    ]
+   ]
+  },
+  {
+   "line": "pengalaman",
+   "show": "Kecil-kecil semua.",
+   "say": "Kecil-kecil semua.",
+   "t0": 20.922,
+   "t1": 21.634,
+   "words": [
+    [
+     "Kecil-kecil",
+     20.922,
+     21.414
+    ],
+    [
+     "semua.",
+     21.414,
+     21.634
+    ]
+   ]
+  },
+  {
+   "line": "twist",
+   "show": "Sampai gua jumlahin.",
+   "say": "Sampai gua jumlahin.",
+   "t0": 22.376,
+   "t1": 23.456,
+   "words": [
+    [
+     "Sampai",
+     22.376,
+     22.716
+    ],
+    [
+     "gua",
+     22.716,
+     22.876
+    ],
+    [
+     "jumlahin.",
+     22.876,
+     23.456
+    ]
+   ]
+  },
+  {
+   "line": "twist",
+   "show": "Satu juta dua ratus ribu lebih.",
+   "say": "Satu juta dua ratus ribu lebih.",
+   "t0": 23.456,
+   "t1": 25.536,
+   "words": [
+    [
+     "Satu",
+     23.456,
+     23.816
+    ],
+    [
+     "juta",
+     23.816,
+     24.176
+    ],
+    [
+     "dua",
+     24.176,
+     24.536
+    ],
+    [
+     "ratus",
+     24.536,
+     24.896
+    ],
+    [
+     "ribu",
+     24.896,
+     25.256
+    ],
+    [
+     "lebih.",
+     25.256,
+     25.536
+    ]
+   ]
+  },
+  {
+   "line": "twist",
+   "show": "Tiap bulan.",
+   "say": "Tiap bulan.",
+   "t0": 25.536,
+   "t1": 26.876,
+   "words": [
+    [
+     "Tiap",
+     25.536,
+     26.296
+    ],
+    [
+     "bulan.",
+     26.296,
+     26.876
+    ]
+   ]
+  },
+  {
+   "line": "twist",
+   "show": "Setahun? Empat belas juta.",
+   "say": "Setahun? Empat belas juta.",
+   "t0": 26.876,
+   "t1": 29.276,
+   "words": [
+    [
+     "Setahun?",
+     26.876,
+     27.636
+    ],
+    [
+     "Empat",
+     27.636,
+     28.036
+    ],
+    [
+     "belas",
+     28.036,
+     28.436
+    ],
+    [
+     "juta.",
+     28.436,
+     29.276
+    ]
+   ]
+  },
+  {
+   "line": "twist",
+   "show": "Buat barang yang setengahnya udah nggak gua pake.",
+   "say": "Buat barang yang setengahnya udah nggak gua pake.",
+   "t0": 29.276,
+   "t1": 31.736,
+   "words": [
+    [
+     "Buat",
+     29.276,
+     29.636
+    ],
+    [
+     "barang",
+     29.636,
+     30.076
+    ],
+    [
+     "yang",
+     30.076,
+     30.196
+    ],
+    [
+     "setengahnya",
+     30.196,
+     30.736
+    ],
+    [
+     "udah",
+     30.736,
+     30.936
+    ],
+    [
+     "nggak",
+     30.936,
+     31.136
+    ],
+    [
+     "gua",
+     31.136,
+     31.356
+    ],
+    [
+     "pake.",
+     31.356,
+     31.736
+    ]
+   ]
+  },
+  {
+   "line": "konteks",
+   "show": "Dan gua nggak sendirian.",
+   "say": "Dan gua nggak sendirian.",
+   "t0": 32.312,
+   "t1": 33.512,
+   "words": [
+    [
+     "Dan",
+     32.312,
+     32.472
+    ],
+    [
+     "gua",
+     32.472,
+     32.712
+    ],
+    [
+     "nggak",
+     32.712,
+     32.912
+    ],
+    [
+     "sendirian.",
+     32.912,
+     33.512
+    ]
+   ]
+  },
+  {
+   "line": "konteks",
+   "show": "Data OJK Juni 2026,",
+   "say": "Data O J K Juni dua ribu dua puluh enam,",
+   "t0": 33.992,
+   "t1": 36.232,
+   "words": [
+    [
+     "Data",
+     33.992,
+     34.272
+    ],
+    [
+     "O",
+     34.272,
+     34.439
+    ],
+    [
+     "J",
+     34.439,
+     34.605
+    ],
+    [
+     "K",
+     34.605,
+     34.772
+    ],
+    [
+     "Juni",
+     34.772,
+     35.152
+    ],
+    [
+     "dua",
+     35.152,
+     35.368
+    ],
+    [
+     "ribu",
+     35.368,
+     35.584
+    ],
+    [
+     "dua",
+     35.584,
+     35.8
+    ],
+    [
+     "puluh",
+     35.8,
+     36.016
+    ],
+    [
+     "enam,",
+     36.016,
+     36.232
+    ]
+   ]
+  },
+  {
+   "line": "konteks",
+   "show": "rekening paylater di bank udah hampir 33 juta.",
+   "say": "rekening paylater di bank udah hampir tiga puluh tiga juta.",
+   "t0": 36.652,
+   "t1": 40.112,
+   "words": [
+    [
+     "rekening",
+     36.652,
+     37.172
+    ],
+    [
+     "paylater",
+     37.172,
+     37.612
+    ],
+    [
+     "di",
+     37.612,
+     37.852
+    ],
+    [
+     "bank",
+     37.852,
+     38.112
+    ],
+    [
+     "udah",
+     38.112,
+     38.412
+    ],
+    [
+     "hampir",
+     38.412,
+     38.832
+    ],
+    [
+     "tiga",
+     38.832,
+     39.019
+    ],
+    [
+     "puluh",
+     39.019,
+     39.205
+    ],
+    [
+     "tiga",
+     39.205,
+     39.392
+    ],
+    [
+     "juta.",
+     39.392,
+     40.112
+    ]
+   ]
+  },
+  {
+   "line": "konteks",
+   "show": "Rata-rata utangnya cuma sekitar 940 ribu.",
+   "say": "Rata-rata utangnya cuma sekitar sembilan ratus empat puluh ribu.",
+   "t0": 40.612,
+   "t1": 44.152,
+   "words": [
+    [
+     "Rata-rata",
+     40.612,
+     41.192
+    ],
+    [
+     "utangnya",
+     41.192,
+     41.672
+    ],
+    [
+     "cuma",
+     41.672,
+     41.872
+    ],
+    [
+     "sekitar",
+     41.872,
+     42.312
+    ],
+    [
+     "sembilan",
+     42.312,
+     42.627
+    ],
+    [
+     "ratus",
+     42.627,
+     42.942
+    ],
+    [
+     "empat",
+     42.942,
+     43.257
+    ],
+    [
+     "puluh",
+     43.257,
+     43.572
+    ],
+    [
+     "ribu.",
+     43.572,
+     44.152
+    ]
+   ]
+  },
+  {
+   "line": "konteks",
+   "show": "Kecil-kecil, persis kayak gua.",
+   "say": "Kecil-kecil, persis kayak gua.",
+   "t0": 44.552,
+   "t1": 46.452,
+   "words": [
+    [
+     "Kecil-kecil,",
+     44.552,
+     45.272
+    ],
+    [
+     "persis",
+     45.532,
+     45.932
+    ],
+    [
+     "kayak",
+     45.932,
+     46.172
+    ],
+    [
+     "gua.",
+     46.172,
+     46.452
+    ]
+   ]
+  },
+  {
+   "line": "peak",
+   "show": "Bahayanya bukan di cicilannya.",
+   "say": "Bahayanya bukan di cicilannya.",
+   "t0": 47.125,
+   "t1": 48.825,
+   "words": [
+    [
+     "Bahayanya",
+     47.125,
+     47.725
+    ],
+    [
+     "bukan",
+     47.725,
+     48.005
+    ],
+    [
+     "di",
+     48.005,
+     48.415
+    ],
+    [
+     "cicilannya.",
+     48.415,
+     48.825
+    ]
+   ]
+  },
+  {
+   "line": "peak",
+   "show": "Karena kecil, kita nggak pernah ngitung.",
+   "say": "Karena kecil, kita nggak pernah ngitung.",
+   "t0": 49.265,
+   "t1": 51.385,
+   "words": [
+    [
+     "Karena",
+     49.265,
+     49.605
+    ],
+    [
+     "kecil,",
+     49.605,
+     50.085
+    ],
+    [
+     "kita",
+     50.085,
+     50.545
+    ],
+    [
+     "nggak",
+     50.545,
+     50.765
+    ],
+    [
+     "pernah",
+     50.765,
+     51.025
+    ],
+    [
+     "ngitung.",
+     51.025,
+     51.385
+    ]
+   ]
+  },
+  {
+   "line": "peak",
+   "show": "Dan yang nggak diitung, nggak bisa dikontrol.",
+   "say": "Dan yang nggak diitung, nggak bisa dikontrol.",
+   "t0": 51.805,
+   "t1": 54.265,
+   "words": [
+    [
+     "Dan",
+     51.805,
+     52.025
+    ],
+    [
+     "yang",
+     52.025,
+     52.225
+    ],
+    [
+     "nggak",
+     52.225,
+     52.405
+    ],
+    [
+     "diitung,",
+     52.405,
+     52.905
+    ],
+    [
+     "nggak",
+     52.905,
+     53.365
+    ],
+    [
+     "bisa",
+     53.365,
+     53.645
+    ],
+    [
+     "dikontrol.",
+     53.645,
+     54.265
+    ]
+   ]
+  },
+  {
+   "line": "solusi",
+   "show": "Malam ini, tiga hal.",
+   "say": "Malam ini, tiga hal.",
+   "t0": 54.854,
+   "t1": 56.394,
+   "words": [
+    [
+     "Malam",
+     54.854,
+     55.194
+    ],
+    [
+     "ini,",
+     55.194,
+     55.434
+    ],
+    [
+     "tiga",
+     55.434,
+     56.134
+    ],
+    [
+     "hal.",
+     56.134,
+     56.394
+    ]
+   ]
+  },
+  {
+   "line": "solusi",
+   "show": "Satu, buka iDebKu OJK, gratis,",
+   "say": "Satu, buka ai deb ku O J K, gratis,",
+   "t0": 56.874,
+   "t1": 60.274,
+   "words": [
+    [
+     "Satu,",
+     56.874,
+     57.334
+    ],
+    [
+     "buka",
+     57.734,
+     57.994
+    ],
+    [
+     "ai",
+     57.994,
+     58.207
+    ],
+    [
+     "deb",
+     58.207,
+     58.421
+    ],
+    [
+     "ku",
+     58.421,
+     58.634
+    ],
+    [
+     "O",
+     58.634,
+     58.847
+    ],
+    [
+     "J",
+     58.847,
+     59.061
+    ],
+    [
+     "K,",
+     59.061,
+     59.274
+    ],
+    [
+     "gratis,",
+     59.274,
+     60.274
+    ]
+   ]
+  },
+  {
+   "line": "solusi",
+   "show": "liat semua cicilan atas nama lu.",
+   "say": "liat semua cicilan atas nama lu.",
+   "t0": 60.574,
+   "t1": 62.454,
+   "words": [
+    [
+     "liat",
+     60.574,
+     60.854
+    ],
+    [
+     "semua",
+     60.854,
+     61.094
+    ],
+    [
+     "cicilan",
+     61.094,
+     61.594
+    ],
+    [
+     "atas",
+     61.594,
+     61.994
+    ],
+    [
+     "nama",
+     61.994,
+     62.234
+    ],
+    [
+     "lu.",
+     62.234,
+     62.454
+    ]
+   ]
+  },
+  {
+   "line": "solusi",
+   "show": "Dua, jumlahin.",
+   "say": "Dua, jumlahin.",
+   "t0": 62.954,
+   "t1": 64.154,
+   "words": [
+    [
+     "Dua,",
+     62.954,
+     63.334
+    ],
+    [
+     "jumlahin.",
+     63.634,
+     64.154
+    ]
+   ]
+  },
+  {
+   "line": "solusi",
+   "show": "Tiga, kalau lewat 30% gaji,",
+   "say": "Tiga, kalau lewat tiga puluh persen gaji,",
+   "t0": 64.634,
+   "t1": 67.094,
+   "words": [
+    [
+     "Tiga,",
+     64.634,
+     64.954
+    ],
+    [
+     "kalau",
+     65.314,
+     65.494
+    ],
+    [
+     "lewat",
+     65.494,
+     65.834
+    ],
+    [
+     "tiga",
+     65.834,
+     66.064
+    ],
+    [
+     "puluh",
+     66.064,
+     66.294
+    ],
+    [
+     "persen",
+     66.294,
+     66.714
+    ],
+    [
+     "gaji,",
+     66.714,
+     67.094
+    ]
+   ]
+  },
+  {
+   "line": "solusi",
+   "show": "stop checkout baru sampai turun.",
+   "say": "stop checkout baru sampai turun.",
+   "t0": 67.534,
+   "t1": 69.294,
+   "words": [
+    [
+     "stop",
+     67.534,
+     67.714
+    ],
+    [
+     "checkout",
+     67.714,
+     68.174
+    ],
+    [
+     "baru",
+     68.174,
+     68.534
+    ],
+    [
+     "sampai",
+     68.534,
+     68.854
+    ],
+    [
+     "turun.",
+     68.854,
+     69.294
+    ]
+   ]
+  },
+  {
+   "line": "ending",
+   "show": "Gaji masuk, gaji keluar.",
+   "say": "Gaji masuk, gaji keluar.",
+   "t0": 70.22,
+   "t1": 71.68,
+   "words": [
+    [
+     "Gaji",
+     70.22,
+     70.52
+    ],
+    [
+     "masuk,",
+     70.52,
+     70.8
+    ],
+    [
+     "gaji",
+     71.16,
+     71.38
+    ],
+    [
+     "keluar.",
+     71.38,
+     71.68
+    ]
+   ]
+  },
+  {
+   "line": "ending",
+   "show": "Yang nyisa?",
+   "say": "Yang nyisa?",
+   "t0": 72.16,
+   "t1": 72.76,
+   "words": [
+    [
+     "Yang",
+     72.16,
+     72.38
+    ],
+    [
+     "nyisa?",
+     72.38,
+     72.76
+    ]
+   ]
+  },
+  {
+   "line": "ending",
+   "show": "Bahkan sebelum paylater, setengahnya udah ada yang punya.",
+   "say": "Bahkan sebelum paylater, setengahnya udah ada yang punya.",
+   "t0": 72.96,
+   "t1": 76.08,
+   "words": [
+    [
+     "Bahkan",
+     72.96,
+     73.68
+    ],
+    [
+     "sebelum",
+     73.68,
+     74.1
+    ],
+    [
+     "paylater,",
+     74.1,
+     74.64
+    ],
+    [
+     "setengahnya",
+     74.92,
+     75.42
+    ],
+    [
+     "udah",
+     75.42,
+     75.56
+    ],
+    [
+     "ada",
+     75.56,
+     75.74
+    ],
+    [
+     "yang",
+     75.74,
+     75.86
+    ],
+    [
+     "punya.",
+     75.86,
+     76.08
+    ]
+   ]
+  }
+ ]
+}

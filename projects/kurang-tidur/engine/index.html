@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Peta Tubuh · Kurang tidur 1 malam</title>
+<link rel="stylesheet" href="brand/brand.css">
+<style>
+:root{--stabilo:#B9A4FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(ellipse 80% 55% at 50% 40%,#18202b 0%,#0B0F14 62%,#06080b 100%)}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(245,242,234,.07) 1.5px,transparent 1.6px);background-size:36px 36px}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#ov{position:absolute;left:0;top:0}
+.ui{position:absolute;opacity:0}
+.pc-open .to{font-size:170px}
+.pc-open .to small{font:600 30px 'PC Num';letter-spacing:1px;color:var(--kabut);margin-left:14px;vertical-align:18px}
+.pc-delta.buruk{color:var(--stabilo);background:rgba(185,164,255,.16)}
+.pc-tag{transform:none;left:0;top:0}
+.pc-tag .v.paper{color:var(--paper)}
+#src{position:absolute;left:44px;top:1572px;font:500 16px 'PC Num';color:var(--kabut);letter-spacing:.3px}
+#cr{position:absolute;left:44px;top:1626px;font:500 14px 'PC Num';color:rgba(139,149,163,.6)}
+#les{position:absolute;left:60px;right:60px;top:520px}
+#les .k{font:600 24px 'PC Num';letter-spacing:3px;color:var(--stabilo)}
+#les .pc-head{margin-top:22px;font-size:80px;line-height:1.14}
+.pc-open .pc-head{line-height:1.14}
+.pc-calc .row,.pc-calc .tot{opacity:0}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<div id="root">
+<div id="dots"></div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="pc-scrim ui" id="scrim"></div>
+<svg id="ov" width="1080" height="1920"></svg>
+<div id="tags"></div>
+
+<div class="pc-open ui" id="open">
+  <div class="tag">PETA TUBUH · SETELAH 17 JAM MELEK</div>
+  <div class="from">Fokus normal</div>
+  <div class="to"><span id="openN">0,00%</span><small>KADAR ALKOHOL DARAH</small></div>
+  <div class="pc-head">Di sebagian tes, refleksmu <span class="pc-mark">setara angka ini</span>.</div>
+</div>
+
+<div class="pc-ticker ui" id="tick">
+  <div class="row"><span class="sym" id="tSym"></span><span class="span" id="tSpan"></span></div>
+  <div class="row"><div class="val" id="tVal"></div><span class="pc-delta buruk" id="tDel"></span></div>
+  <svg id="spark" width="592" height="58"></svg>
+</div>
+<div class="pc-bab ui" id="bab"><span class="chip" id="babN"></span><div class="title" id="babT"></div></div>
+
+<div class="pc-calc ui" id="calc">
+  <div class="h">Hitungan Sehat<i></i></div>
+  <div class="q">Cuma tidur 4 jam semalam. Apa yang terjadi ke kerja insulinmu besok?</div>
+  <div class="row" id="r1"><div class="k">TIDUR NORMAL</div><div class="v" id="r1v">100%</div></div>
+  <div class="row" id="r2"><div class="k">TIDUR 4 JAM · 1 MALAM</div><div class="v turun" id="r2v">±75%</div></div>
+  <div class="tot" id="tot">Kepekaan insulin <b>turun ±25%</b>. Badan butuh insulin lebih banyak untuk gula yang sama.</div>
+</div>
+
+<div class="ui" id="les"><div class="k">PELAJARANNYA</div><div class="pc-head">Tidur bukan waktu yang hilang, tapi <span class="pc-mark">waktu tubuhmu bekerja</span>.</div></div>
+
+<div class="pc-cap ui" id="cap"></div>
+<div id="src"></div>
+<div class="pc-disc">Edukasi, bukan saran medis.</div>
+<div id="cr">Model anatomi: BodyParts3D © DBCLS · CC BY 4.0</div>
+</div>
+<script type="module" src="main.js"></script>
+</body></html>

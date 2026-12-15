@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>sample data-physical</title>
+<link rel="stylesheet" href="fonts.css">
+<style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#C4BEB4;color:#1C1D20}
+.rd{position:absolute;left:72px;top:170px}
+.rd .k{font:500 24px 'JetBrains Mono';letter-spacing:.16em;color:rgba(28,29,32,.6)}
+.rd .v{font:700 132px 'Inter Tight';letter-spacing:-.04em;color:#C8202C;margin-top:6px}
+.rd .u{font:500 34px Inter;color:rgba(28,29,32,.8);margin-top:-4px}
+.rule{position:absolute;left:72px;top:470px;font:500 24px 'JetBrains Mono';letter-spacing:.1em;color:rgba(28,29,32,.7);display:flex;align-items:center;gap:14px}
+.rule i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e6a16a,#9c5a2a);display:inline-block}
+.src{position:absolute;left:72px;top:1650px;font:500 20px 'JetBrains Mono';letter-spacing:.08em;color:rgba(28,29,32,.6);line-height:1.6}
+#sub{position:absolute;left:50%;top:1480px;transform:translateX(-50%);background:rgba(28,29,32,.78);color:#fff;border-radius:16px;padding:20px 36px;font:500 42px Inter;white-space:nowrap}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<div class="rd"><div class="k">TOTAL CICILAN PAYLATER · 12 BULAN</div><div class="v">Rp14.724.000</div><div class="u">1.227.000 × 12, buat barang kecil-kecil</div></div>
+<div class="rule"><i></i>1 KOIN = Rp100.000 · KUNINGAN = TIAP KOIN KE-10</div>
+<div id="sub">Setahun? Empat belas juta.</div>
+<div class="src">HITUNGAN: CICILAN NARATOR (189+450+276+312 RB)/BLN × 12<br>EDUKASI, BUKAN SARAN KEUANGAN.</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+await Promise.all(['500 40px "JetBrains Mono"', '700 40px Inter'].map(f => document.fonts.load(f)));
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.outputColorSpace = THREE.SRGBColorSpace; document.body.prepend(r.domElement);
+r.domElement.style.position = 'absolute';
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#C4BEB4');
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+let s = 5; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const tex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+// seamless sweep: floor + back wall
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: '#C4BEB4', roughness: .95 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 10), new THREE.MeshStandardMaterial({ color: '#BDB7AD', roughness: .95 })); wall.position.set(0, 5, -4); scene.add(wall);
+
+// walnut base with inlaid month labels
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
+const BW = 1.45, BD = 1.7, cols = 4, sx = 0.34, sz = 0.5;
+const pos = MONTHS.map((m, i) => [(i % cols - (cols - 1) / 2) * sx, (Math.floor(i / cols) - 1) * sz]);
+const walnut = tex(1748, 2048, (g, w, h) => {
+  g.fillStyle = '#5a3a26'; g.fillRect(0, 0, w, h);
+  for (let k = 0; k < 260; k++) { g.strokeStyle = `rgba(${rnd() < .5 ? '30,16,8' : '120,80,50'},${.05 + rnd() * .12})`; g.lineWidth = 1 + rnd() * 4; g.beginPath(); const y = rnd() * h; g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 40) g.lineTo(x, y + Math.sin(x * .003 + k) * 14 + Math.sin(x * .011 + k * 2) * 4); g.stroke(); }
+  g.font = '500 44px "JetBrains Mono"'; g.textAlign = 'center';
+  pos.forEach(([x, z], i) => { const px = (x / BW + .5) * w, pz = (z / BD + .5) * h + 0.17 / BD * h;
+    g.fillStyle = 'rgba(20,10,4,.55)'; g.fillText(MONTHS[i], px + 2, pz + 2); g.fillStyle = 'rgba(214,180,130,.55)'; g.fillText(MONTHS[i], px, pz);
+    g.strokeStyle = 'rgba(20,10,4,.45)'; g.lineWidth = 3; g.beginPath(); g.arc(px, (z / BD + .5) * h, 0.135 / BW * w, 0, 7); g.stroke(); });
+});
+const base = new THREE.Mesh(new RoundedBoxGeometry(BW, 0.12, BD, 4, 0.02), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial({ color: i === 2 ? '#fff' : '#4a2f1f', map: i === 2 ? walnut : null, roughness: .55 })));
+base.position.y = 0.06; base.castShadow = base.receiveShadow = true; scene.add(base);
+
+// coin stacks: 12 per month (1.227.000 / 100.000 = 12,27 -> 12), brass every 10th
+const coinG = new THREE.CylinderGeometry(0.12, 0.12, 0.022, 64);
+const copper = new THREE.MeshStandardMaterial({ color: '#c07a45', metalness: .95, roughness: .32 });
+const brass = new THREE.MeshStandardMaterial({ color: '#d2b07a', metalness: .95, roughness: .28 });
+let n = 0; const cnt = { c: 0, b: 0 };
+const ci = new THREE.InstancedMesh(coinG, copper, 160), bi = new THREE.InstancedMesh(coinG, brass, 30); ci.castShadow = bi.castShadow = true; ci.receiveShadow = bi.receiveShadow = true;
+const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
+pos.forEach(([x, z]) => { for (let k = 0; k < 12; k++) { n++; const isB = n % 10 === 0;
+  E.set((rnd() - .5) * .03, rnd() * 6, (rnd() - .5) * .03); Q.setFromEuler(E);
+  M.compose(new THREE.Vector3(x + (rnd() - .5) * .008, 0.12 + 0.012 + k * 0.0235, z + (rnd() - .5) * .008), Q, new THREE.Vector3(1, 1 + (rnd() - .5) * .14, 1));
+  if (isB) bi.setMatrixAt(cnt.b++, M); else ci.setMatrixAt(cnt.c++, M); } });
+ci.count = cnt.c; bi.count = cnt.b; scene.add(ci, bi);
+
+// yellow sticky note lying on the base
+const st = tex(400, 400, (g, w, h) => { g.fillStyle = '#f6d33c'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.07)'; g.fillRect(0, 0, w, 56);
+  g.fillStyle = '#1C1D20'; g.font = '700 62px Inter'; ['iDebKu.', 'Jumlahin.', 'Max 30%.'].forEach((l, i) => g.fillText(l, 30, 160 + i * 80)); });
+const note = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.003, 0.42), [0, 1, 2, 3, 4, 5].map(i => new THREE.MeshStandardMaterial({ color: i === 2 ? '#fff' : '#f6d33c', map: i === 2 ? st : null, roughness: .9 })));
+note.position.set(0.5, 0.003, 1.15); note.rotation.y = -0.25; note.castShadow = note.receiveShadow = true; scene.add(note);
+
+// light: warm key low, cool rim
+const key = new THREE.DirectionalLight('#ffe6c8', 3.0); key.position.set(-3, 2.0, 2.2); key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
+Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: .1, far: 12 }); key.shadow.radius = 6; key.shadow.bias = -0.0003; scene.add(key);
+const rim = new THREE.DirectionalLight('#cfe0ff', 1.6); rim.position.set(3, 1.5, -2.5); scene.add(rim);
+scene.add(new THREE.HemisphereLight('#e8eef8', '#a89a86', .55));
+
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.05, 40); cam.position.set(0, 3.4, 5.2); cam.lookAt(0, 0.2, 0.15);
+cam.setViewOffset(W, H, 0, 80, W, H);
+r.render(scene, cam);
+window.READY = true;
+</script></body></html>

@@ -1,0 +1,395 @@
+{
+  "total_duration": 31.094,
+  "lead_in": 0.6,
+  "tail_out": 2.5,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01_open",
+      "caption": "27 Agustus 1883.",
+      "vo": "Dua puluh tujuh Agustus, delapan belas delapan puluh tiga.",
+      "start": 0.6,
+      "end": 3.958,
+      "duration": 3.358,
+      "words": [
+        [
+          "Dua",
+          0.6,
+          0.753
+        ],
+        [
+          "puluh",
+          0.753,
+          0.907
+        ],
+        [
+          "tujuh",
+          0.907,
+          1.06
+        ],
+        [
+          "Agustus,",
+          1.06,
+          2.02
+        ],
+        [
+          "delapan",
+          2.36,
+          2.616
+        ],
+        [
+          "belas",
+          2.616,
+          2.872
+        ],
+        [
+          "delapan",
+          2.872,
+          3.128
+        ],
+        [
+          "puluh",
+          3.128,
+          3.384
+        ],
+        [
+          "tiga.",
+          3.384,
+          3.64
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "scene": "T01_open",
+      "caption": "Gunung Krakatau di Selat Sunda meledak.",
+      "vo": "Gunung Krakatau di Selat Sunda meledak.",
+      "start": 4.458,
+      "end": 6.322,
+      "duration": 1.864,
+      "words": [
+        [
+          "Gunung",
+          4.458,
+          4.818
+        ],
+        [
+          "Krakatau",
+          4.818,
+          5.338
+        ],
+        [
+          "di",
+          5.338,
+          5.478
+        ],
+        [
+          "Selat",
+          5.478,
+          5.758
+        ],
+        [
+          "Sunda",
+          5.758,
+          6.058
+        ],
+        [
+          "meledak.",
+          6.058,
+          6.418
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "scene": "T02_reach",
+      "caption": "Dentumannya kedengeran sampai Pulau Rodrigues, sekitar 4.800 kilometer jauhnya.",
+      "vo": "Dentumannya kedengeran sampai Pulau Rodrigues, sekitar empat ribu delapan ratus kilometer jauhnya.",
+      "start": 6.922,
+      "end": 12.583,
+      "duration": 5.661,
+      "words": [
+        [
+          "Dentumannya",
+          6.922,
+          7.582
+        ],
+        [
+          "kedengeran",
+          7.582,
+          8.102
+        ],
+        [
+          "sampai",
+          8.102,
+          8.442
+        ],
+        [
+          "Pulau",
+          8.442,
+          8.932
+        ],
+        [
+          "Rodrigues,",
+          8.932,
+          9.422
+        ],
+        [
+          "sekitar",
+          9.502,
+          10.222
+        ],
+        [
+          "empat",
+          10.222,
+          10.566
+        ],
+        [
+          "ribu",
+          10.566,
+          10.91
+        ],
+        [
+          "delapan",
+          10.91,
+          11.254
+        ],
+        [
+          "ratus",
+          11.254,
+          11.598
+        ],
+        [
+          "kilometer",
+          11.598,
+          11.942
+        ],
+        [
+          "jauhnya.",
+          11.942,
+          12.602
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "scene": "T02_reach",
+      "caption": "Tsunaminya, setinggi puluhan meter, menyapu pesisir Banten dan Lampung.",
+      "vo": "Tsunaminya, setinggi puluhan meter, menyapu pesisir Banten dan Lampung.",
+      "start": 13.033,
+      "end": 17.497,
+      "duration": 4.464,
+      "words": [
+        [
+          "Tsunaminya,",
+          13.033,
+          13.693
+        ],
+        [
+          "setinggi",
+          13.993,
+          14.533
+        ],
+        [
+          "puluhan",
+          14.533,
+          14.893
+        ],
+        [
+          "meter,",
+          14.893,
+          15.233
+        ],
+        [
+          "menyapu",
+          15.573,
+          16.053
+        ],
+        [
+          "pesisir",
+          16.053,
+          16.533
+        ],
+        [
+          "Banten",
+          16.533,
+          16.873
+        ],
+        [
+          "dan",
+          16.873,
+          17.073
+        ],
+        [
+          "Lampung.",
+          17.073,
+          17.493
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "scene": "T02_reach",
+      "caption": "Lebih dari 36 ribu orang meninggal.",
+      "vo": "Lebih dari tiga puluh enam ribu orang meninggal.",
+      "start": 17.947,
+      "end": 20.391,
+      "duration": 2.444,
+      "words": [
+        [
+          "Lebih",
+          17.947,
+          18.227
+        ],
+        [
+          "dari",
+          18.227,
+          18.527
+        ],
+        [
+          "tiga",
+          18.527,
+          18.812
+        ],
+        [
+          "puluh",
+          18.812,
+          19.097
+        ],
+        [
+          "enam",
+          19.097,
+          19.382
+        ],
+        [
+          "ribu",
+          19.382,
+          19.667
+        ],
+        [
+          "orang",
+          19.667,
+          19.867
+        ],
+        [
+          "meninggal.",
+          19.867,
+          20.407
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "scene": "T03_close",
+      "caption": "Gelombang tekanannya muter keliling Bumi, terekam barometer sampai tujuh kali.",
+      "vo": "Gelombang tekanannya muter keliling Bumi, terekam barometer sampai tujuh kali.",
+      "start": 21.091,
+      "end": 25.596,
+      "duration": 4.505,
+      "words": [
+        [
+          "Gelombang",
+          21.091,
+          21.651
+        ],
+        [
+          "tekanannya",
+          21.651,
+          22.211
+        ],
+        [
+          "muter",
+          22.211,
+          22.631
+        ],
+        [
+          "keliling",
+          22.631,
+          22.991
+        ],
+        [
+          "Bumi,",
+          22.991,
+          23.371
+        ],
+        [
+          "terekam",
+          23.651,
+          24.131
+        ],
+        [
+          "barometer",
+          24.131,
+          24.591
+        ],
+        [
+          "sampai",
+          24.591,
+          24.951
+        ],
+        [
+          "tujuh",
+          24.951,
+          25.391
+        ],
+        [
+          "kali.",
+          25.391,
+          25.551
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "scene": "T03_close",
+      "caption": "Salah satu suara paling keras yang pernah tercatat.",
+      "vo": "Salah satu suara paling keras yang pernah tercatat.",
+      "start": 26.046,
+      "end": 28.594,
+      "duration": 2.549,
+      "words": [
+        [
+          "Salah",
+          26.046,
+          26.306
+        ],
+        [
+          "satu",
+          26.306,
+          26.646
+        ],
+        [
+          "suara",
+          26.646,
+          26.986
+        ],
+        [
+          "paling",
+          26.986,
+          27.226
+        ],
+        [
+          "keras",
+          27.226,
+          27.606
+        ],
+        [
+          "yang",
+          27.606,
+          27.826
+        ],
+        [
+          "pernah",
+          27.826,
+          28.106
+        ],
+        [
+          "tercatat.",
+          28.106,
+          28.666
+        ]
+      ]
+    }
+  ]
+}

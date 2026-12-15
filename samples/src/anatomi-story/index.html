@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Pop';font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
+@font-face{font-family:'Inter';font-weight:600;src:url(fonts/inter-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url(fonts/inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'JB';font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#04060a}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(ellipse 85% 60% at 50% 40%,#10233a 0%,#071019 55%,#020306 100%)}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,80,70,.55),rgba(255,40,40,0) 60%);opacity:0}
+.pill{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 16px;border-radius:30px;
+  background:rgba(6,12,20,.62);border:2px solid rgba(120,230,240,.55);font:600 30px 'Inter';color:#eaf6ff;white-space:nowrap;opacity:0}
+.pill i{width:12px;height:12px;border-radius:50%;background:#7ff3ff;box-shadow:0 0 12px #7ff3ff;display:block}
+.pill.red{border-color:rgba(255,110,100,.6)} .pill.red i{background:#ff6a5a;box-shadow:0 0 12px #ff6a5a}
+#oksi{border-color:#7ff3ff;font:700 30px 'JB';letter-spacing:.12em;color:#bff9ff}
+#cap{position:absolute;left:60px;width:960px;top:1250px;text-align:center;font:700 76px/1.08 'Pop';color:#fff;letter-spacing:-.01em;
+  -webkit-text-stroke:12px rgba(0,0,0,.85);paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+#cap span{display:inline-block;margin:0 .14em;transition:none}
+#cap span.on{color:#ffd84d}
+#cap span.lawan{color:#ff4a43}
+#hd{position:absolute;left:0;width:1080px;top:236px;text-align:center;font:500 24px 'JB';letter-spacing:.22em;color:rgba(190,220,240,.7)}
+#cr{position:absolute;left:0;width:1080px;top:1468px;text-align:center;font:500 16px 'JB';letter-spacing:.04em;color:rgba(150,170,190,.45)}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+</head><body>
+<div id="root">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="flash"></div>
+<div id="vig"></div>
+<div id="hd">PERJALANAN SATU NAPAS</div>
+<div id="pills"></div>
+<div id="cap"></div>
+<div id="cr">Model anatomi: BodyParts3D © DBCLS · CC BY 4.0</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const W = 1080, H = 1920;
+const P = await (await fetch('models/points.json')).json();
+const WORDS = await (await fetch('tes/captions.json')).json();
+const DURATION = 17.55;
+const T_LAWAN = 16.50;
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const win = (t, a, b, f = .3) => Math.min(smooth(a, a + f, t), 1 - smooth(b - f, b, t));
+const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+// time-parameterised cubic Hermite through keys [[t, [x,y,z]], ...]: smooth, no stops
+function hermite(keys) {
+  const ts = keys.map(k => k[0]), ps = keys.map(k => V(k[1]));
+  const ms = ps.map((p, i) => {
+    if (i === 0 || i === ps.length - 1) return new THREE.Vector3();
+    return ps[i + 1].clone().sub(ps[i - 1]).divideScalar(ts[i + 1] - ts[i - 1]);
+  });
+  return (t) => {
+    if (t <= ts[0]) return ps[0].clone();
+    if (t >= ts[ts.length - 1]) return ps[ps.length - 1].clone();
+    let i = 0; while (t > ts[i + 1]) i++;
+    const h = ts[i + 1] - ts[i], u = (t - ts[i]) / h, u2 = u * u, u3 = u2 * u;
+    const a = 2 * u3 - 3 * u2 + 1, b = u3 - 2 * u2 + u, c = -2 * u3 + 3 * u2, d = u3 - u2;
+    return ps[i].clone().multiplyScalar(a).add(ms[i].clone().multiplyScalar(b * h)).add(ps[i + 1].clone().multiplyScalar(c)).add(ms[i + 1].clone().multiplyScalar(d * h));
+  };
+}
+
+// ------------------------------------------------------------------ renderer + scene
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1); renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .55;
+const key = new THREE.DirectionalLight(0xdff1ff, 2.0); key.position.set(-2, 4, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(0x66d9ff, 1.6); rim.position.set(3, 2, -3); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xbfe3ff, 0x0a0f18, .5));
+const camera = new THREE.PerspectiveCamera(30, W / H, .005, 60);
+camera.setViewOffset(W, H, 0, 130, W, H);   // lift the subject above the caption band
+
+// stars
+{
+  const n = 700, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const r = 7 + Math.random() * 5, a = Math.random() * 6.283, y = (Math.random() - .5) * 10; p.set([Math.cos(a) * r, 1 + y, Math.sin(a) * r], i * 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8fb8d8, size: .025, transparent: true, opacity: .55, depthWrite: false })));
+}
+
+// ------------------------------------------------------------------ materials
+const rimMat = (color, power, intensity) => new THREE.ShaderMaterial({
+  uniforms: { uColor: { value: new THREE.Color(color) }, uPow: { value: power }, uI: { value: intensity } },
+  vertexShader: `varying vec3 vN; varying vec3 vV;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 uColor; uniform float uPow; uniform float uI; varying vec3 vN; varying vec3 vV;
+    void main(){ float r = pow(1. - abs(dot(normalize(vN), normalize(vV))), uPow); gl_FragColor = vec4(uColor * r * uI, r * uI); }`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+// a standard material whose emissive glow travels outward from the heart (aDist = metres from the heart)
+function waveMat(opts, waveColor) {
+  const m = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, ...opts });
+  m.userData.u = { uFront: { value: -1 }, uWaveC: { value: new THREE.Color(waveColor) }, uLitA: { value: .55 }, uGlow: { value: 1 } };
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, m.userData.u);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aDist; varying float vDist;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvDist = aDist;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uFront; uniform vec3 uWaveC; uniform float uLitA; uniform float uGlow; varying float vDist;')
+      .replace('vec4 diffuseColor = vec4( diffuse, opacity );',
+        `float lit = 1. - smoothstep(uFront - .04, uFront, vDist);
+         float band = smoothstep(uFront - .22, uFront, vDist) * (1. - smoothstep(uFront, uFront + .02, vDist));
+         vec4 diffuseColor = vec4( diffuse, min(1., opacity + uLitA * lit) );`)
+      .replace('vec3 totalEmissiveRadiance = emissive;', 'vec3 totalEmissiveRadiance = emissive + uWaveC * uGlow * (2.6 * band + .55 * lit);');
+  };
+  return m;
+}
+const M = {
+  skin: rimMat(0x7fd8ff, 2.2, .85),
+  skeleton: new THREE.MeshStandardMaterial({ color: 0xc8d8ea, roughness: .55, transparent: true, opacity: .16, depthWrite: false }),
+  brain: new THREE.MeshPhysicalMaterial({ color: 0xd9a0aa, roughness: .45, clearcoat: .5, emissive: 0xff6fa0, emissiveIntensity: 0 }),
+  heart: new THREE.MeshPhysicalMaterial({ color: 0x9c1e22, roughness: .38, clearcoat: .8, clearcoatRoughness: .2, emissive: 0xff2a20, emissiveIntensity: 0 }),
+  lung: new THREE.MeshPhysicalMaterial({ color: 0xf0a2a6, roughness: .4, clearcoat: .6, transparent: true, opacity: .36, depthWrite: false, emissive: 0x7ff3ff, emissiveIntensity: 0 }),
+  bronchi: new THREE.MeshStandardMaterial({ color: 0xf1e2d2, roughness: .45, emissive: 0x7ff3ff, emissiveIntensity: 0 }),
+  trachea: new THREE.MeshStandardMaterial({ color: 0xf1e2d2, roughness: .45, emissive: 0x7ff3ff, emissiveIntensity: 0 }),
+  partery: new THREE.MeshStandardMaterial({ color: 0x4a74d6, roughness: .4 }),
+  pvein: new THREE.MeshStandardMaterial({ color: 0xd2433f, roughness: .4 }),
+  arteries: waveMat({ color: 0xd23434, roughness: .4, opacity: .28, emissive: 0x000000 }, 0xff3a2a),
+  veins: new THREE.MeshStandardMaterial({ color: 0x3d63c9, roughness: .45, transparent: true, opacity: .14, depthWrite: false }),
+  legmuscle: waveMat({ color: 0xa8332e, roughness: .5, opacity: .06, emissive: 0x000000 }, 0xff5a3a),
+};
+M.legmuscle.userData.u.uLitA.value = .22; M.legmuscle.userData.u.uGlow.value = .45;
+
+const loader = new GLTFLoader();
+const loadGeo = (name) => new Promise((res, rej) => loader.load(`models/${name}.glb`, g => {
+  let geo = null; g.scene.traverse(o => { if (o.isMesh && !geo) geo = o.geometry; });
+  geo.deleteAttribute('normal'); geo.computeVertexNormals(); res(geo);
+}, undefined, rej));
+const HEART = V(P.heart);
+function withDist(geo) {
+  const p = geo.attributes.position, d = new Float32Array(p.count), v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) d[i] = v.fromBufferAttribute(p, i).distanceTo(HEART);
+  geo.setAttribute('aDist', new THREE.BufferAttribute(d, 1)); return geo;
+}
+const meshes = {};
+const ORDER = { skeleton: 1, veins: 2, arteries: 3, legmuscle: 2, lungL: 4, lungR: 4, skin: 10 };
+for (const [name, mat] of Object.entries({ skeleton: M.skeleton, brain: M.brain, heart: M.heart, lungL: M.lung, lungR: M.lung, bronchi: M.bronchi, trachea: M.trachea,
+  partery: M.partery, pvein: M.pvein, arteries: M.arteries, veins: M.veins, legmuscle: M.legmuscle, skin: M.skin })) {
+  let geo = await loadGeo(name);
+  if (name === 'arteries' || name === 'legmuscle') withDist(geo);
+  const m = new THREE.Mesh(geo, mat); m.renderOrder = ORDER[name] || 0;
+  if (name === 'heart' || name.startsWith('lung') || name === 'brain') {          // pivot at the centroid so they can pulse/breathe
+    geo.computeBoundingBox(); const c = geo.boundingBox.getCenter(new THREE.Vector3());
+    geo.translate(-c.x, -c.y, -c.z); m.position.copy(c);
+  }
+  scene.add(m); meshes[name] = m;
+}
+
+// ------------------------------------------------------------------ Oksi (glow + trail)
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.18, 'rgba(255,255,255,.9)'); g.addColorStop(.42, 'rgba(255,255,255,.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const mkSprite = () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending })); s.renderOrder = 20; scene.add(s); return s; };
+const oksi = mkSprite(), halo = mkSprite();
+const trail = Array.from({ length: 22 }, mkSprite);
+const nose = V(P.nose);
+const OKSI_PATH = hermite([
+  [1.2, [nose.x, nose.y + .02, nose.z + .16]],
+  [2.8, [nose.x + .004, nose.y + .005, nose.z + .07]],
+  [3.8, [nose.x, nose.y - .006, nose.z + .006]],
+  [4.7, [0, nose.y - .004, nose.z - .06]],
+  [5.6, [0, 1.505, -.03]],
+  [6.6, P.trachea_top],
+  [7.8, P.trachea_bottom],
+  [8.6, [.045, 1.345, -.018]],
+  [9.6, [.072, 1.32, .0]],
+  [10.6, [.078, 1.29, .03]],
+  [11.6, [.05, 1.302, .004]],
+  [12.5, [.032, 1.31, .008]],
+  [13.6, [P.heart[0], P.heart[1], P.heart[2]]],
+  [15.9, [P.heart[0] + .012, P.heart[1] - .015, P.heart[2] + .012]],
+  [16.3, P.aorta_root],
+  [16.55, P.aorta_arch_top],
+  [16.85, P.lcarotid_hi],
+  [17.15, P.brain],
+  [17.6, P.brain],
+]);
+const CYAN = new THREE.Color(0x8ff6ff), RED = new THREE.Color(0xff5a48);
+
+// ------------------------------------------------------------------ camera path
+const CAM = hermite([
+  [0.0, [-1.05, 1.18, 3.35]], [2.6, [-.62, 1.38, 1.85]], [4.2, [-.2, 1.6, .64]], [6.4, [-.3, 1.5, .62]], [8.2, [-.4, 1.4, .72]],
+  [10.4, [-.2, 1.36, .78]], [12.4, [-.14, 1.33, .64]], [13.6, [-.1, 1.318, .56]], [15.9, [-.085, 1.312, .5]],
+  [16.55, [-.32, 1.38, 1.2]], [17.55, [.85, 1.12, 3.3]],
+]);
+const TGT = hermite([
+  [0.0, [0, .93, 0]], [2.6, [0, 1.22, .02]], [4.2, [0, 1.55, .06]], [6.4, [0, 1.47, 0]], [8.2, [.02, 1.38, 0]],
+  [10.4, [.06, 1.31, .01]], [12.4, [.03, 1.3, .02]], [13.6, [.025, 1.3, .025]], [15.9, [.025, 1.298, .028]],
+  [16.55, [.01, 1.34, .01]], [17.55, [0, .95, 0]],
+]);
+
+// ------------------------------------------------------------------ heart beats
+const BEATS = [];
+for (let t = .4; t < 12.4; t += .95) BEATS.push([t, .025]);
+BEATS.push([12.75, .045], [13.45, .05], [14.15, .055], [14.8, .065], [15.4, .075], [15.95, .085], [T_LAWAN, .16]);
+const beatShape = (dt) => dt < 0 ? 0 : Math.exp(-dt * 8) * (1 - Math.exp(-dt * 55));
+const beat = (t) => BEATS.reduce((s, [b, a]) => s + a * beatShape(t - b) / .82, 0);
+
+// ------------------------------------------------------------------ overlays
+const pillsEl = document.getElementById('pills');
+const PILLS = [
+  { id: 'oksi', text: 'OKSI', a: 1.6, b: 5.6, at: null, dx: 34, dy: -70 },
+  { text: 'hidung', a: 3.5, b: 5.4, at: [nose.x + .03, nose.y + .005, nose.z], dx: 40, dy: -20 },
+  { text: 'batang tenggorok', a: 6.0, b: 8.5, at: P.trachea_mid, dx: 60, dy: -10 },
+  { text: 'paru-paru', a: 8.6, b: 11.0, at: [.115, 1.33, .03], dx: 40, dy: -30 },
+  { text: 'masuk ke darah', a: 10.0, b: 12.2, at: null, dx: 40, dy: 40, red: true },
+  { text: 'jantung', a: 12.6, b: 16.2, at: [.075, 1.33, .06], dx: 40, dy: -40, red: true },
+  { text: 'otak', a: 16.95, b: 17.6, at: [.07, 1.66, .0], dx: 30, dy: -20 },
+];
+PILLS.forEach(p => { const d = document.createElement('div'); d.className = 'pill' + (p.red ? ' red' : ''); if (p.id) d.id = p.id; d.innerHTML = p.id ? p.text : `<i></i>${p.text}`; pillsEl.appendChild(d); p.el = d; });
+const v3 = new THREE.Vector3();
+const toScreen = (p) => { v3.copy(p).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z]; };
+
+// captions: 1-3 words, break on punctuation
+const CHUNKS = []; { let cur = [];
+  WORDS.forEach((w, i) => { cur.push(w); const stop = /[.,!?]$/.test(w.w) || cur.length >= 3 || (cur.map(x => x.w).join(' ').length > 16);
+    if (stop) { CHUNKS.push(cur); cur = []; } }); if (cur.length) CHUNKS.push(cur);
+  CHUNKS.forEach((c, i) => { c.s = c[0].s; c.e = i + 1 < CHUNKS.length ? Math.min(CHUNKS[i + 1][0].s, c[c.length - 1].e + .6) : DURATION; }); }
+const capEl = document.getElementById('cap');
+let lastChunk = -2;
+function captions(t) {
+  const k = CHUNKS.findIndex(c => t >= c.s && t < c.e);
+  if (k !== lastChunk) {
+    capEl.innerHTML = k < 0 ? '' : CHUNKS[k].map(w => `<span class="${/^lawan/i.test(w.w) ? 'lawan' : ''}">${w.w.replace(/[.,]$/, '').toLowerCase()}</span>`).join(' ');
+    lastChunk = k;
+  }
+  if (k < 0) return;
+  const c = CHUNKS[k];
+  [...capEl.children].forEach((s, i) => s.classList.toggle('on', t >= c[i].s && !s.classList.contains('lawan')));
+  const pop = 1 + .12 * (1 - smooth(c.s, c.s + .14, t));
+  const lw = [...capEl.children].find(s => s.classList.contains('lawan'));
+  if (lw) { const w = c.find(x => /^lawan/i.test(x.w)); const k2 = smooth(w.s - .02, w.s + .12, t); lw.style.transform = `scale(${1 + .45 * k2 - .15 * smooth(w.s + .12, w.s + .4, t)})`; lw.style.opacity = k2; }
+  capEl.style.transform = `scale(${pop})`;
+}
+
+// ------------------------------------------------------------------ frame
+const flashEl = document.getElementById('flash');
+function renderAt(t) {
+  // camera + shake on "lawan"
+  const cp = CAM(t), tg = TGT(t);
+  const sh = .006 * Math.exp(-Math.max(0, t - T_LAWAN) * 5) * (t > T_LAWAN ? 1 : 0);
+  cp.x += sh * Math.sin(t * 91); cp.y += sh * Math.cos(t * 77);
+  camera.position.copy(cp); camera.lookAt(tg); camera.updateMatrixWorld();
+
+  // breathing lungs, beating heart
+  const br = 1 + .022 * Math.sin(t * 2 * Math.PI / 3.4);
+  meshes.lungL.scale.setScalar(br); meshes.lungR.scale.setScalar(br);
+  const b = beat(t);
+  meshes.heart.scale.setScalar(1 + b);
+  M.heart.emissiveIntensity = .15 + 9 * b + 1.2 * smooth(12.4, 15.9, t);
+  // airway lights up as Oksi passes
+  const air = win(t, 4.2, 11.2, .6);
+  M.trachea.emissiveIntensity = .35 * win(t, 5.2, 9.4, .5);
+  M.bronchi.emissiveIntensity = .3 * air;
+  M.lung.emissiveIntensity = .12 * win(t, 8.6, 11.4, .6);
+  // wave from the heart on "lawan"
+  const front = t < T_LAWAN ? -1 : (t - T_LAWAN) * 2.6;
+  M.arteries.userData.u.uFront.value = front; M.legmuscle.userData.u.uFront.value = front - .15;
+  M.brain.emissiveIntensity = .9 * smooth(16.95, 17.35, t);
+  M.skin.uniforms.uI.value = .8 + .5 * smooth(T_LAWAN, T_LAWAN + .5, t);
+  flashEl.style.opacity = .85 * Math.exp(-Math.max(0, t - T_LAWAN) * 4) * (t >= T_LAWAN ? 1 : 0);
+
+  // Oksi
+  const op = OKSI_PATH(t), on = smooth(1.15, 1.6, t);
+  const col = CYAN.clone().lerp(RED, smooth(9.9, 10.9, t));
+  const dist = camera.position.distanceTo(op), sz = Math.max(.008, dist * .022);
+  oksi.position.copy(op); oksi.scale.setScalar(sz * (1 + .15 * Math.sin(t * 9))); oksi.material.color.copy(col).multiplyScalar(1.4); oksi.material.opacity = on;
+  halo.position.copy(op); halo.scale.setScalar(sz * 3.2); halo.material.color.copy(col); halo.material.opacity = .35 * on;
+  trail.forEach((s, i) => { const k = (i + 1) / trail.length; const p = OKSI_PATH(t - k * .45); s.position.copy(p); s.scale.setScalar(sz * (1 - k) * .9); s.material.color.copy(col); s.material.opacity = on * .5 * (1 - k); });
+
+  renderer.render(scene, camera);
+
+  // labels
+  PILLS.forEach(p => {
+    const a = win(t, p.a, p.b, .25);
+    if (a <= 0) { p.el.style.opacity = 0; return; }
+    const [x, y, z] = toScreen(p.at ? V(p.at) : op);
+    p.el.style.opacity = z < 1 ? a : 0;
+    p.el.style.transform = `translate(${Math.min(x + p.dx, W - 120 - p.el.offsetWidth)}px,${y + p.dy - 30 * (1 - a)}px)`;
+  });
+  captions(t);
+}
+await Promise.all([document.fonts.load('700 76px Pop'), document.fonts.load('600 30px Inter'), document.fonts.load('500 24px JB'), document.fonts.load('700 30px JB')]);
+window.renderAt = renderAt; window.DURATION = DURATION;
+renderAt(+(new URLSearchParams(location.search).get('t') || 0));
+window.ready = true;
+</script>
+</body></html>

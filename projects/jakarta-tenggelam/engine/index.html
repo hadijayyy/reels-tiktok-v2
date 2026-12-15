@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jakarta Tenggelam</title>
+<style>
+@font-face { font-family: 'IT'; src: url('fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+@font-face { font-family: 'IN'; src: url('fonts/inter-700-normal.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'JM'; src: url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'LO'; src: url('fonts/Lora-Variable.ttf') format('truetype'); font-weight: 400 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#stage { position: absolute; inset: 0; }
+canvas { position: absolute; left: 0; top: 0; }
+#ui { position: absolute; inset: 0; pointer-events: none; font-family: 'IN', sans-serif; color: #fff; }
+.abs { position: absolute; }
+
+/* haze dip between shots + vignette */
+#dip { position: absolute; inset: 0; opacity: 0; }
+#vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%); }
+
+/* HUD */
+#hud { left: 40px; top: 108px; width: 1000px; height: 100px; background: rgba(22,24,28,.88); border-radius: 14px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.35); }
+#hudKick { left: 26px; top: 16px; font: 500 17px 'JM'; letter-spacing: 2.5px; color: #9aa0a8; text-transform: uppercase; white-space: nowrap; }
+#hudCount { right: 26px; top: 9px; font: 500 31px 'JM'; font-weight: 800; color: #f5b23c; letter-spacing: .5px; white-space: nowrap;
+  text-shadow: 0 0 10px rgba(245,178,60,.25); -webkit-text-stroke: .6px #f5b23c; }
+#track { left: 26px; top: 52px; width: 948px; height: 3px; background: #3b3f46; border-radius: 2px; }
+#trackLit { left: 0; top: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, #3fa7ff, #33c4c0 35%, #ff9a2e 62%, #ff5b2e 82%, #ffd24a); background-size: 948px 3px; }
+#trackDash { left: 758px; top: 0; width: 190px; height: 3px; background: repeating-linear-gradient(90deg, rgba(255,91,46,.75) 0 8px, transparent 8px 14px); }
+#knob { top: -8px; width: 19px; height: 19px; margin-left: -9.5px; border-radius: 50%; background: #fff3c4;
+  box-shadow: 0 0 0 3px rgba(255,210,74,.35), 0 0 16px 4px rgba(255,200,80,.7); }
+.node { top: 62px; width: 160px; margin-left: -80px; text-align: center; font: 500 14px 'JM'; color: #7d838b; line-height: 16px; }
+.node b { display: block; font-weight: 500; color: #9aa0a8; }
+.node.on, .node.on b { color: #fff; -webkit-text-stroke: .4px #fff; }
+.node.first { margin-left: 0; text-align: left; } .node.last { margin-left: -160px; text-align: right; }
+
+/* cold open title */
+#co { left: 0; width: 1080px; top: 262px; text-align: center; }
+#coPill { display: inline-block; background: #e2622b; color: #fff; font: 500 19px 'JM'; letter-spacing: 3px; padding: 8px 20px 7px; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(226,98,43,.45); -webkit-text-stroke: .5px #fff; }
+#coTitle { margin-top: 18px; font: 800 86px/88px 'IT'; letter-spacing: 1px; text-transform: uppercase;
+  text-shadow: 0 4px 0 rgba(0,0,0,.25), 0 8px 30px rgba(0,0,0,.55); }
+#coTitle em { font-style: normal; color: #ff9a2e; }
+#coSub { display: inline-block; margin-top: 20px; background: rgba(20,22,26,.78); font: 700 27px 'IN'; padding: 9px 18px; border-radius: 8px; color: #e9e9e9; }
+
+/* chapter */
+#chap { left: 44px; top: 232px; }
+#chapKick { font: 500 18px 'JM'; letter-spacing: 3px; color: #ff9a2e; -webkit-text-stroke: .4px #ff9a2e; text-shadow: 0 2px 8px rgba(0,0,0,.5); white-space: pre; }
+#chapTitle { margin-top: 6px; font: 600 54px 'LO'; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.65), 0 1px 2px rgba(0,0,0,.6); white-space: nowrap; }
+#chapBadge { display: inline-block; margin-top: 10px; font: 500 17px 'JM'; letter-spacing: 2.5px; padding: 6px 12px; border: 1.5px dashed #ff5b2e; color: #ffb59c; border-radius: 6px; background: rgba(20,10,8,.55); }
+
+/* rewind card */
+#rw { left: 0; width: 1080px; top: 600px; padding: 50px 0 60px; text-align: center; background: radial-gradient(ellipse 52% 50% at 50% 50%, rgba(10,8,6,.55), rgba(10,8,6,0) 100%); }
+#rwKick { font: 500 20px 'JM'; letter-spacing: 5px; color: #ff9a2e; -webkit-text-stroke: .4px #ff9a2e; }
+#rwTitle { margin-top: 14px; font: 600 92px/100px 'LO'; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+#rwSub { margin-top: 16px; font: 700 26px 'IN'; color: #f0e6d8; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+
+/* labels */
+.pill { background: rgba(10,11,13,.86); border-radius: 22px; font: 700 25px 'IN'; padding: 7px 16px 7px 14px; white-space: nowrap;
+  transform: translate(-50%, -50%); box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+.pill i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #fff; margin-right: 9px; vertical-align: 4px; }
+.call { transform: translate(-50%, -100%); text-align: center; }
+.call .box { display: inline-block; background: rgba(16,17,20,.88); font: 700 22px 'IN'; letter-spacing: 3px; padding: 8px 14px 7px; white-space: nowrap;
+  border-bottom: 3px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.call .stem { width: 2px; margin: 0 auto; background: rgba(255,255,255,.9); }
+.call.teal .box { border-color: #39d0c8; } .call.orange .box { border-color: #ff7a2e; } .call.dash .box { border: 2px dashed #ff5b2e; }
+
+/* caption */
+#cap { left: 98px; width: 884px; top: 1236px; text-align: center; }
+#capBox { display: inline-block; background: rgba(15,15,15,.78); border-radius: 8px; padding: 18px 26px 20px; font: 700 41px/55px 'IN';
+  text-shadow: 0 2px 4px rgba(0,0,0,.4); }
+#big { left: 0; width: 1080px; top: 840px; text-align: center; font: 800 78px/86px 'IT'; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+
+/* data chips + tokyo card */
+.chip { font: 500 24px 'JM'; letter-spacing: 1.5px; padding: 10px 16px; border-radius: 8px; background: rgba(14,16,20,.86); white-space: nowrap; -webkit-text-stroke: .4px currentColor; }
+#chipSea { left: 60px; top: 470px; color: #6cc4ff; border-left: 5px solid #3fa7ff; }
+#chipLand { left: 60px; top: 536px; color: #ffad73; border-left: 5px solid #ff5b2e; }
+#tok { left: 70px; width: 940px; top: 470px; background: rgba(14,16,20,.88); border-radius: 12px; padding: 20px 24px; box-sizing: border-box; }
+#tok div { font: 500 26px/38px 'JM'; letter-spacing: 1px; color: #e8e8e8; }
+#tok div b { color: #f5b23c; font-weight: 500; -webkit-text-stroke: .4px #f5b23c; }
+#tok div + div { margin-top: 10px; border-top: 1px solid #333840; padding-top: 10px; }
+#attr { left: 30px; top: 1884px; font: 500 13px 'JM'; color: rgba(255,255,255,.55); letter-spacing: .5px; }
+#rain { position: absolute; left: 0; top: 0; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<canvas id="rain" width="1080" height="1920"></canvas>
+<div id="ui">
+  <div id="vig"></div>
+  <div id="labels" class="abs" style="inset:0"></div>
+  <div id="dip"></div>
+
+  <div id="co" class="abs">
+    <div id="coPill">TAHUKAH KAMU? · SKENARIO 2050</div>
+    <div id="coTitle"><em>Air Tanah</em> Disedot,<br>Jakarta Ambles</div>
+    <div id="coSub">…hingga 40% daratannya kini di bawah permukaan laut.</div>
+  </div>
+
+  <div id="chap" class="abs"><div id="chapKick"></div><div id="chapTitle"></div><div id="chapBadge">PROYEKSI · BUKAN KEPASTIAN</div></div>
+
+  <div id="rw" class="abs">
+    <div id="rwKick">PUTAR BALIK WAKTU</div>
+    <div id="rwTitle">2026 M →<br>SUNDA KELAPA</div>
+    <div id="rwSub">Menelusuri lima abad Jakarta melawan air</div>
+  </div>
+
+  <div id="chipSea" class="abs chip">LAUT  ▲ ±0,5 CM/THN</div>
+  <div id="chipLand" class="abs chip">TANAH ▼ S.D. BELASAN CM/THN</div>
+  <div id="tok" class="abs">
+    <div><b>TOKYO</b> · AMBLES 4,5 M → MELAMBAT SETELAH<br>AIR TANAH DIBATASI</div>
+    <div><b>JAKARTA</b> · ZONA BEBAS AIR TANAH<br>SEJAK 1 AGUSTUS 2023</div>
+  </div>
+
+  <div id="hud" class="abs">
+    <div id="hudKick" class="abs"></div>
+    <div id="hudCount" class="abs"></div>
+    <div id="track" class="abs"><div id="trackLit" class="abs"></div><div id="trackDash" class="abs"></div><div id="knob" class="abs"></div></div>
+    <div id="nodes"></div>
+  </div>
+
+  <div id="cap" class="abs"><div id="capBox"></div></div>
+  <div id="big" class="abs">Pertanyaannya,<br>masih sempat?</div>
+  <div id="attr" class="abs">Citra: Sentinel-2 cloudless 2016 © EOX (CC BY 4.0) · Elevasi: AWS Terrain Tiles · Visualisasi disederhanakan</div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

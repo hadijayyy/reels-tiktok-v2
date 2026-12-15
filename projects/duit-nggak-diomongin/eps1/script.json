@@ -1,0 +1,51 @@
+{
+  "episode": 1,
+  "title": "Paylater yang nggak ada yang tau",
+  "note": "say = teks untuk TTS (angka dieja, singkatan dieja per huruf). show = teks subtitle di layar. Tiap line = satu bagian naskah; cues = potongan subtitle, gabungan say-nya harus sama dengan say line.",
+  "lines": [
+    {"id": "hook", "cues": [
+      {"say": "Tanggal dua puluh lima.", "show": "Tanggal 25."},
+      {"say": "Gaji masuk.", "show": "Gaji masuk."},
+      {"say": "Dan nggak ada yang tau total paylater gua.", "show": "Dan nggak ada yang tau total paylater gua."},
+      {"say": "Termasuk gua sendiri.", "show": "Termasuk gua sendiri."}]},
+    {"id": "pengalaman", "cues": [
+      {"say": "Gua nggak pernah ngerasa punya utang.", "show": "Gua nggak pernah ngerasa punya utang."},
+      {"say": "Sepatu, seratus delapan puluh sembilan ribu sebulan.", "show": "Sepatu, 189 ribu sebulan."},
+      {"say": "HP, empat ratus lima puluh.", "show": "HP, 450."},
+      {"say": "Tiket konser, dua ratus tujuh puluh enam.", "show": "Tiket konser, 276."},
+      {"say": "Headphone, tiga ratus dua belas.", "show": "Headphone, 312."},
+      {"say": "Kecil-kecil semua.", "show": "Kecil-kecil semua."}]},
+    {"id": "twist", "cues": [
+      {"say": "Sampai gua jumlahin.", "show": "Sampai gua jumlahin."},
+      {"say": "Satu juta dua ratus ribu lebih.", "show": "Satu juta dua ratus ribu lebih."},
+      {"say": "Tiap bulan.", "show": "Tiap bulan."},
+      {"say": "Setahun? Empat belas juta.", "show": "Setahun? Empat belas juta."},
+      {"say": "Buat barang yang setengahnya udah nggak gua pake.", "show": "Buat barang yang setengahnya udah nggak gua pake."}]},
+    {"id": "konteks", "cues": [
+      {"say": "Dan gua nggak sendirian.", "show": "Dan gua nggak sendirian."},
+      {"say": "Data O J K Juni dua ribu dua puluh enam,", "show": "Data OJK Juni 2026,"},
+      {"say": "rekening paylater di bank udah hampir tiga puluh tiga juta.", "show": "rekening paylater di bank udah hampir 33 juta."},
+      {"say": "Rata-rata utangnya cuma sekitar sembilan ratus empat puluh ribu.", "show": "Rata-rata utangnya cuma sekitar 940 ribu."},
+      {"say": "Kecil-kecil, persis kayak gua.", "show": "Kecil-kecil, persis kayak gua."}]},
+    {"id": "peak", "cues": [
+      {"say": "Bahayanya bukan di cicilannya.", "show": "Bahayanya bukan di cicilannya."},
+      {"say": "Karena kecil, kita nggak pernah ngitung.", "show": "Karena kecil, kita nggak pernah ngitung."},
+      {"say": "Dan yang nggak diitung, nggak bisa dikontrol.", "show": "Dan yang nggak diitung, nggak bisa dikontrol."}]},
+    {"id": "solusi", "cues": [
+      {"say": "Malam ini, tiga hal.", "show": "Malam ini, tiga hal."},
+      {"say": "Satu, buka ai deb ku O J K, gratis,", "show": "Satu, buka iDebKu OJK, gratis,"},
+      {"say": "liat semua cicilan atas nama lu.", "show": "liat semua cicilan atas nama lu."},
+      {"say": "Dua, jumlahin.", "show": "Dua, jumlahin."},
+      {"say": "Tiga, kalau lewat tiga puluh persen gaji,", "show": "Tiga, kalau lewat 30% gaji,"},
+      {"say": "stop checkout baru sampai turun.", "show": "stop checkout baru sampai turun."}]},
+    {"id": "ending", "cues": [
+      {"say": "Gaji masuk, gaji keluar.", "show": "Gaji masuk, gaji keluar."},
+      {"say": "Yang nyisa?", "show": "Yang nyisa?"},
+      {"say": "Bahkan sebelum paylater, setengahnya udah ada yang punya.", "show": "Bahkan sebelum paylater, setengahnya udah ada yang punya."}]}
+  ],
+  "sources": {
+    "paylater bank 32,80 juta rekening, rata-rata Rp940 ribu (Juni 2026)": "OJK via CNBC Indonesia 4 Ags 2026, Antara",
+    "cicilan narator": "189.000 + 450.000 + 276.000 + 312.000 = 1.227.000/bln; x12 = 14.724.000",
+    "iDebKu gratis untuk debitur perorangan": "OJK (layanan iDebKu)"
+  }
+}
