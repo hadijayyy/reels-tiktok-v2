@@ -1,0 +1,52 @@
+{
+ "maps": [
+  {
+   "name": "laut",
+   "source": "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json",
+   "object": "countries",
+   "projection": {
+    "type": "equirect",
+    "lon0": 86,
+    "lat0": -8
+   },
+   "keep": [
+    "Indonesia",
+    "Malaysia",
+    "Singapore",
+    "Brunei",
+    "Timor-Leste",
+    "Mauritius",
+    "Madagascar",
+    "Sri Lanka",
+    "Thailand",
+    "Australia",
+    "Papua New Guinea",
+    "Philippines"
+   ],
+   "frame": [
+    56,
+    -38,
+    116,
+    14
+   ],
+   "places": {
+    "Krakatau": [
+     -6.1,
+     105.42
+    ],
+    "Rodrigues": [
+     -19.72,
+     63.42
+    ],
+    "Banten": [
+     -6.3,
+     105.9
+    ],
+    "Lampung": [
+     -5.6,
+     105.3
+    ]
+   }
+  }
+ ]
+}

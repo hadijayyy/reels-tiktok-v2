@@ -1,0 +1,5 @@
+krakatau/out/
+krakatau/assets/data/
+krakatau/assets/prep/*.png
+*/audio/lines/*.wav
+*/audio/work/

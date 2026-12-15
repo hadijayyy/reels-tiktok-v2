@@ -1,0 +1,53 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01_open",
+   "caption": "27 Agustus 1883.",
+   "vo": "Dua puluh tujuh Agustus, delapan belas delapan puluh tiga.",
+   "gap_after": 0.5
+  },
+  {
+   "id": 2,
+   "scene": "T01_open",
+   "caption": "Gunung Krakatau di Selat Sunda meledak.",
+   "vo": "Gunung Krakatau di Selat Sunda meledak.",
+   "gap_after": 0.6
+  },
+  {
+   "id": 3,
+   "scene": "T02_reach",
+   "caption": "Dentumannya kedengeran sampai Pulau Rodrigues, sekitar 4.800 kilometer jauhnya.",
+   "vo": "Dentumannya kedengeran sampai Pulau Rodrigues, sekitar empat ribu delapan ratus kilometer jauhnya.",
+   "gap_after": 0.45
+  },
+  {
+   "id": 4,
+   "scene": "T02_reach",
+   "caption": "Tsunaminya, setinggi puluhan meter, menyapu pesisir Banten dan Lampung.",
+   "vo": "Tsunaminya, setinggi puluhan meter, menyapu pesisir Banten dan Lampung.",
+   "gap_after": 0.45
+  },
+  {
+   "id": 5,
+   "scene": "T02_reach",
+   "caption": "Lebih dari 36 ribu orang meninggal.",
+   "vo": "Lebih dari tiga puluh enam ribu orang meninggal.",
+   "gap_after": 0.7
+  },
+  {
+   "id": 6,
+   "scene": "T03_close",
+   "caption": "Gelombang tekanannya muter keliling Bumi, terekam barometer sampai tujuh kali.",
+   "vo": "Gelombang tekanannya muter keliling Bumi, terekam barometer sampai tujuh kali.",
+   "gap_after": 0.45
+  },
+  {
+   "id": 7,
+   "scene": "T03_close",
+   "caption": "Salah satu suara paling keras yang pernah tercatat.",
+   "vo": "Salah satu suara paling keras yang pernah tercatat.",
+   "gap_after": 0.8
+  }
+ ]
+}

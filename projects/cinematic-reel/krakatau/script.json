@@ -1,0 +1,36 @@
+{
+ "title": "Krakatau 1883",
+ "takes": [
+  {"take": "T01_open", "lines": [
+   {"id": 1, "text": "27 Agustus 1883.", "spoken": "Dua puluh tujuh Agustus, delapan belas delapan puluh tiga.",
+    "hero": "tanggal, besar di blok kuning", "typed": "27 AGUSTUS 1883", "gap_after": 0.5},
+   {"id": 2, "text": "Gunung Krakatau di Selat Sunda meledak.", "spoken": "Gunung Krakatau di Selat Sunda meledak.",
+    "hero": "pin KRAKATAU di peta Selat Sunda", "typed": "KRAKATAU", "gap_after": 0.6}
+  ]},
+  {"take": "T02_reach", "lines": [
+   {"id": 3, "text": "Dentumannya kedengeran sampai Pulau Rodrigues, sekitar 4.800 kilometer jauhnya.",
+    "spoken": "Dentumannya kedengeran sampai Pulau Rodrigues, sekitar empat ribu delapan ratus kilometer jauhnya.",
+    "hero": "rute ke pin RODRIGUES, angka 4.800 KM naik", "typed": "4.800 KM"},
+   {"id": 4, "text": "Tsunaminya, setinggi puluhan meter, menyapu pesisir Banten dan Lampung.",
+    "spoken": "Tsunaminya, setinggi puluhan meter, menyapu pesisir Banten dan Lampung.",
+    "hero": "kartu TSUNAMI di pesisir", "typed": "TSUNAMI"},
+   {"id": 5, "text": "Lebih dari 36 ribu orang meninggal.", "spoken": "Lebih dari tiga puluh enam ribu orang meninggal.",
+    "hero": "angka 36.000+ naik", "typed": "36.000+", "gap_after": 0.7}
+  ]},
+  {"take": "T03_close", "lines": [
+   {"id": 6, "text": "Gelombang tekanannya muter keliling Bumi, terekam barometer sampai tujuh kali.",
+    "spoken": "Gelombang tekanannya muter keliling Bumi, terekam barometer sampai tujuh kali.",
+    "hero": "angka 7× + tulisan BAROMETER", "typed": "7×"},
+   {"id": 7, "text": "Salah satu suara paling keras yang pernah tercatat.", "spoken": "Salah satu suara paling keras yang pernah tercatat.",
+    "hero": "tarik mundur: seluruh peta", "typed": ""}
+  ]}
+ ],
+ "fact_notes": [
+  "Letusan puncak 27 Agu 1883 (pagi); dentuman 26-27 Agu. Wikipedia 'Krakatoa eruption'; NOAA NCEI.",
+  "Terdengar di Rodrigues ±4.800 km (Royal Society, laporan Komite Krakatau 1888; Guinness 4.653 km).",
+  "Tsunami 12-40 m+ (NOAA/ebsco; Wikipedia 46 m di Merak) -> ditulis 'puluhan meter'.",
+  "Korban >36.000 (NOAA NCEI; resmi 36.417).",
+  "Barograf mencatat gelombang tekanan sampai 7 kali dalam 5 hari (Wikipedia; Gabrielson 2010, Acoustics Today).",
+  "'Suara paling keras' = klaim populer; ditulis 'salah satu ... yang pernah tercatat'."
+ ]
+}
