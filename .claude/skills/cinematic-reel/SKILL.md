@@ -60,7 +60,9 @@ python3 -m venv $SP/skenv && $SP/skenv/bin/pip install skia-python numpy pillow 
 $SP/skenv/bin/python .claude/skills/cinematic-reel/scripts/check_setup.py
 ```
 
-Semua script: `--project <folder>`; jalankan engine dengan python dari venv skia.
+Semua script: `--project <folder>`; jalankan engine dengan python dari venv skia. Kecepatan (CPU 4 core): still ±1,3 dtk, film 31 dtk 1080x1920 ±4 menit + subtitle ±1,5 menit. Untuk dikirim: encode ulang `-crf 25` (±30 MB per 30 dtk; grain bikin file besar).
+
+Contoh lengkap yang sudah di-approve user: `projects/cinematic-reel/krakatau/` (scene.py, photos.json, credits.md, caption.txt) - salin polanya untuk topik baru.
 
 ## Cek mandiri (dari aslinya + 9:16)
 
