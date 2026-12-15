@@ -28,7 +28,7 @@ Sisanya (looks, item, kamera, spotlight, SFX, mix, `references/*.md`) sama denga
 3. **Waktu cerita cuma maju** setelah pembuka.
 4. **Teks terbaca di HP dalam 1 detik**: huruf kondensed besar, label ≥3% tinggi frame (di 9:16: world px ≥ `0.03 * 6827 / zoom`).
 5. **Tidak ada yang dikarang tapi tampak asli.** Foto asli dicatat kreditnya; dokumen buatan kode = "rekonstruksi"; AI still hanya ilustrasi.
-6. **Detail, bukan bentuk dasar.** User tidak mau kotak/lingkaran polos. Tiap hero = gambar arsip asli (domain publik / CC BY-SA, dengan kredit) atau ilustrasi kode berlapis (`scripts/illus.py`: `Barograph` kertas grafik dengan jarum menggambar, `TsunamiWave` ombak gaya gravir + pantai, pohon kelapa, rumah panggung, penggaris tinggi). Hindari `Card` polos dan `PenMark("ellipse")` sebagai hero; tambah item baru di `illus.py` bila perlu (subclass `Item`: `bounds`, `draw`, `cues`).
+6. **Detail, bukan bentuk dasar.** User tidak mau kotak/lingkaran polos. Tiap hero = gambar arsip asli (domain publik / CC BY-SA, dengan kredit) atau ilustrasi kode berlapis (`scripts/illus.py`: `Barograph` kertas grafik dengan jarum menggambar, `TsunamiWave` ombak gaya gravir + pantai, pohon kelapa, rumah panggung, penggaris tinggi). Kit renungan (sudah ada): `Hourglass` (jam pasir kayu, pasir turun, label terukir), `Candle`, `TearCalendar` (lembar sobek melayang), `Tangle` (benang kusut), `Panel(kind=path|terraces|tea|window)`, `CityNight`, `PrayerMat` (sajadah + tasbih). Hindari `Card` polos dan `PenMark("ellipse")` sebagai hero; tambah item baru di `illus.py` bila perlu (subclass `Item`: `bounds`, `draw`, `cues`).
 7. **Cek fakta semua klaim** dalam satu putaran pencarian paralel; klaim yang sumbernya beda-beda ditulis longgar ("puluhan meter", "salah satu ... yang pernah tercatat"). Catat di `fact_notes`.
 
 ## Layout 9:16
@@ -62,7 +62,7 @@ $SP/skenv/bin/python .claude/skills/cinematic-reel/scripts/check_setup.py
 
 Semua script: `--project <folder>`; jalankan engine dengan python dari venv skia. Kecepatan (CPU 4 core): still ±1,3 dtk, film 31 dtk 1080x1920 ±4 menit + subtitle ±1,5 menit. Untuk dikirim: encode ulang `-crf 25` (±30 MB per 30 dtk; grain bikin file besar).
 
-Contoh lengkap yang sudah di-approve user: `projects/cinematic-reel/krakatau/` (scene.py, photos.json, credits.md, caption.txt) - salin polanya untuk topik baru.
+Contoh yang sudah di-approve user: `projects/cinematic-reel/krakatau/` (dokumenter: peta + arsip + ilustrasi) dan `projects/cinematic-reel/peluang-100/` (renungan/kutipan 75 dtk: look charcoal, papan grid 3x4, tanpa musik). Untuk kutipan tokoh: baca teks persis, kalimat narator terpisah, nama di layar, tanpa foto tokoh, sumber di caption. Durasi kurang? tambah `gap_after` di `audio/segments.json` lalu `build_narration.py` + `align_words.py` lagi.
 
 ## Cek mandiri (dari aslinya + 9:16)
 
