@@ -1,0 +1,44 @@
+{
+ "title": "Peluang 100%",
+ "takes": [
+  {"take": "T01_pasti", "lines": [
+   {"id": 1, "text": "Ada satu hal yang pasti terjadi ke kita semua.", "spoken": "Ada satu hal yang pasti terjadi ke kita semua.",
+    "hero": "jam pasir kayu ukir, pasir mulai turun", "typed": "", "gap_after": 0.9},
+   {"id": 2, "text": "Kata dr. Gia Pratama: \"Peluang kita meninggal itu 100%,\"", "spoken": "Kata dokter Gia Pratama: peluang kita meninggal itu seratus persen,",
+    "hero": "100% terukir di kaca jam pasir + nama", "typed": "100%", "gap_after": 0.5},
+   {"id": 3, "text": "\"sedangkan kesempatan kita untuk hidup adalah sesuatu yang sangat berharga.\"", "spoken": "sedangkan kesempatan kita untuk hidup adalah sesuatu yang sangat berharga.",
+    "hero": "lilin menyala, lelehan menetes", "typed": "", "gap_after": 1.0}
+  ]},
+  {"take": "T02_hari", "lines": [
+   {"id": 4, "text": "Kalau umur kita 70 tahun, itu cuma sekitar 25 ribu hari.", "spoken": "Kalau umur kita tujuh puluh tahun, itu cuma sekitar dua puluh lima ribu hari.",
+    "hero": "kalender sobek, 25.550 HARI", "typed": "25.550 HARI"},
+   {"id": 5, "text": "Dan setiap hari, satu lembar hilang. Hari ini, salah satunya.", "spoken": "Dan setiap hari, satu lembar hilang. Hari ini, salah satunya.",
+    "hero": "lembar kalender sobek melayang", "typed": "", "gap_after": 1.0}
+  ]},
+  {"take": "T03_overthinking", "lines": [
+   {"id": 6, "text": "\"Jadi, jangan habiskan hidup yang cuma sekali ini buat overthinking.\"", "spoken": "Jadi, jangan habiskan hidup yang cuma sekali ini buat overthinking.",
+    "hero": "benang kusut, kata SEKALI", "typed": "SEKALI"},
+   {"id": 7, "text": "Pikiran yang muter-muter nggak bikin waktu berhenti. Yang kita takutin sering nggak kejadian, harinya yang keburu habis.",
+    "spoken": "Pikiran yang muter muter nggak bikin waktu berhenti. Yang kita takutin sering nggak kejadian, harinya yang keburu habis.",
+    "hero": "pasir jam pasir terus jatuh", "typed": "", "gap_after": 1.0}
+  ]},
+  {"take": "T04_jalani", "lines": [
+   {"id": 8, "text": "\"Jalani, syukuri, dan nikmati.\"", "spoken": "Jalani, syukuri, dan nikmati.",
+    "hero": "tiga panel: jalan setapak, sawah pagi, teh beruap", "typed": "JALANI · SYUKURI · NIKMATI", "gap_after": 0.8},
+   {"id": 9, "text": "Sesederhana bangun pagi, dan masih bisa bernapas.", "spoken": "Sesederhana bangun pagi, dan masih bisa bernapas.",
+    "hero": "cahaya pagi lewat jendela", "typed": "", "gap_after": 1.1}
+  ]},
+  {"take": "T05_taat", "lines": [
+   {"id": 10, "text": "\"Kita terlalu sibuk mikirin gimana caranya hidup enak,\"", "spoken": "Kita terlalu sibuk mikirin gimana caranya hidup enak,",
+    "hero": "kota malam, ratusan jendela menyala", "typed": "", "gap_after": 0.4},
+   {"id": 11, "text": "\"sampai lupa mempersiapkan diri untuk mati dalam keadaan taat.\"", "spoken": "sampai lupa mempersiapkan diri untuk mati dalam keadaan taat.",
+    "hero": "sajadah + tasbih di sorot cahaya", "typed": "TAAT", "gap_after": 1.2},
+   {"id": 12, "text": "Waktunya terus jalan. Yang bisa kita pilih: mau dipakai buat apa.", "spoken": "Waktunya terus jalan. Yang bisa kita pilih, mau dipakai buat apa.",
+    "hero": "tarik mundur: semua benda di satu meja", "typed": ""}
+  ]}
+ ],
+ "fact_notes": [
+  "Kutipan (baris 2, 3, 6, 8, 10, 11) dari dr. Gia Pratama, diberikan user (IG/TikTok); tidak ditemukan di web - dicatat sebagai kutipan dari user.",
+  "70 tahun x 365 hari = 25.550 hari (aritmetika, tanpa hari kabisat)."
+ ]
+}

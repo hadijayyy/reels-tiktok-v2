@@ -1,0 +1,740 @@
+{
+  "total_duration": 74.806,
+  "lead_in": 1.5,
+  "tail_out": 4.5,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01_pasti",
+      "caption": "Ada satu hal yang pasti terjadi ke kita semua.",
+      "vo": "Ada satu hal yang pasti terjadi ke kita semua.",
+      "start": 1.5,
+      "end": 4.024,
+      "duration": 2.524,
+      "words": [
+        [
+          "Ada",
+          1.5,
+          1.74
+        ],
+        [
+          "satu",
+          1.74,
+          2.02
+        ],
+        [
+          "hal",
+          2.02,
+          2.3
+        ],
+        [
+          "yang",
+          2.3,
+          2.44
+        ],
+        [
+          "pasti",
+          2.44,
+          2.74
+        ],
+        [
+          "terjadi",
+          2.74,
+          3.22
+        ],
+        [
+          "ke",
+          3.22,
+          3.4
+        ],
+        [
+          "kita",
+          3.4,
+          3.62
+        ],
+        [
+          "semua.",
+          3.62,
+          3.9
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "scene": "T01_pasti",
+      "caption": "Kata dr. Gia Pratama: \"Peluang kita meninggal itu 100%,\"",
+      "vo": "Kata dokter Gia Pratama: peluang kita meninggal itu seratus persen,",
+      "start": 6.124,
+      "end": 10.318,
+      "duration": 4.194,
+      "words": [
+        [
+          "Kata",
+          6.124,
+          6.384
+        ],
+        [
+          "dokter",
+          6.384,
+          6.784
+        ],
+        [
+          "Gia",
+          6.784,
+          7.024
+        ],
+        [
+          "Pratama:",
+          7.024,
+          7.524
+        ],
+        [
+          "peluang",
+          7.924,
+          8.424
+        ],
+        [
+          "kita",
+          8.424,
+          8.644
+        ],
+        [
+          "meninggal",
+          8.644,
+          9.164
+        ],
+        [
+          "itu",
+          9.164,
+          9.384
+        ],
+        [
+          "seratus",
+          9.384,
+          9.784
+        ],
+        [
+          "persen,",
+          9.784,
+          10.184
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "scene": "T01_pasti",
+      "caption": "\"sedangkan kesempatan kita untuk hidup adalah sesuatu yang sangat berharga.\"",
+      "vo": "sedangkan kesempatan kita untuk hidup adalah sesuatu yang sangat berharga.",
+      "start": 12.018,
+      "end": 16.16,
+      "duration": 4.142,
+      "words": [
+        [
+          "sedangkan",
+          12.018,
+          12.598
+        ],
+        [
+          "kesempatan",
+          12.598,
+          13.278
+        ],
+        [
+          "kita",
+          13.278,
+          13.498
+        ],
+        [
+          "untuk",
+          13.498,
+          13.778
+        ],
+        [
+          "hidup",
+          13.778,
+          14.258
+        ],
+        [
+          "adalah",
+          14.258,
+          14.538
+        ],
+        [
+          "sesuatu",
+          14.538,
+          15.098
+        ],
+        [
+          "yang",
+          15.098,
+          15.278
+        ],
+        [
+          "sangat",
+          15.278,
+          15.538
+        ],
+        [
+          "berharga.",
+          15.538,
+          16.158
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "scene": "T02_hari",
+      "caption": "Kalau umur kita 70 tahun, itu cuma sekitar 25 ribu hari.",
+      "vo": "Kalau umur kita tujuh puluh tahun, itu cuma sekitar dua puluh lima ribu hari.",
+      "start": 18.36,
+      "end": 22.761,
+      "duration": 4.401,
+      "words": [
+        [
+          "Kalau",
+          18.36,
+          18.58
+        ],
+        [
+          "umur",
+          18.58,
+          18.92
+        ],
+        [
+          "kita",
+          18.92,
+          19.16
+        ],
+        [
+          "tujuh",
+          19.16,
+          19.38
+        ],
+        [
+          "puluh",
+          19.38,
+          19.6
+        ],
+        [
+          "tahun,",
+          19.6,
+          20.02
+        ],
+        [
+          "itu",
+          20.5,
+          20.72
+        ],
+        [
+          "cuma",
+          20.72,
+          21.04
+        ],
+        [
+          "sekitar",
+          21.04,
+          21.46
+        ],
+        [
+          "dua",
+          21.46,
+          21.705
+        ],
+        [
+          "puluh",
+          21.705,
+          21.95
+        ],
+        [
+          "lima",
+          21.95,
+          22.195
+        ],
+        [
+          "ribu",
+          22.195,
+          22.44
+        ],
+        [
+          "hari.",
+          22.44,
+          22.74
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "scene": "T02_hari",
+      "caption": "Dan setiap hari, satu lembar hilang. Hari ini, salah satunya.",
+      "vo": "Dan setiap hari, satu lembar hilang. Hari ini, salah satunya.",
+      "start": 24.561,
+      "end": 29.055,
+      "duration": 4.494,
+      "words": [
+        [
+          "Dan",
+          24.561,
+          24.761
+        ],
+        [
+          "setiap",
+          24.761,
+          25.221
+        ],
+        [
+          "hari,",
+          25.221,
+          25.501
+        ],
+        [
+          "satu",
+          25.501,
+          26.101
+        ],
+        [
+          "lembar",
+          26.101,
+          26.521
+        ],
+        [
+          "hilang.",
+          26.521,
+          26.961
+        ],
+        [
+          "Hari",
+          27.221,
+          27.501
+        ],
+        [
+          "ini,",
+          27.501,
+          27.821
+        ],
+        [
+          "salah",
+          27.821,
+          28.441
+        ],
+        [
+          "satunya.",
+          28.441,
+          28.981
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "scene": "T03_overthinking",
+      "caption": "\"Jadi, jangan habiskan hidup yang cuma sekali ini buat overthinking.\"",
+      "vo": "Jadi, jangan habiskan hidup yang cuma sekali ini buat overthinking.",
+      "start": 31.255,
+      "end": 35.251,
+      "duration": 3.996,
+      "words": [
+        [
+          "Jadi,",
+          31.255,
+          31.575
+        ],
+        [
+          "jangan",
+          31.575,
+          32.215
+        ],
+        [
+          "habiskan",
+          32.215,
+          32.755
+        ],
+        [
+          "hidup",
+          32.755,
+          33.135
+        ],
+        [
+          "yang",
+          33.135,
+          33.315
+        ],
+        [
+          "cuma",
+          33.315,
+          33.555
+        ],
+        [
+          "sekali",
+          33.555,
+          33.975
+        ],
+        [
+          "ini",
+          33.975,
+          34.215
+        ],
+        [
+          "buat",
+          34.215,
+          34.455
+        ],
+        [
+          "overthinking.",
+          34.455,
+          35.095
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "scene": "T03_overthinking",
+      "caption": "Pikiran yang muter-muter nggak bikin waktu berhenti. Yang kita takutin sering nggak kejadian, harinya yang keburu habis.",
+      "vo": "Pikiran yang muter muter nggak bikin waktu berhenti. Yang kita takutin sering nggak kejadian, harinya yang keburu habis.",
+      "start": 37.051,
+      "end": 43.855,
+      "duration": 6.804,
+      "words": [
+        [
+          "Pikiran",
+          37.051,
+          37.431
+        ],
+        [
+          "yang",
+          37.431,
+          37.611
+        ],
+        [
+          "muter",
+          37.611,
+          37.911
+        ],
+        [
+          "muter",
+          37.911,
+          38.171
+        ],
+        [
+          "nggak",
+          38.171,
+          38.391
+        ],
+        [
+          "bikin",
+          38.391,
+          38.751
+        ],
+        [
+          "waktu",
+          38.751,
+          38.911
+        ],
+        [
+          "berhenti.",
+          38.911,
+          39.451
+        ],
+        [
+          "Yang",
+          39.691,
+          40.171
+        ],
+        [
+          "kita",
+          40.171,
+          40.411
+        ],
+        [
+          "takutin",
+          40.411,
+          40.931
+        ],
+        [
+          "sering",
+          40.931,
+          41.311
+        ],
+        [
+          "nggak",
+          41.311,
+          41.451
+        ],
+        [
+          "kejadian,",
+          41.451,
+          42.031
+        ],
+        [
+          "harinya",
+          42.491,
+          42.891
+        ],
+        [
+          "yang",
+          42.891,
+          43.051
+        ],
+        [
+          "keburu",
+          43.051,
+          43.391
+        ],
+        [
+          "habis.",
+          43.391,
+          43.811
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "scene": "T04_jalani",
+      "caption": "\"Jalani, syukuri, dan nikmati.\"",
+      "vo": "Jalani, syukuri, dan nikmati.",
+      "start": 46.055,
+      "end": 48.406,
+      "duration": 2.351,
+      "words": [
+        [
+          "Jalani,",
+          46.055,
+          46.615
+        ],
+        [
+          "syukuri,",
+          47.035,
+          47.495
+        ],
+        [
+          "dan",
+          47.815,
+          47.915
+        ],
+        [
+          "nikmati.",
+          47.915,
+          48.395
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "scene": "T04_jalani",
+      "caption": "Sesederhana bangun pagi, dan masih bisa bernapas.",
+      "vo": "Sesederhana bangun pagi, dan masih bisa bernapas.",
+      "start": 50.406,
+      "end": 53.556,
+      "duration": 3.15,
+      "words": [
+        [
+          "Sesederhana",
+          50.406,
+          51.086
+        ],
+        [
+          "bangun",
+          51.086,
+          51.446
+        ],
+        [
+          "pagi,",
+          51.446,
+          52.106
+        ],
+        [
+          "dan",
+          52.106,
+          52.266
+        ],
+        [
+          "masih",
+          52.266,
+          52.606
+        ],
+        [
+          "bisa",
+          52.606,
+          52.926
+        ],
+        [
+          "bernapas.",
+          52.926,
+          53.526
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "scene": "T05_taat",
+      "caption": "\"Kita terlalu sibuk mikirin gimana caranya hidup enak,\"",
+      "vo": "Kita terlalu sibuk mikirin gimana caranya hidup enak,",
+      "start": 55.856,
+      "end": 58.862,
+      "duration": 3.005,
+      "words": [
+        [
+          "Kita",
+          55.856,
+          56.096
+        ],
+        [
+          "terlalu",
+          56.096,
+          56.576
+        ],
+        [
+          "sibuk",
+          56.576,
+          56.916
+        ],
+        [
+          "mikirin",
+          56.916,
+          57.416
+        ],
+        [
+          "gimana",
+          57.416,
+          57.856
+        ],
+        [
+          "caranya",
+          57.856,
+          58.276
+        ],
+        [
+          "hidup",
+          58.276,
+          58.656
+        ],
+        [
+          "enak,",
+          58.656,
+          58.956
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "scene": "T05_taat",
+      "caption": "\"sampai lupa mempersiapkan diri untuk mati dalam keadaan taat.\"",
+      "vo": "sampai lupa mempersiapkan diri untuk mati dalam keadaan taat.",
+      "start": 60.462,
+      "end": 63.751,
+      "duration": 3.29,
+      "words": [
+        [
+          "sampai",
+          60.462,
+          60.882
+        ],
+        [
+          "lupa",
+          60.882,
+          61.182
+        ],
+        [
+          "mempersiapkan",
+          61.182,
+          61.902
+        ],
+        [
+          "diri",
+          61.902,
+          62.242
+        ],
+        [
+          "untuk",
+          62.242,
+          62.422
+        ],
+        [
+          "mati",
+          62.422,
+          62.882
+        ],
+        [
+          "dalam",
+          62.882,
+          63.082
+        ],
+        [
+          "keadaan",
+          63.082,
+          63.562
+        ],
+        [
+          "taat.",
+          63.562,
+          63.842
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "scene": "T05_taat",
+      "caption": "Waktunya terus jalan. Yang bisa kita pilih: mau dipakai buat apa.",
+      "vo": "Waktunya terus jalan. Yang bisa kita pilih, mau dipakai buat apa.",
+      "start": 66.151,
+      "end": 70.306,
+      "duration": 4.154,
+      "words": [
+        [
+          "Waktunya",
+          66.151,
+          66.671
+        ],
+        [
+          "terus",
+          66.671,
+          66.871
+        ],
+        [
+          "jalan.",
+          66.871,
+          67.371
+        ],
+        [
+          "Yang",
+          67.551,
+          67.971
+        ],
+        [
+          "bisa",
+          67.971,
+          68.251
+        ],
+        [
+          "kita",
+          68.251,
+          68.491
+        ],
+        [
+          "pilih,",
+          68.491,
+          69.131
+        ],
+        [
+          "mau",
+          69.131,
+          69.251
+        ],
+        [
+          "dipakai",
+          69.251,
+          69.771
+        ],
+        [
+          "buat",
+          69.771,
+          69.931
+        ],
+        [
+          "apa.",
+          69.931,
+          70.231
+        ]
+      ]
+    }
+  ]
+}
