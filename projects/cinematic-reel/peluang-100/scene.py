@@ -28,7 +28,7 @@ def build_film(doc):
 
     # 1-2  jam pasir, 100% terukir, nama
     film.add(Hourglass(HX, HY, HH, L(1) - 0.3, t_sand0=L(1) + 0.5, t_sand1=E(11) + 0.6, label="100%", label_t=W(2, "seratus") - 0.05))
-    film.add(BigText("— dr. Gia Pratama", HX, HY + 2450, 300, W(2, "Gia") - 0.1, font="label", rgb=CREAM, grunge=False, shadow=False, type_on=0.6))
+    film.add(BigText("— dr. Gia Pratama", HX, HY + 2450, 300, W(2, "Gia") - 0.1, t_out=L(3) + 1.0, font="label", rgb=CREAM, grunge=False, shadow=False, type_on=0.6))
     # 3  lilin
     film.add(Candle(CX, CY, 2900, L(3) - 0.3))
     film.add(BigText("BERHARGA", CX, CY + 2300, 420, W(3, "berharga") - 0.1, rgb=(255, 206, 120), grunge=False, shadow=False))

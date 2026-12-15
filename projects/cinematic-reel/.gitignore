@@ -4,3 +4,4 @@
 */audio/lines/*.wav
 */audio/work/
 */audio/*.wav
+__pycache__/
