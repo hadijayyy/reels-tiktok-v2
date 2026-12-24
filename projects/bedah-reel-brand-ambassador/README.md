@@ -1,8 +1,8 @@
 # Bedah reel: "Dikira jadi brand ambassador ternyata..."
 
-https://www.instagram.com/reel/DhUYYwEBETW/ · akun sendiri · diambil 24 Des 2026 (143 like, 1 komentar)
+https://www.instagram.com/reel/DhUYYwEBETW/ · akun sendiri · diambil 24 Des 2026 (Insights 14:47: 12.332 views, 5.881 viewers)
 
-**Diukur dari file:** potongan gambar, transkrip per kata, volume, frame. **Dari user:** retensi di atas 75% selama 20 detik pertama. **Tafsir:** semua alasan "kenapa jalan". Grafik retensi per detik belum dilihat.
+**Diukur dari file:** potongan gambar, transkrip per kata, volume, frame. **Dari Insights:** views, rate, dan grafik retensi (dibaca dari piksel screenshot, selisih sekitar 1 poin). **Tafsir:** semua alasan "kenapa jalan".
 
 ## Inti
 Penonton lebih tahu dari tokohnya. Dari detik 0 kita curiga foto itu bukan iklan, tapi dia yakin dia brand ambassador. Yang ditunggu jadi "kapan dia sadar, dan dia habis ngapain?"
@@ -12,6 +12,39 @@ Pertanyaannya dua lapis:
 2. **Gara-gara apa?** Ditahan sampai detik 63,6: keranjang belanja kebawa pulang.
 
 Jawaban pertama dikasih di tengah, jadi penonton dapat hadiah tanpa kehilangan alasan buat lanjut.
+
+## Data retensi (Insights, 24 Des 2026 14:47, trial reel)
+| Detik | Masih nonton | Kejadian |
+|---|---|---|
+| 2 | 91% | poster kelihatan |
+| 4 | 88% | "Gw nggak pernah jadi model." selesai |
+| 6,2 | 84% | "Berarti gw brand ambassador." selesai |
+| 8 | 80% | kasir nanya "yang di foto, ya?" |
+| 15,3 | 77% | mulai dikawal |
+| 25 | 75% | dadah ke Ibu |
+| 44 | 71% | habis adegan foto kelas |
+| 57 | 68% | habis lelucon antrean |
+| 68,7 | 67% | selesai |
+
+| Bagian | Hilang | Per detik |
+|---|---|---|
+| 0-2 | 9 poin | 4,3 |
+| 2-8 | 11 poin | 1,9 |
+| 8-68,7 | 13 poin | 0,2 |
+
+- Sekitar 60% dari semua yang pergi, perginya sebelum detik 8. Dari yang lolos detik 8, sekitar 84% sampai akhir.
+- Rata-rata ditonton 49 detik dari 69 (71%). Skip rate 12,2%, lebih rendah dari biasanya (bagus).
+- 2,1 views per viewer, jadi banyak yang mutar lebih dari sekali. Bisa karena petunjuk keranjang, bisa juga karena video mengulang otomatis.
+- Sumber: tab Reels 88%, Explore 11,8%.
+- **Lemah:** share 0,1%, like 2,1%, save 0,1%, semuanya "Lower". Follow 0 dari 5.881 viewers.
+
+### Dugaan awal yang diuji
+| Dugaan | Hasil |
+|---|---|
+| Detik 15,3-19,5 kepanjangan | Turun 1,4 poin. Sedikit di atas rata-rata, nggak perlu dipotong |
+| Detik 47-58 lelucon mirip bikin bosan | Salah. Turun kurang dari 2 poin, tetap landai |
+| 3 detik setelah penutup kepanjangan | Salah. Garisnya datar dari 62,8 sampai 67,7 |
+| Adegan mana yang paling bocor | Detik 2-8, nggak kepikiran di analisis awal |
 
 ## Angka
 | | 20 detik pertama | Seluruh video |
@@ -87,20 +120,20 @@ Di jeda dialog, suara latar sekitar -36 dB di toko, turun ke -50 dB di rumah, na
 | Visual | 5 | kebaca tanpa suara |
 | Musik dan emosi | 4 | naik turunnya kebaca, belum didengar langsung |
 | Jangkauan | 5 | minimarket, ibu, foto kelas |
-| Variasi | 4 | detik 44-58 empat lelucon dengan fungsi mirip |
+| Variasi | 5 | lelucon detik 44-58 mirip fungsinya, tapi retensi tetap landai |
 | Psikologi | 5 | puncak dan akhir jelas |
 
 ## Yang bisa dites
-1. **Detik 15,3-19,5** shot paling panjang di 20 detik awal. Kalau grafik turun di sini, potong ke 3 detik.
-2. **Detik 47-58** (sapaan, tanda tangan, antrean) sama-sama "dia merasa artis". Kalau turun, buang satu.
-3. **Detik 65,8-68,8** tiga detik setelah penutup. Jambul layu di 67,7 itu bayaran, jadi majuin ke 66,5 lalu selesai.
+1. **Reaksi orang pertama dimajuin** dari detik 6,8 ke sekitar 4. Garisnya mendatar setelah kasir ngomong. Susunan: poster, "Berarti gw brand ambassador.", lalu "Mas... yang di foto, ya?". Kalimat "Gw nggak pernah jadi model." dibuang. Ini dugaan: semua video turun paling tajam di awal, jadi datarnya garis belum tentu gara-gara kasir.
+2. **Pemicu share di caption:** "Tag temen lo yang pedenya kayak gini." Caption bisa diganti tanpa upload ulang.
+3. **Alasan follow:** nama seri dan nomor episode di caption, tokoh yang sama di episode berikutnya.
 4. **Subtitle nabrak** papan nama DINI (11-13) dan jam telepon (27-29).
 
 ## Resep
 > [Hal ganjil yang kelihatan]. [Bantahan]. Berarti [kesimpulan muluk].
 
 - [ ] Frame 0 bikin nanya tanpa suara
-- [ ] Kesimpulan salah kesebut sebelum detik 6
+- [ ] Kesimpulan salah kesebut sebelum detik 6, orang kedua masuk sebelum detik 5
 - [ ] Penonton boleh nebak, tokohnya nggak boleh
 - [ ] Bukti baru tiap 2 sampai 4 detik, dari orang yang beda
 - [ ] Satu lelucon tanpa dialog sebelum detik 20
@@ -108,5 +141,6 @@ Di jeda dialog, suara latar sekitar -36 dB di toko, turun ke -50 dB di rumah, na
 - [ ] Penyebabnya kelihatan di frame pertama
 - [ ] Satu ciri fisik jadi alat ukur perasaan, dibayar di frame akhir
 - [ ] Penutup di bawah 7 kata, diucap orang lain
+- [ ] Caption punya alasan buat dikirim ke satu orang tertentu
 
-Cuma satu video, jadi ini pola yang cocok, bukan bukti sebab akibat. Bandingkan dengan grafik retensi 2 atau 3 reel lain sebelum dijadikan aturan.
+Cuma satu video, jadi ini pola yang cocok, bukan bukti sebab akibat. Bandingkan dengan grafik 2 atau 3 reel lain sebelum dijadikan aturan.
