@@ -1,0 +1,33 @@
+@font-face{font-family:'PC Head';src:url('assets/fonts/space-grotesk-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'PC Num';src:url('assets/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');font-weight:600}
+@font-face{font-family:'PC Body';src:url('assets/fonts/inter-latin-700-normal.woff2') format('woff2');font-weight:700}
+@font-face{font-family:'PC Body';src:url('assets/fonts/inter-latin-600-normal.woff2') format('woff2');font-weight:600}
+:root{--ink:#0B0F14;--ink-2:#161D26;--paper:#F5F2EA;--stabilo:#C8FF3D;--naik:#1FD39A;--turun:#FF4D5E;--biru:#4C8DFF;--kabut:#8B95A3}
+*{box-sizing:border-box;margin:0}body{margin:0;background:var(--ink)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'PC Body';color:var(--paper)}
+.scene{position:absolute;inset:0;overflow:hidden}video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.ink{background-color:var(--ink);background-image:linear-gradient(var(--ink-2) 2px,transparent 2px),linear-gradient(90deg,var(--ink-2) 2px,transparent 2px);background-size:120px 120px;background-position:-1px -1px}
+.paper{background-color:var(--paper);background-image:radial-gradient(#d9d3c4 3px,transparent 3.5px);background-size:60px 60px;color:var(--ink)}
+.lime{background:var(--stabilo);color:var(--ink)}
+.a{position:absolute}.h{font:700 100px/.98 'PC Head';letter-spacing:-3.5px}.m{font:600 34px/1.2 'PC Num'}.b{font:700 44px/1.25 'PC Body';letter-spacing:-.6px}
+.mk{display:inline-block;position:relative;padding:0 16px;margin:0 -6px}.mk>i{position:absolute;inset:4% 0 -2%;background:var(--stabilo);border-radius:12px;transform-origin:0 50%}.mk>span{position:relative}
+.mk.r>i{background:var(--turun)}
+.pill{position:absolute;background:var(--paper);color:var(--ink);font:700 44px/1 'PC Body';letter-spacing:-.5px;padding:20px 30px;border-radius:60px;white-space:nowrap}
+.pill.d{background:var(--ink);color:var(--paper)}.pill.r{background:var(--turun);color:#fff}.pill.l{background:var(--stabilo)}
+.card{position:absolute;background:#fff;color:var(--ink);border-radius:32px}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,20,.86) 0%,rgba(11,15,20,.62) 24%,rgba(11,15,20,0) 40%,rgba(11,15,20,0) 66%,rgba(11,15,20,.8) 86%)}
+/* KTP contoh */
+.ktp{position:absolute;background:#8fc4ea;border-radius:4%/6.4%;overflow:hidden;color:#0b2a40;container-type:inline-size}
+.ktp .t{position:absolute;inset:0 0 auto;height:22%;background:#5ea6d8;display:flex;align-items:center;justify-content:center;font:700 6.4cqw 'PC Head'}
+.ktp .l{position:absolute;left:6%;height:6%;border-radius:2cqw;background:rgba(11,42,64,.5)}.ktp .f{position:absolute;right:6%;top:31%;width:26%;height:56%;background:#d43c46;border-radius:2cqw;overflow:hidden}
+.ktp .f svg{width:100%;height:100%}
+/* progres 4 langkah */
+#prog{position:absolute;left:60px;top:140px;width:960px;height:62px;display:flex;gap:12px}
+#prog div{flex:1;border-radius:16px;font:700 30px/62px 'PC Body';text-align:center;position:relative;overflow:hidden;background:rgba(139,149,163,.26);color:var(--kabut)}
+#prog i{position:absolute;inset:0;background:var(--stabilo);transform-origin:0 50%}#prog span{position:relative}
+.ay{position:absolute;transform-origin:50% 96%}.ay img{position:absolute;left:0;top:0;width:100%;opacity:0}
+.cap{position:absolute;left:70px;right:70px;top:1452px;text-align:center;font:700 58px/1.28 'PC Body';letter-spacing:-1.2px;white-space:nowrap}
+.cap span{display:inline-block;position:relative;padding:0 12px;margin:0 -1px}.cap i{position:absolute;inset:3px 0 1px;border-radius:12px;opacity:0}.cap b{position:relative;font-weight:700}
+.cv b{color:var(--paper);text-shadow:0 3px 14px rgba(0,0,0,.75)}.cv i{background:var(--stabilo)}.ci b{color:var(--paper)}.ci i{background:var(--stabilo)}.cp b{color:var(--ink)}.cp i{background:var(--stabilo)}.cl b{color:var(--ink)}.cl i{background:var(--paper)}
+.disc{position:absolute;left:60px;right:60px;top:1610px;text-align:center;font:600 25px/1.35 'PC Num'}
+.pl{display:inline-block}.cv .pl{background:rgba(11,15,20,.84);border-radius:20px;padding:6px 14px}.cv b{text-shadow:none}

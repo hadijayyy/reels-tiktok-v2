@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf8"><style>
+@font-face{font-family:'PC Head';src:url(/brand/fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}@font-face{font-family:'PC Body';src:url(/brand/fonts/inter-latin-600-normal.woff2);font-weight:600}body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import * as T from './toy.js';
+await document.fonts.load('700 20px "PC Head"');await document.fonts.load('600 20px "PC Body"');
+window.initAyam=(w,h)=>{const R=T.makeRenderer(w,h,true);R.setClearColor(0,0);const s=new THREE.Scene();T.envOf(R,s,.42);const a=T.ayam();s.add(a);const k=new THREE.DirectionalLight('#fff4e0',2.5);k.position.set(-3.5,6,6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);Object.assign(k.shadow.camera,{left:-3,right:3,top:4,bottom:-3});k.shadow.radius=6;k.shadow.bias=-.0008;s.add(k);const r=new THREE.DirectionalLight('#d8ff7a',1.8);r.position.set(5,4,-4);s.add(r);
+ const c=new THREE.PerspectiveCamera(24,w/h,.1,50);c.position.set(0,2.0,9.6);c.lookAt(0,1.52,0);window.shot=(p,m,b)=>{a.userData.set(p,m,b);R.render(s,c)}};
+window.initHook=(w,h)=>{const R=T.makeRenderer(w,h,false);R.toneMappingExposure=1.25;const A=T.room(R),B=T.thief(R);window.hook=(shot,t,d,x)=>{const S=shot=='a'||shot=='d'?A:B;S[{a:'a',d:'d',b:'front',c:'over'}[shot]](t,d,...(x||[]));R.render(S.s,S.cam)}};
+window.READY=1;
+</script>
