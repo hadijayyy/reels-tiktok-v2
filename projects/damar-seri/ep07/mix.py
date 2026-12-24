@@ -15,7 +15,7 @@ k=A("karton"); put(fx,lp(ns(Z("karton")-k,45,240)*(1+.4*np.sin(2*np.pi*7*tt(Z("k
 c=cap("n6",2)+.35
 for i in range(3): x=tt(.7); put(fx,lp(np.sign(np.sin(2*np.pi*np.cumsum(70+14*np.sin(2*np.pi*x/.7))/SR))*np.sin(np.pi*x/.7)**2*(.5+.5*np.sin(2*np.pi*26*x)),600),c+i*1.0,.09,.2)
 lagu(A("atas"),A("ngaku")-.05,.75,mel=False); langkah(A("atas"),14,.30,.10); pel(A("atas"),A("seragam"),.7,.05); put(fx,ns(.35,600,3000)*np.hanning(int(.35*SR)),e("y4")+.1,.06,.3)
-put(mu,pad([57,60,64,69],A("ajak")-A("ngaku")),A("ngaku"),.04); ting(cap("n7",1),.05); put(mu,pad([53,57,60,64],A("stan")-A("ajak")),A("ajak"),.03); [put(mu,gambang(q,.6),A("ajak")+i*.9,.06) for i,q in enumerate([57,60,57,64,62])]
+put(mu,pad([57,60,64,69],A("ajak")-A("ngaku")),A("ngaku"),.04); ting(cap("n7",0)+.25,.05); put(mu,pad([53,57,60,64],A("stan")-A("ajak")),A("ajak"),.03); [put(mu,gambang(q,.6),A("ajak")+i*.9,.06) for i,q in enumerate([57,60,57,64,62])]
 put(fx,ns(.3,600,4000)*np.hanning(int(.3*SR)),A("stan")+.1,.12); put(fx,thud(150,.12),A("stan")+.55,.2); lagu(A("stan"),A("iba")-.05,.6,mel=False); lead(A("iba")+.05,[76,None,72,None,69,None,64],.42,.04)
 sd=e("d4")+.12; x=tt(.6); put(fx,bp(rg.standard_normal(len(x)),700,2600)*(.5+.5*np.sign(np.sin(2*np.pi*23*x)))*np.sin(np.pi*x/.6),sd,.09,.2)
 q=A("chat"); [put(fx,klik(),q+.1+i*.085,.05) for i in range(13)]; put(fx,pop(700),q+1.22,.08); notif(q+1.95,.07); put(mu,gambang(57,.8),q+2.5,.09)
@@ -23,7 +23,7 @@ h=A("hotel"); stop=e("d5")+.10; engsel(h,.5,.05); put(fx,ruang(thud(60,.5),.8,.5
 L=stop-h; n=np.zeros(int(L*SR))
 for i in range(int(L*70)):
     j=int(rg.uniform(.3,L-.05)*SR); y=ns(.03,900,5200)*np.exp(-tt(.03)*130); y=y[:len(n)-j]; n[j:j+len(y)]+=y*rg.uniform(.3,1)
-put(fx,ruang(n,.7,.4)*np.clip((L-tt(L))/.4,0,1)*np.where(tt(L)>A("siap")-h,.45,1),h,.10); cabut(stop)
+put(fx,ruang(n,.7,.4)[:len(tt(L))]*np.clip((L-tt(L))/.4,0,1)*np.where(tt(L)>A("siap")-h,.45,1),h,.10); cabut(stop)
 a=A("akhir"); y=s("y7"); put(fx,ruang(lp(ns(.45,300,2600)*np.hanning(int(.45*SR)),2200),.3,.2),a+.02,.10); put(fx,klik(),y-.12,.30); put(fx,pop(900,.05),y-.10,.10)
 def spidol(t,d): x=tt(d); put(fx,bp(rg.standard_normal(len(x)),1400,4200)*(.6+.4*np.sin(2*np.pi*38*x))*np.sin(np.pi*x/d)**.5,t,.055,.3)
 c2,c3=cap("y7",2),cap("y7",3); spidol(y+.15,.6); spidol(c2-.15,.25); spidol(c2+.10,.25); spidol(c2+.35,max(.25,c3-c2-.35)); spidol(c3,.4)
