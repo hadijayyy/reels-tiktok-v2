@@ -22,7 +22,10 @@ python vo.py 1,2,3             # take tiap kalimat ke audio/lines
 python sculpt.py               # bentuk tokoh ke build/www
 python timeline.py             # pilih take, susun waktu adegan
 node run.mjs still             # satu still per adegan
-node run.mjs render 0 900 build/p0.mp4   # frame 0 sampai 899, bisa dibagi ke beberapa proses
 python mix.py                  # musik, efek, campur ke -14 LUFS
+bash render.sh 4 60            # 4 proses, 60 fps, hasil di build/final.mp4
+bash cek.sh build/final.mp4 build/lembar.jpg
 ```
 `pilih.json` mengunci nomor take tertentu. Folder `DEPS` (default ada di `run.mjs`) berisi three, esbuild, dan font Baloo 2 + Patrick Hand.
+
+File suara acuan (`voice/*.wav`) dan take mentah tidak ikut di repo karena repo ini publik. `damar`, `rara`, `ibu` diambil dari suara episode 1, sisanya dibuat `python vo.py desain`.
