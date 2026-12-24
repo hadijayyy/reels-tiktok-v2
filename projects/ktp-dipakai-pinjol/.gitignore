@@ -1,0 +1,8 @@
+node_modules/
+audio/lines/
+audio/*.wav
+renders/
+frames/
+assets/hook.mp4
+out/
+.hyperframes/
