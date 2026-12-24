@@ -5,7 +5,7 @@
 {"id": "n2", "who": "damar", "say": "Udah empat puluh menit.", "caps": ["Udah", "*empat puluh menit."]},
 {"id": "n3", "who": "damar", "say": "Kayaknya gw baru ketemu jodoh.", "caps": ["Kayaknya", "*gw baru", "*ketemu jodoh."]},
 {"id": "n4", "who": "damar", "say": "Masalahnya, setengah delapan gw pindah ke Surabaya. Buat kerja.", "caps": ["Masalahnya,", "setengah delapan", "gw pindah ke Surabaya.", "Buat kerja."]},
-{"id": "k1", "who": "kinan", "say": "Mas sendirian?", "caps": ["Mas sendirian?"]},
+{"id": "k1", "who": "kinan", "say": "Mas, sendirian?", "caps": ["Mas sendirian?"]},
 {"id": "d1", "who": "damar", "say": "Dari dulu.", "caps": ["Dari dulu."]},
 {"id": "k2", "who": "kinan", "say": "Berangkatnya jam berapa?", "caps": ["Berangkatnya", "jam berapa?"]},
 {"id": "d2", "who": "damar", "say": "Setengah delapan.", "caps": ["Setengah delapan."]},
