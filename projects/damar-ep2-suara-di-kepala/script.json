@@ -1,0 +1,21 @@
+{"title":"Suara di Kepala","lines":[
+{"id":"gol","who":"damar","say":"Gol!","caps":["Gol."]},
+{"id":"n1","who":"damar","say":"Ada suara di kepala gw.","caps":["Ada suara","*di kepala gw."]},
+{"id":"s1","who":"suara","say":"Jangan ke mana-mana.","caps":["Jangan ke mana-mana."]},
+{"id":"r1","who":"rara","say":"Mar, kok lo berdiri satu kaki?","caps":["Mar, kok lo berdiri","satu kaki?"]},
+{"id":"d1","who":"damar","say":"Ssst. Gw nggak boleh gerak.","caps":["Ssst.","Gw nggak boleh gerak."]},
+{"id":"s2","who":"suara","say":"Kami segera kembali.","caps":["Kami segera kembali."]},
+{"id":"n2","who":"damar","say":"Kami. Berarti dia nggak sendirian.","caps":["Kami.","*Berarti dia","*nggak sendirian."]},
+{"id":"s3","who":"suara","say":"Besok hujan di sebagian besar wilayah.","caps":["Besok hujan","di sebagian besar wilayah."]},
+{"id":"d2","who":"damar","say":"Ra. Besok bawa payung.","caps":["Ra.","Besok bawa payung."]},
+{"id":"n3","who":"damar","say":"Dari SD gw dibilang suka bengong. Ternyata lagi nerima sinyal.","caps":["Dari SD gw dibilang","suka bengong.","*Ternyata lagi","*nerima sinyal."]},
+{"id":"s4","who":"sinetron","say":"Pulanglah, Nak. Sebelum semuanya terlambat.","caps":["Pulanglah, Nak.","Sebelum semuanya terlambat."]},
+{"id":"d3","who":"damar","say":"Bu, Ibu sehat?","caps":["Bu, Ibu sehat?"]},
+{"id":"i1","who":"ibu","say":"Sehat. Ini mau tidur.","caps":["Sehat.","Ini mau tidur."]},
+{"id":"m1","who":"ito","say":"Mar, tanyain. Skripsi gw lulus nggak?","caps":["Mar, tanyain.","Skripsi gw lulus nggak?"]},
+{"id":"s5","who":"suara","say":"Sayang sekali, jawaban Anda kurang tepat.","caps":["Sayang sekali,","jawaban Anda kurang tepat."]},
+{"id":"d4","who":"damar","say":"Sayang sekali, To.","caps":["Sayang sekali, To."]},
+{"id":"d5","who":"damar","say":"Dari semua orang di kos ini, yang dipilih gw.","caps":["Dari semua orang","di kos ini,","*yang dipilih gw."]},
+{"id":"d6","who":"damar","say":"Mulai malem ini, kalian ikutin suara gw.","caps":["Mulai malem ini,","*kalian ikutin suara gw."]},
+{"id":"p1","who":"rusli","say":"Damar, headset kamu nyambung ke TV Bapak. Udah tiga malem Bapak nonton bisu.","caps":["Damar, headset kamu","nyambung ke TV Bapak.","Udah tiga malem","Bapak nonton bisu."]}
+]}
