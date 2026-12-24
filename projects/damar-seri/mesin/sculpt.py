@@ -67,10 +67,10 @@ def headcol(h):
         x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];b=np.exp(-(((x-.265)/.085)**2+((y+.115)/.07)**2))*(z>.1);n=np.exp(-((x/.07)**2+((y+.09)/.06)**2))*(z>.44);e=np.exp(-(((x-.45)/.04)**2+((y+.02)/.1)**2));t=np.clip(.55*b+.35*n+.4*e,0,.7)[:,None]
         o=np.exp(-(((x-.195)/.13)**2+((y-.10)/.075)**2))*(z>.2);return (S*(1-t)+S*np.array([1.12,.50,.42])*t)*(1-.16*o[:,None])
     return f
-SK={"damar":"#c8834a","rara":"#eab98c","rusli":"#b87646","ito":"#cd9058","mamat":"#b97a48","endang":"#d9a070","kinan":"#e3ad7d","suryo":"#d59a68","melati":"#d19a6b","lala":"#c98d5c","gun":"#a96c3e","yanto":"#bf8450","bekal":"#c98f60","ibu":"#c8834a","f0":"#c98a55","f1":"#b4733f","f2":"#dba271"}
+SK={"damar":"#c8834a","rara":"#eab98c","rusli":"#b87646","ito":"#cd9058","mamat":"#b97a48","endang":"#d9a070","kinan":"#e3ad7d","suryo":"#d59a68","melati":"#d19a6b","lala":"#c98d5c","gun":"#a96c3e","yanto":"#bf8450","bekal":"#c98f60","tatik":"#cf9766","danu":"#c58a58","lurah":"#b97d4c","hendra":"#c9905f","buhendra":"#dba477","ibu":"#c8834a","f0":"#c98a55","f1":"#b4733f","f2":"#dba271"}
 LO,HI=(-.52,-.56,-.5),(.52,.54,.56)
 for k,c in SK.items():
-    if k!="ibu":mesh("head_"+k,(lambda p,a={"rusli":.435,"mamat":.43,"ito":.40,"rara":.41,"endang":.425,"kinan":.405,"suryo":.425,"melati":.43,"lala":.41,"gun":.445,"yanto":.42,"bekal":.43}.get(k,.415),o=k in("rusli","mamat","bekal","gun","suryo"),h=k in("rara","endang","bekal","kinan","melati","lala"):muka(p,a,1.15 if o else .92 if h else 1,o,h)),LO,HI,.0125,2200 if k[0]!="f" else 1700,.50,headcol(c))
+    if k!="ibu":mesh("head_"+k,(lambda p,a={"rusli":.435,"mamat":.43,"ito":.40,"rara":.41,"endang":.425,"kinan":.405,"suryo":.425,"melati":.43,"lala":.41,"gun":.445,"yanto":.42,"bekal":.43,"tatik":.44,"danu":.42,"lurah":.435,"hendra":.445,"buhendra":.435}.get(k,.415),o=k in("rusli","mamat","bekal","gun","suryo","tatik","lurah","hendra","buhendra"),h=k in("rara","endang","bekal","kinan","melati","lala","tatik","buhendra"):muka(p,a,1.15 if o else .92 if h else 1,o,h)),LO,HI,.0125,2200 if k[0]!="f" else 1700,.50,headcol(c))
 grid=[];xs=np.linspace(-.36,.36,49);ys=np.linspace(-.46,.46,61);Z=np.linspace(.56,0,560)
 g=np.meshgrid(xs,ys,Z,indexing="ij",sparse=True);D=np.broadcast_to(muka(g),(49,61,560))<0;surf=np.where(D.any(2),Z[D.argmax(2)],0)
 # ---------- rambut
@@ -116,6 +116,16 @@ def rkeriting(p):
 mesh("hair_keriting",rkeriting,(-.58,-.36,-.58),(.58,.66,.58),.017,1700,.75,dk("#2b211c"))
 mesh("brow",lambda p:chain(p,[((-.110,-.052,-.052),.015),((-.055,-.006,-.018),.025),((.01,.012,.0),.027),((.07,.000,-.004),.026),((.105,-.024,-.006),.020)],.02),(-.17,-.09,-.09),(.17,.07,.06),.008,320,.35)
 mesh("stache",lambda p:chain(mir(p),[((0,-.175,.425),.022),((.07,-.19,.42),.026),((.135,-.225,.385),.010)],.02),(-.18,-.27,.33),(.18,-.12,.48),.009,420,.4)
+def rrol(p):   # Bu Tatik: sanggul + satu rol di poni
+    d=su(sx(egg(p,.052,.44),hairline(p,.27,-.12,-.26,.0,9),.02),ell(p,(0,.22,-.44),(.20,.18,.15)),.03);d=su(d,cap(p,(-.17,.42,.27),(.17,.42,.27),.115),.03);return d+.008*np.sin(30*np.arctan2(p[0],p[2]))*(p[1]<.3)+.008*np.sin(60*p[0])*(p[1]>.36)*(p[2]>.15)
+mesh("hair_rol",rrol,(-.6,-.36,-.68),(.6,.68,.56),.0145,1500,.8,dk("#4a3d35"))
+def kucing(p):   # duduk gembul, hadap +z
+    x,y,z=p;X=mir(p);d=ell(p,(0,.30,-.04),(.30,.32,.31));d=su(d,ell(X,(.20,.16,.02),(.15,.16,.22)),.06);d=su(d,cap(X,(.09,.36,.17),(.09,.05,.25),.075,.07),.04)
+    d=su(d,ell(p,(0,.74,.12),(.255,.215,.21)),.06);d=su(d,ell(X,(.13,.69,.20),(.12,.10,.12)),.04);d=su(d,ell(p,(0,.69,.31),(.075,.055,.05)),.02);d=su(d,cap(X,(.15,.86,.09),(.20,1.03,.07),.085,.022),.03)
+    d=sx(d,-ell(X,(.105,.77,.325),(.055,.055,.035)),.02);return su(d,chain(p,[((.20,.10,-.26),.06),((.42,.09,-.10),.065),((.44,.09,.16),.06),((.30,.09,.32),.05)],.04),.04)
+def warnakucing(P):
+    x=np.abs(P[:,0]);y,z=P[:,1],P[:,2];C=np.where(((np.sin(P[:,1]*26+3*np.abs(P[:,0]))>.45)&(z<.16))[:,None],rgb("#77736e"),rgb("#9a958e"));w=((np.abs(P[:,0])<.10+.04*(y<.45))&(z>.15)&(y<.72))|((y<.10)&(z>.16));return np.where(w[:,None],rgb("#e9e2d6"),C)
+mesh("kucing",kucing,(-.55,-.03,-.5),(.6,1.1,.5),.0125,3800,.6,warnakucing)
 # ---------- badan (dunia: telapak y=0)
 def torso(ky,kw,kd,e=2.35):
     from scipy.interpolate import PchipInterpolator as Pc
@@ -146,6 +156,8 @@ def pola(c0,c1,c2,f=1):
         a=np.arctan2(P[:,0],P[:,2]);u=(a*2.6*f)%1-.5;v=(P[:,1]*3.4*f+.5*(np.floor(a*2.6*f)%2))%1-.5;q=np.sqrt(u*u+v*v);C=np.where((q<.17)[:,None],rgb(c1),rgb(c0));return np.where((np.abs(q-.34)<.05)[:,None],rgb(c2),C)
     return g
 mesh("body_batik",kaos,BL,BH,.013,8000,.45,pola("#6d3a22","#e0b36a","#c98a45"));mesh("body_daster",kaos,BL,BH,.013,8000,.45,pola("#3f7f73","#f0dfb8","#a9c9a0"))
+mesh("body_tatik",kaos,BL,BH,.013,8000,.45,pola("#5f8f52","#d9e6b8","#3f6e3c",1.15));mesh("body_batikhijau",kaos,BL,BH,.013,8000,.45,pola("#9db884","#f0ead0","#6f8f5a"));mesh("body_batikabu",kaos,BL,BH,.013,8000,.45,pola("#8a8782","#e2dccd","#5f5c58"));mesh("body_batikbata",kaos,BL,BH,.013,8000,.45,pola("#9c3b34","#efd2a8","#6b2620"))
+mesh("body_kotak",kaos,BL,BH,.013,8000,.45,lambda P:np.where((((np.arctan2(P[:,0],P[:,2])*3.2)%1<.16)|((P[:,1]*5)%1<.16))[:,None],rgb("#6f6d6a"),rgb("#b9b4ab")))
 mesh("body_daster2",kaos,BL,BH,.013,8000,.45,pola("#c9645a","#f6e6cc","#e8a48f"))
 def rokp(p):t=torso([.42,.8,1.15,1.35],[.47,.46,.45,.44],[.38,.37,.35,.34]);return np.maximum(t(p)+.016*np.sin(9*np.arctan2(p[0],p[2]))*np.clip((1.2-p[1])*2,0,1),np.abs(p[1]-.88)-.47)
 mesh("rok",rokp,(-.62,.3,-.55),(.62,1.5,.55),.018,1100,.6)

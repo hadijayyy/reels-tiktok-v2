@@ -13,8 +13,8 @@ for ep in eps:
     for k,(d,t) in J.get("voices",{}).items():
         if (M/f"voice/{k}.wav").exists(): continue
         torch.manual_seed(7); save(m.generate(text=f"({d}){t}",cfg_value=2.0,inference_timesteps=10),M/f"voice/{k}.wav"); (M/f"voice/{k}.txt").write_text(t)
-for T in map(int,sys.argv[1].split(",")):
-    for ep in eps:
+for ep in eps:
+    for T in map(int,sys.argv[1].split(",")):
         torch.manual_seed(300+T); L=M.parent/ep/"audio/lines"; L.mkdir(parents=True,exist_ok=True)
         for l in json.load(open(M.parent/ep/"script.json"))["lines"]:
             o=L/f"{l['id']}.t{T}.wav"
