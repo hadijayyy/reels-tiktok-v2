@@ -30,3 +30,4 @@
 .cap span{display:inline-block;position:relative;padding:0 12px;margin:0 -1px}.cap i{position:absolute;inset:3px 0 1px;border-radius:12px;opacity:0}.cap b{position:relative;font-weight:700}
 .cv b{color:var(--paper);text-shadow:0 3px 14px rgba(0,0,0,.75)}.cv i{background:var(--stabilo)}.ci b{color:var(--paper)}.ci i{background:var(--stabilo)}.cp b{color:var(--ink)}.cp i{background:var(--stabilo)}.cl b{color:var(--ink)}.cl i{background:var(--paper)}
 .disc{position:absolute;left:60px;right:60px;top:1610px;text-align:center;font:600 25px/1.35 'PC Num'}
+.pl{display:inline-block}.cv .pl{background:rgba(11,15,20,.84);border-radius:20px;padding:6px 14px}.cv b{text-shadow:none}

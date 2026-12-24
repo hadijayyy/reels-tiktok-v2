@@ -11,4 +11,4 @@ for l in json.load(open(H/"script.json"))["lines"]:
     if ids and l["id"] not in ids: continue
     w=m.generate(text=l["say"],prompt_wav_path=str(R),prompt_text=R.with_suffix(".txt").read_text().strip(),reference_wav_path=str(R),cfg_value=2.0,inference_timesteps=10)
     raw=H/f"audio/lines/raw_{l['id']}_{take}.wav"; sf.write(raw,w,m.tts_model.sample_rate)
-    subprocess.run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",f"atempo=0.92,{trim}","-ar","48000","-ac","1",str(H/f"audio/lines/{l['id']}.t{take}.wav")],check=True); raw.unlink(); print(l["id"],flush=True)
+    subprocess.run(["ffmpeg","-y","-v","error","-i",str(raw),"-af",f"atempo=0.88,{trim}","-ar","48000","-ac","1",str(H/f"audio/lines/{l['id']}.t{take}.wav")],check=True); raw.unlink(); print(l["id"],flush=True)
