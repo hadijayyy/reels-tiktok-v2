@@ -8,16 +8,15 @@ Tiap `epNN/` isinya `script.json` (dialog dan susunan adegan), `shots.js`, `mix.
 ```
 python3 mesin/baru.py ep11             # kerangka dari contoh/, lalu isi script.json
 bash mesin/buat.sh ep11 cek            # suara, waktu, musik, periksa gerak dari versi kecil
-bash mesin/buat.sh ep11 draft          # video 30 fps buat dilihat
-bash mesin/buat.sh ep11 final          # 1080p 60 fps
+bash mesin/buat.sh ep11                # video jadi, siap upload (mutu draft)
 ```
 `PY` = python yang punya voxcpm dan faster-whisper. Render diulang cuma buat adegan yang berubah (`mesin/render.mjs`).
 
 | mutu | 3D | fps | buat |
 |---|---|---|---|
 | cek | 270x480 | 60 | cari gerakan loncat |
-| draft | 720p, teks 1080p | 30 | dilihat dulu, layak upload |
-| final | 1080p | 60 | versi jadi |
+| draft | 720p, teks 1080p | 30 | **bawaan, versi upload** |
+| final | 1080p | 60 | cuma kalau diminta, sekitar 4x lebih lama |
 
 Mesin dengan kartu grafis: `GPU=1 bash mesin/buat.sh ...` (belum pernah dites).
 
