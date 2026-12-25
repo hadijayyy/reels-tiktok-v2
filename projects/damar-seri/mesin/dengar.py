@@ -1,6 +1,6 @@
 """Dengar ulang rekaman (ASR) dan nilai cocok tidaknya dengan naskah. Dipakai vo.py dan timeline.py."""
 import re,difflib,subprocess,numpy as np
-n=lambda w:re.sub(r"[^a-z0-9]","",w.lower()); SUB=[("53","limapuluhtiga"),("64","enampuluhempat"),("12","duabelas"),("11","sebelas"),("40","empatpuluh"),("2","dua"),("4","empat"),("5","lima"),("6","enam"),("7","tujuh"),("8","delapan"),("9","sembilan"),("itu","ito"),("tivi","tv"),("nelfon","nelpon"),("telpon","nelpon"),("besuk","besok"),("gua","gw"),("gue","gw"),("malam","malem"),("nggak","gak"),("enggak","gak"),("tidak","gak"),("1","satu"),("3","tiga"),("tau","to"),("katepe","ktp"),("dalam","dalem"),("sudah","udah"),("53","limapuluhtiga"),("64","enampuluhempat"),("gu ","gw")]
+n=lambda w:re.sub(r"[^a-z0-9]","",w.lower()); SUB=[("53","limapuluhtiga"),("64","enampuluhempat"),("12","duabelas"),("11","sebelas"),("40","empatpuluh"),("2","dua"),("4","empat"),("5","lima"),("6","enam"),("7","tujuh"),("8","delapan"),("9","sembilan"),("itu","ito"),("tivi","tv"),("nelfon","nelpon"),("telpon","nelpon"),("besuk","besok"),("gua","gw"),("gue","gw"),("malam","malem"),("nggak","gak"),("enggak","gak"),("tidak","gak"),("1","satu"),("3","tiga"),("tahu","tau"),("tau","to"),("katepe","ktp"),("dalam","dalem"),("sudah","udah"),("53","limapuluhtiga"),("64","enampuluhempat"),("gu ","gw")]
 def nn(s):
     s=n(s)
     for a,b in SUB: s=s.replace(a,b)
