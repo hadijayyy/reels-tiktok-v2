@@ -22,7 +22,7 @@
 {"id": "r3", "who": "rara", "say": "Mar, ini rapat kantor lo.", "caps": ["Mar, ini rapat", "kantor lo."]},
 {"id": "r4", "who": "rara", "say": "Lo minta gantiin sejam. Ini udah dua hari.", "caps": ["Lo minta gantiin", "sejam.", "Ini udah dua hari."]},
 {"id": "h2", "who": "hendra", "say": "Itu Damar? Katanya sakit.", "caps": ["Itu Damar?", "Katanya sakit."]}],
-"seq":["#hook", 0.3, "n1", 0.35, "#sendal", 0.15, "n2", 0.3, "n3", 0.35, "#celah", 0.2, "n4", 0.4, "#cu1", 0.25, "n5", 0.35, "#kuping", 0.4, "r1", 0.4, "#bisik", 0.25, "t1", 0.3, "d1", 0.45, "#karton", 0.25, "n6", 0.25, "n7", 0.45, "#janji", 0.2, "n8", 0.4, "#kuping2", 0.5, "h1", 0.3, "r2", 0.35, "#kaget", 0.3, "n9", 0.45, "#siap", 0.3, "d2", 0.3, "t2", 0.7, "#buka", 0.7, "d3", 0.6, "#rapat", 0.5, "r3", 0.35, "#layar", 0.2, "r4", 0.6, "#akhir", 0.35, "h2", 0.3, "#layu", 1.9],
+"seq":["#hook", 0.4, "n1", 0.45, "#sendal", 0.25, "n2", 0.4, "n3", 0.5, "#celah", 0.4, "n4", 0.6, "#cu1", 0.35, "n5", 0.5, "#kuping", 0.6, "r1", 0.7, "#bisik", 0.3, "t1", 0.5, "d1", 0.6, "#karton", 0.35, "n6", 0.4, "n7", 0.8, "#janji", 0.3, "n8", 0.5, "#kuping2", 0.7, "h1", 0.5, "r2", 0.45, "#kaget", 0.4, "n9", 0.6, "#siap", 0.3, "d2", 0.4, "t2", 0.9, "#buka", 0.75, "d3", 0.8, "#rapat", 0.9, "r3", 0.5, "#layar", 0.3, "r4", 0.9, "#akhir", 0.4, "h2", 0.4, "#layu", 2.4],
 "belah":[],
 "adegan":{
 "cu1":{"pola": "cu", "siapa": "damar", "latar": "lorong", "di": [-0.6, 0.1], "brow": 0.3, "lid": 0.12, "gaze": [0.5, 0], "L": "rest", "R": "rest", "lalu": [{"saat": "n5:1", "gaze": [0, 0], "wide": 0.6, "brow": 0.7, "jam": 1.3}]},

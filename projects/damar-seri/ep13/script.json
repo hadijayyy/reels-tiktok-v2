@@ -21,7 +21,7 @@
 {"id": "r1", "who": "rara", "say": "Kita diem, soalnya tiap disapa lo minjem duit.", "caps": ["Kita diem,", "soalnya tiap disapa", "lo minjem duit."]},
 {"id": "d5", "who": "damar", "say": "Terus bunganya?", "caps": ["Terus bunganya?"]},
 {"id": "t3", "who": "tatik", "say": "Itu plastik. Dari dulu di situ.", "caps": ["Itu plastik.", "Dari dulu di situ."]}],
-"seq":["#hook", 0.4, "n1", 0.45, "#sapa", 0.3, "d1", 0.8, "n2", 0.4, "#foto", 0.25, "n3", 0.45, "#kasur", 0.25, "n4", 0.4, "#ingat", 0.25, "n5", 0.5, "#baca", 0.4, "t1", 0.5, "#lama", 0.25, "n6", 0.5, "#karton", 0.25, "n7", 0.3, "#kena", 0.2, "n8", 0.5, "#tembok", 1.0, "n9", 0.5, "#pamit", 0.5, "d2", 0.4, "d3", 0.35, "#ito", 0.2, "i1", 0.4, "#denger", 0.25, "d4", 0.5, "#twist", 0.4, "t2", 0.5, "#jujur", 0.25, "r1", 0.7, "#akhir", 0.5, "d5", 0.4, "t3", 0.2, "#layu", 1.9],
+"seq":["#hook", 0.45, "n1", 0.55, "#sapa", 0.3, "d1", 0.9, "n2", 0.5, "#foto", 0.4, "n3", 0.7, "#kasur", 0.35, "n4", 0.5, "#ingat", 0.35, "n5", 0.6, "#baca", 0.5, "t1", 0.7, "#lama", 0.35, "n6", 0.6, "#karton", 0.35, "n7", 0.5, "#kena", 0.3, "n8", 0.6, "#tembok", 1.1, "n9", 0.6, "#pamit", 0.5, "d2", 0.45, "d3", 0.45, "#ito", 0.25, "i1", 0.5, "#denger", 0.35, "d4", 0.7, "#twist", 0.5, "t2", 0.8, "#jujur", 0.35, "r1", 0.9, "#akhir", 0.5, "d5", 0.5, "t3", 0.3, "#layu", 2.3],
 "belah":[],
 "adegan":{
 "ingat":{"pola": "cu", "siapa": "damar", "latar": "lorong", "di": [0.5, 0.2], "brow": 0.5, "ang": -0.5, "gaze": [0.4, 0.35], "L": {"dari": "chin", "w": [0.2, 2.4, 0.64]}, "R": "rest", "lalu": [{"saat": "n5:1", "gaze": [0, 0], "wide": 0.5}]},
