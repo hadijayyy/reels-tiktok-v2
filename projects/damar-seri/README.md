@@ -1,4 +1,4 @@
-# Damar Yakin Banget, ep. 3 sampai 13
+# Damar Yakin Banget, ep. 3 sampai 16
 
 `mesin/` dipakai bersama: `sculpt.py` (bentuk tokoh), `core.js` (tokoh, lampu), `engine.js` (kamera, warna, subtitle), `perabot.js` dan `alat.js` (properti), `vo.py`, `timeline.py`, `suara.py`, `render.mjs`, `cek.sh`, `lompat.py`.
 `mesin/latar.js`: lokasi kos yang siap pakai (lorong, kamar, ruang tamu, kardus kilas balik) plus properti (dus paket, headset, foto muka datar, es teh, benda dipegang dua tangan).
@@ -6,6 +6,8 @@
 Frame 9:16 sempit: di jarak kamera 7 dan lensa 33 cuma muat selebar 2,3 satuan. Dua orang butuh jarak sekitar 7,5, tiga orang sekitar 8,5.
 
 Properti yang berubah keadaan (cap, helm, lampu) harus dikembalikan di fungsi latarnya, karena adegan dirender acak dan sisa adegan lain bisa kebawa.
+
+Isi `"minimal":100` di `script.json` biar `buat.sh` berhenti kalau videonya kependekan.
 
 Tiap `epNN/` isinya `script.json` (dialog dan susunan adegan), `shots.js`, `mix.py`, `caption.md`.
 

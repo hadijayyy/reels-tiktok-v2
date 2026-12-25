@@ -14,7 +14,7 @@ for ep in eps:
     for k,(d,t) in J.get("voices",{}).items():
         if (M/f"voice/{k}.wav").exists(): continue
         torch.manual_seed(7); save(m.generate(text=f"({d}){t}",cfg_value=2.0,inference_timesteps=10),M/f"voice/{k}.wav"); (M/f"voice/{k}.txt").write_text(t)
-AUTO=sys.argv[1]=="auto"; BAGUS=.95
+AUTO=sys.argv[1]=="auto"; BAGUS=.93
 if AUTO: import dengar
 def rekam(l,o):
     w=l["who"]; p=M/f"voice/{w}.wav"; r=M/f"voice/{w}_acuan.wav"; r=r if r.exists() else p

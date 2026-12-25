@@ -9,7 +9,13 @@ $PY - $ep <<'P' || $PY mesin/vo.py auto $ep 2>&1 | grep -vE "it/s|%\|" | tail -4
 import json,sys,pathlib
 e=pathlib.Path(sys.argv[1]); J=json.load(open(e/"script.json")); sys.exit(any(not l.get("pakai") and not list((e/"audio/lines").glob(l["id"]+".t*.wav")) for l in J["lines"]))
 P
-$PY mesin/timeline.py $ep | tail -1 | cut -c1-60; $PY mesin/mix.py $ep | tail -1
+$PY mesin/timeline.py $ep | tail -1 | cut -c1-60;
+$PY - $ep <<'P' || [ "$PAKSA" = 1 ] || exit 1
+import json,sys
+m=json.load(open(sys.argv[1]+"/script.json")).get("minimal",0); d=json.load(open("build/"+sys.argv[1]+"/tl.json"))["dur"]
+if d<m: print(f"Durasi {d:.1f} detik, di bawah minimal {m}. Tambah mata rantai cerita, bukan jeda."); sys.exit(1)
+P
+$PY mesin/mix.py $ep | tail -1
 node mesin/render.mjs $ep cek
 if ! $PY mesin/lompat.py $ep; then [ "$PAKSA" = 1 ] || { echo "Benerin dulu, atau tulis adegannya di \"sengaja\" (script.json)."; exit 1; }; fi
 [ $m = cek ] && exit 0
