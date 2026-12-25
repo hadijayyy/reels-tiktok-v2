@@ -13,3 +13,15 @@ Inti: tiap jawaban harus langsung bikin pertanyaan baru.
 7. **Sisa satu pertanyaan kecil** nggak dijawab, buat bahan komentar.
 
 Cek sebelum rekam suara: tulis tabel `petunjuk | menjawab apa | membuka apa | penjelasan aslinya`. Kolom yang kosong berarti naskahnya belum jadi.
+
+## Durasi minimal 100 detik: dua babak
+
+Jangan memanjangkan cerita 50 detik dengan jeda. Ceritanya yang ditambah: minimal 10 mata rantai, sekitar 200 kata.
+
+1. **0-50 detik, babak satu:** petunjuk menumpuk ke satu dugaan yang salah.
+2. **Sekitar 50 detik, belokan tengah:** dugaan itu seolah terbukti, lalu taruhannya naik. Tokohnya harus bertindak, bukan cuma menebak.
+3. **50-90 detik, babak dua:** tindakan itu bikin masalah baru, dan petunjuk lama kelihatan makin parah.
+4. **Sekitar 90 detik, twist:** tetap satu kalimat yang menjelaskan semua petunjuk dari dua babak.
+5. **Sisanya:** akibat dari tindakan tadi, lalu satu pertanyaan kecil yang dibiarkan.
+
+Suara asli biasanya lebih cepat dari hitungan `kira.py`, jadi naskahnya ditargetkan 115-120 detik di hitungan itu.

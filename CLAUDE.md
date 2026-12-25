@@ -14,3 +14,4 @@
 - Video tanpa handle/watermark akun.
 - Jangan meniru identitas visual kreator referensi (lihat daftar di SKILL.md).
 - Semua naskah video baru pakai pola buka tutup pertanyaan: `projects/damar-seri/POLA-CERITA.md`.
+- Durasi video baru minimal 100 detik, pakai struktur dua babak di POLA-CERITA.md (bukan jeda yang dipanjangin).
