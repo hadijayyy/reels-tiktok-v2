@@ -1,7 +1,7 @@
 # Damar Yakin Banget, ep. 3 sampai 16
 
 `mesin/` dipakai bersama: `sculpt.py` (bentuk tokoh), `core.js` (tokoh, lampu), `engine.js` (kamera, warna, subtitle), `perabot.js` dan `alat.js` (properti), `vo.py`, `timeline.py`, `suara.py`, `render.mjs`, `cek.sh`, `lompat.py`.
-`mesin/latar.js`: lokasi kos yang siap pakai (lorong, kamar, ruang tamu, kardus kilas balik) plus properti (dus paket, headset, foto muka datar, es teh, benda dipegang dua tangan).
+`mesin/latar.js`: lokasi yang siap pakai (lorong, kamar, ruang tamu, dapur, atap kos, jalan, kampung, kardus kilas balik) plus properti (dus paket, headset, foto muka datar, es teh, benda dipegang dua tangan).
 
 Frame 9:16 sempit: di jarak kamera 7 dan lensa 33 cuma muat selebar 2,3 satuan. Dua orang butuh jarak sekitar 7,5, tiga orang sekitar 8,5.
 
