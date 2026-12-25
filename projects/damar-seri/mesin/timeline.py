@@ -2,22 +2,7 @@
 script.json: lines, seq (angka = jeda detik, "#nama" = potong ke adegan, sisanya id kalimat), pilih {id: take}, pitch {id: faktor}, belah [[adegan, id, caption ke-, adegan baru]]"""
 import json,re,glob,pathlib,difflib,subprocess,sys,numpy as np,soundfile as sf
 M=pathlib.Path(__file__).parent; EP=sys.argv[1]; H=M.parent/EP; BD=M.parent/"build"/EP; (BD/"seg").mkdir(parents=True,exist_ok=True); SR=48000; J=json.load(open(H/"script.json")); L={l["id"]:l for l in J["lines"]}; SEQ=J["seq"]
-n=lambda w:re.sub(r"[^a-z0-9]","",w.lower()); SUB=[("besuk","besok"),("gua","gw"),("gue","gw"),("malam","malem"),("nggak","gak"),("enggak","gak"),("tidak","gak"),("1","satu"),("3","tiga"),("tau","to"),("katepe","ktp"),("dalam","dalem"),("sudah","udah"),("53","limapuluhtiga"),("64","enampuluhempat"),("gu ","gw")]
-def nn(s):
-    s=n(s)
-    for a,b in SUB: s=s.replace(a,b)
-    return s
-C=BD/"asr.json"; cache=json.load(open(C)) if C.exists() else {}; model=None
-def asr(f):
-    global model
-    k=f"{f.name}:{f.stat().st_size}"
-    if k not in cache:
-        if model is None:
-            from faster_whisper import WhisperModel; model=WhisperModel("small",device="cpu",compute_type="int8")
-        x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",str(f),"-ar","16000","-ac","1","-f","f32le","-"],capture_output=True).stdout,np.float32).copy()
-        x=np.concatenate([np.zeros(4000,np.float32),x,np.zeros(8000,np.float32)]); segs,_=model.transcribe(x,language="id",word_timestamps=True,beam_size=5,initial_prompt="Damar, Mar, Ra, To, gw, lo, nggak, malem.")
-        cache[k]=[(w.word.strip(),max(0,w.start-.25),max(0,w.end-.25)) for s in segs for w in s.words]
-    return cache[k]
+import dengar; from dengar import n,nn,nilai; C=BD/"asr.json"; dengar.cache.update(json.load(open(C)) if C.exists() else {})
 def words(ref,hyp,dur):
     ct=[(c,a+(b-a)*i/len(q),a+(b-a)*(i+1)/len(q)) for w,a,b in hyp for q in [nn(w)] for i,c in enumerate(q)]; R="".join(nn(w) for w in ref); T=[None]*len(R)
     for g in difflib.SequenceMatcher(None,R,"".join(c[0] for c in ct),autojunk=False).get_matching_blocks():
@@ -30,12 +15,11 @@ for i,l in L.items():
     src=l.get("pakai",i); best=None
     for f in sorted((H/"audio/lines").glob(f"{src}.t*.wav")):
         if i in PIN and f.stem.split(".t")[1]!=str(PIN[i]): continue
-        x,_=sf.read(f); d=len(x)/SR; h=asr(f); r=difflib.SequenceMatcher(None,nn(l["say"]),"".join(nn(w[0]) for w in h),autojunk=False).ratio(); sp=len(n(l["say"]))/d
-        sc=r-.02*max(0,sp-17)-.02*max(0,8-sp)-(.004*int(f.stem[-1]))
+        x,_=sf.read(f); d=len(x)/SR; sc,r,sp,h=nilai(l["say"],f,d); sc-=.004*int(f.stem[-1])
         if best is None or sc>best[0]: best=(sc,r,f,x,h,d,sp)
     if best is None: print("belum ada take",i); sys.exit(1)
     pick[i]=best; print(f"{i:4} {best[1]:.2f} {best[5]:.2f}s {best[6]:.0f}h/s {best[2].name} | {' '.join(w[0] for w in best[4])}")
-json.dump(cache,open(C,"w"))
+json.dump(dengar.cache,open(C,"w"))
 GAIN={"suara":-19,"sinetron":-19,"ibu":-20}; lines={};shots=[];t=0.;seg=[]
 for q in SEQ:
     if isinstance(q,(int,float)): t+=q; continue
@@ -53,6 +37,6 @@ for q in SEQ:
 dur=np.ceil(t*30)/30; shots[-1]["b"]=round(dur,4)
 for nm,lid,ck,baru in J.get("belah",[]):
     i=next(k for k,h in enumerate(shots) if h["name"]==nm); c=round((lines[lid]["caps"][ck][0]-.06)*30)/30; shots.insert(i+1,{"name":baru,"a":round(c,4),"b":shots[i]["b"]}); shots[i]["b"]=round(c,4)
-json.dump({"dur":dur,"lines":lines,"shots":shots},open(BD/"tl.json","w"))
+json.dump({"dur":dur,"lines":lines,"shots":shots,"adegan":J.get("adegan",{})},open(BD/"tl.json","w"))
 for a,x,q in seg: sf.write(BD/f"seg/{q}.wav",x,SR)
 print("DUR",round(dur,2)," ".join(f"{h['name']}@{h['a']:.1f}" for h in shots))

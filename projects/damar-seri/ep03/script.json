@@ -1,4 +1,5 @@
 {"title":"Pintu Tiga",
+"sengaja":["dok"],
 "voices":{"endang": ["Wanita Indonesia 48 tahun, petugas kantor, suara datar, tegas, bosan, seperti membaca pengumuman", "Yang sudah dipanggil silakan masuk. Berkasnya disiapkan dari sekarang ya."], "mamat": ["Pria Indonesia 55 tahun, suara berat, pasrah, napas panjang, sopan", "Ya sudah, saya coba lagi saja. Namanya juga usaha, Mas."], "bekal": ["Wanita tua Indonesia 60 tahun, suara lembut, pelan, keibuan, hangat", "Sudah makan belum, Mas? Ini Ibu bawa banyak dari rumah."]},
 "lines":[
 {"id": "n1", "who": "damar", "say": "Udah sebelas orang masuk pintu itu.", "caps": ["Udah sebelas orang", "masuk pintu itu."]},

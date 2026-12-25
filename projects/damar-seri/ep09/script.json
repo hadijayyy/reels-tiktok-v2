@@ -1,4 +1,5 @@
 {"title":"Target Udah Ketemu",
+"sengaja":["pasrah", "karton"],
 "voices":{"danu": ["Pria Indonesia 33 tahun, panitia acara, suara sopan, buru-buru, sungkan", "Permisi, Bapak Ibu, mohon maaf, jalurnya lewat sebelah kanan ya."], "lurah": ["Pria tua Indonesia 58 tahun, suara lembut, pelan, lelah, ramah", "Terima kasih sudah datang semuanya. Bapak pulang duluan ya, sudah sore."]},
 "lines":[
 {"id": "n1", "who": "damar", "say": "Ada orang masang alat pelacak di sendal gw.", "caps": ["Ada orang", "*masang alat pelacak", "di sendal gw."]},

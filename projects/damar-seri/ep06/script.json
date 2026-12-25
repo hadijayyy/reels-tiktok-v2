@@ -1,4 +1,5 @@
 {"title":"Satu Kantor Ilang",
+"sengaja":["mik", "pantry"],
 "voices":{"gun": ["Pria Indonesia 50 tahun, satpam, suara tenang, pelan, berat", "Selamat siang, Mas. Silakan isi buku tamu dulu di sebelah sini."]},
 "lines":[
 {"id": "n1", "who": "damar", "say": "Gw cuma ke toilet dua puluh menit.", "caps": ["Gw cuma ke toilet", "dua puluh menit."]},

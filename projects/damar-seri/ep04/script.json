@@ -1,4 +1,5 @@
 {"title":"Kereta Setengah Delapan",
+"sengaja":["merah", "pindah"],
 "voices":{"kinan": ["Wanita muda Indonesia 25 tahun, suara sopan, lembut, agak capek", "Permisi ya, saya numpang duduk sebentar. Dari pagi belum sempat istirahat."], "stasiun": ["Wanita Indonesia, penyiar stasiun kereta, suara rapi, jernih, resmi", "Perhatian, para penumpang dimohon menunggu di belakang garis aman."]},
 "lines":[
 {"id": "n1", "who": "damar", "say": "Cewek itu ngeliatin gw.", "caps": ["Cewek itu", "ngeliatin gw."]},

@@ -1,0 +1,16 @@
+{"title":"Contoh",
+"voices":{},
+"lines":[
+{"id":"n1","who":"damar","say":"Pintu kos gw kebuka sendiri.","caps":["Pintu kos gw","*kebuka sendiri."]},
+{"id":"d1","who":"damar","say":"Ra, ini pertanda.","caps":["Ra,","ini pertanda."]},
+{"id":"r1","who":"rara","say":"Pertanda engselnya rusak, Mar.","caps":["Pertanda","engselnya rusak, Mar."]},
+{"id":"n2","who":"damar","say":"Gw harus lapor orang yang tepat.","caps":["Gw harus lapor","*orang yang tepat."]},
+{"id":"n3","who":"damar","say":"Dia pasti percaya.","caps":["Dia pasti percaya."]}],
+"seq":["#pintu",0.3,"n1",0.4,"#ngobrol",0.4,"d1",0.3,"r1",0.5,"#lapor",0.3,"n2",1.2,"#telpon",0.8,"n3",0.8,"#layu",1.5],
+"belah":[],
+"adegan":{
+"pintu":{"pola":"cu","siapa":"damar","wide":0.2,"brow":0.3,"gaze":[-0.4,0],"lalu":[{"saat":"n1:1","wide":0.8,"gaze":[0,0],"jam":1.25}]},
+"ngobrol":{"pola":"duo","siapa":["damar","rara"],"damar":{"L":"rest","R":"point","brow":0.5,"lalu":[{"saat":"d1:akhir","R":"rest","brow":0.2}]},"rara":{"lid":0.3,"R":"chin"}},
+"lapor":{"pola":"chat","nama":"Ibu","ikon":"mawar","ketik":true,"isi":[["gw","Bu, kos aku ada tandanya."],["dia","Tanda bayar?","n2:akhir"]]},
+"telpon":{"pola":"telepon","nama":"Ibu","ikon":"mawar","angkat":1.2},
+"layu":{"pola":"luas","siapa":"damar","brow":0.2,"lalu":[{"saat":0.5,"jam":0.15,"lid":0.3,"head":[0.1,0,0]}]}}}

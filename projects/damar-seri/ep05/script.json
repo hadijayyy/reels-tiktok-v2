@@ -1,4 +1,5 @@
 {"title":"Selasa Terus",
+"sengaja":["tak", "chat"],
 "voices":{"suryo": ["Pria Indonesia 50 tahun, bintang iklan, suara empuk, dalam, manis berlebihan, tersenyum", "Selamat pagi, keluarga Indonesia. Hari yang cerah dimulai dengan senyuman."], "bocah": ["Anak laki-laki Indonesia 7 tahun, suara kecil, polos", "Aku mau main sepeda dulu, nanti pulang kalau sudah sore."], "lala": ["Wanita Indonesia 34 tahun, sutradara, bicara cepat, datar, tegas", "Semua siap di posisi ya, kita ambil sekali lagi, jangan ada yang gerak dulu."]},
 "lines":[
 {"id": "n1", "who": "damar", "say": "Bocah itu udah jatuh empat kali.", "caps": ["Bocah itu", "udah jatuh", "empat kali."]},

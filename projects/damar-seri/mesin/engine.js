@@ -1,5 +1,5 @@
 // Kamera, kedalaman blur, AO, warna, subtitle, urutan frame.
-import { THREE, R, S, cam, W, H, loadToys, cl, pr, mix, back, mv, light } from './core.js';
+import { THREE, R, S, cam, W, H, QR, MUTU, loadToys, cl, pr, mix, back, mv, light } from './core.js';
 export let TL, LN; export const sets = {}; let cur, foc = 8, dof = 0, look = { exp: 1, warm: 1, sat: 1 };
 export const env = (id, t) => { const l = LN[id]; if (!l) return 0; const f = (t - l.s) * 60; return f < 0 || f >= l.env.length ? 0 : l.env[f | 0] };
 export const talk = (id, t) => { const e = env(id, t); return { open: cl(e * 1.05 - .08), mw: .072 + .012 * Math.sin(t * 17) } };
@@ -9,8 +9,8 @@ export const dolly = (a, b, k, t, fov, h) => aim(mv(a[0], b[0], k), mv(a[1], b[1
 export const use = (n, lamp, c, r) => { cur = sets[n]; cur.visible = true; light(lamp, c, r); look = { exp: 1, warm: 1, sat: 1, dim: 0 }; dof = 0; return cur };
 export const focus = (p, amt = 1) => { foc = cam.position.distanceTo(new THREE.Vector3(...p)); dof = amt }, grade = o => Object.assign(look, o);
 // ---------- pasca-render
-const HF = THREE.HalfFloatType, A = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: HF }); A.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);
-const mkRT = k => new THREE.WebGLRenderTarget(W / k, H / k, { type: HF, depthBuffer: false }), B1 = mkRT(2), B2 = mkRT(4), B3 = mkRT(4), O1 = mkRT(2), O2 = mkRT(2);
+const HF = THREE.HalfFloatType, A = new THREE.WebGLRenderTarget(W * QR, H * QR, { samples: MUTU == 'cek' ? 0 : 4, type: HF }); A.depthTexture = new THREE.DepthTexture(W * QR, H * QR, THREE.UnsignedIntType);
+const mkRT = k => new THREE.WebGLRenderTarget(W * QR / k | 0, H * QR / k | 0, { type: HF, depthBuffer: false }), B1 = mkRT(2), B2 = mkRT(4), B3 = mkRT(4), O1 = mkRT(2), O2 = mkRT(2);
 const vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', lin = 'uniform float n,f;float lz(float d){return n*f/(f-d*(f-n));}';
 const U = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { value: v }])), pass = (fs, u) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: 'varying vec2 v;' + fs, uniforms: U(u), depthTest: false, depthWrite: false, toneMapped: false });
 const san = 'vec3 san(vec3 c){return vec3(c.r>=0.&&c.r<60.?c.r:0.,c.g>=0.&&c.g<60.?c.g:0.,c.b>=0.&&c.b<60.?c.b:0.);}';
@@ -23,10 +23,10 @@ const qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0,
 const px = (x, y) => new THREE.Vector2(x, y);
 export const post = () => { R.setRenderTarget(A); R.clear(); R.render(S, cam); const d = A.depthTexture, a = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; if (dof > 0) { run(pD, { c: A.texture, d, foc, dof }, B1); run(pB, { c: B1.texture, px: px(1 / 540, 0) }, O2); run(pB, { c: O2.texture, px: px(0, 1 / 960) }, B1); run(pB, { c: B1.texture, px: px(2.2 / 270, 0) }, B2); run(pB, { c: B2.texture, px: px(0, 2.2 / 480) }, B3) } run(pO, { d }, O1); run(pF, { c: A.texture, d, b: B1.texture, g: B3.texture, ao: O1.texture, foc, dof, ex: look.exp * 1.12, wm: look.warm, st: look.sat * .95, dim: look.dim || 0 }, null); R.shadowMap.autoUpdate = a };
 // ---------- subtitle: Baloo 2, putih, garis tepi gelap, kuning buat kata penting
-const O = document.createElement('canvas'); O.width = W; O.height = H; const o = O.getContext('2d'); export const CY = 1440;
+const O = document.createElement('canvas'); const OK = MUTU == 'cek' ? QR : 1; O.width = W * OK; O.height = H * OK; const o = O.getContext('2d'); o.imageSmoothingQuality = 'high'; o.scale(OK, OK); export const CY = 1440;
 const caption = (t, y0) => { let c = null; for (const l of Object.values(LN)) l.caps.forEach(([a, x], i) => { const z = i + 1 < l.caps.length ? l.caps[i + 1][0] : l.e + .18; if (t >= a && t < z) c = [x, a] }); if (!c) return; const hi = c[0][0] == '*', q = hi ? c[0].slice(1) : c[0], k = back(pr(t, c[1], c[1] + .13)); o.font = '800 80px "Baloo 2"'; const L = []; let ln = ''; for (const w of q.split(' ')) { if (o.measureText(ln + ' ' + w).width > 820 && ln) { L.push(ln); ln = w } else ln = ln ? ln + ' ' + w : w } L.push(ln); o.save(); o.translate(W / 2 - 10, y0); const z = mix(.86, 1, k); o.scale(z, z); o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round'; L.forEach((l, i) => { const y = (i - (L.length - 1) / 2) * 90; o.strokeStyle = 'rgba(20,14,24,.45)'; o.lineWidth = 22; o.strokeText(l, 0, y + 6); o.strokeStyle = '#1b1420'; o.lineWidth = 18; o.strokeText(l, 0, y); o.fillStyle = hi ? '#ffd60a' : '#fff'; o.fillText(l, 0, y) }); o.restore() };
 export async function boot({ setup, actors, reset, shots, capY }) {
-  TL = await fetch('tl.json').then(r => r.json()); LN = TL.lines; await loadToys(); await Promise.all([document.fonts.load('800 80px "Baloo 2"'), document.fonts.load('60px "Patrick Hand"')]); setup();
+  TL = await fetch('tl.json').then(r => r.json()); LN = TL.lines; if (typeof shots == 'function') shots = shots(); await loadToys(); await Promise.all([document.fonts.load('800 80px "Baloo 2"'), document.fonts.load('60px "Patrick Hand"')]); setup();
   const miss = TL.shots.filter(h => !shots[h.name]).map(h => h.name); if (miss.length) console.error('shot belum ada: ' + miss);
-  window.frame = (t, q = .93, only) => { const A = actors(); A.forEach(v => v.visible = false); Object.values(sets).forEach(v => v.visible = false); const h = only ? { name: only, a: 0, b: 2 } : TL.shots.find(v => t >= v.a - 1e-4 && t < v.b - 1e-4) || TL.shots.at(-1); reset?.(t, h.name); shots[h.name](t, t - h.a, pr(t, h.a, h.b)); post(); o.drawImage(R.domElement, 0, 0); if (!only) caption(t, capY?.[h.name] ?? CY); return O.toDataURL('image/jpeg', q) };
-  window.TL = TL; window.SC = { S, cam, R }; window.ready = true }
+  window.frame = (t, q = .93, only) => { const A = actors(); A.forEach(v => v.visible = false); Object.values(sets).forEach(v => v.visible = false); const h = only ? { name: only, a: 0, b: 2 } : TL.shots.find(v => t >= v.a - 1e-4 && t < v.b - 1e-4) || TL.shots.at(-1); reset?.(t, h.name); shots[h.name](t, t - h.a, pr(t, h.a, h.b)); post(); o.drawImage(R.domElement, 0, 0, W, H); if (!only && MUTU != 'cek') caption(t, capY?.[h.name] ?? CY); return O.toDataURL('image/jpeg', q) };
+  window.TL = TL; window.SUMBER = Object.fromEntries(Object.entries(shots).map(([k, f]) => [k, (f.sumber ?? '') + f])); window.SC = { S, cam, R }; window.ready = true }

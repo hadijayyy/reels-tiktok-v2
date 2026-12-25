@@ -1,4 +1,5 @@
 {"title":"Pelakunya Ada di Ruangan Ini",
+"sengaja":["jaga"],
 "voices":{"tatik": ["Wanita Indonesia 56 tahun, ibu kos, suara datar, santai, tidak pernah kaget", "Yang mau bayar bulan ini langsung ke Ibu saja ya, jangan dititip."]},
 "lines":[
 {"id": "n1", "who": "damar", "say": "Malam keempat. Kering tempe gw ilang lagi.", "caps": ["Malam keempat.", "*Kering tempe gw", "*ilang lagi."]},

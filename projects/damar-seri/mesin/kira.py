@@ -11,6 +11,6 @@ for x in J["seq"]:
         for q in l["caps"]: c.append([u,q]); u+=d*len(q)/n
         ln[x]={"who":l["who"],"s":t,"e":t+d,"caps":c,"env":[.5]*int(d*60)}; t+=d
 sh[-1]["b"]=t
-for nm,i,k,b in J["belah"]:
+for nm,i,k,b in J.get("belah",[]):
     z=next(k2 for k2,h in enumerate(sh) if h["name"]==nm); c=ln[i]["caps"][k][0]; sh.insert(z+1,{"name":b,"a":c,"b":sh[z]["b"]}); sh[z]["b"]=c
-o=M/"build"/ep; o.mkdir(parents=True,exist_ok=True); json.dump({"dur":t,"lines":ln,"shots":sh},open(o/"tl.json","w")); print(round(t,1))
+o=M/"build"/ep; o.mkdir(parents=True,exist_ok=True); json.dump({"dur":t,"lines":ln,"shots":sh,"adegan":J.get("adegan",{})},open(o/"tl.json","w")); print(round(t,1))
