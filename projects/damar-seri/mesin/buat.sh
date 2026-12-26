@@ -16,7 +16,9 @@ m=json.load(open(sys.argv[1]+"/script.json")).get("minimal",0); d=json.load(open
 if d<m: print(f"Durasi {d:.1f} detik, di bawah minimal {m}. Tambah mata rantai cerita, bukan jeda."); sys.exit(1)
 P
 $PY mesin/mix.py $ep | tail -1
-node mesin/render.mjs $ep cek
-if ! $PY mesin/lompat.py $ep; then [ "$PAKSA" = 1 ] || { echo "Benerin dulu, atau tulis adegannya di \"sengaja\" (script.json)."; exit 1; }; fi
+# "langsung": true di script.json = gerak diperiksa dari draftnya sendiri (buat seri yang render-nya berat); adegan yang dibenerin doang yang diulang
+LGS=$($PY -c "import json;print(int(json.load(open('$ep/script.json')).get('langsung',False)))"); V=
+if [ $LGS = 1 ] && [ $m = draft ]; then node mesin/render.mjs $ep draft; V=$B/draft.mp4; else node mesin/render.mjs $ep cek; fi
+if ! $PY mesin/lompat.py $ep $V; then [ "$PAKSA" = 1 ] || { echo "Benerin dulu, atau tulis adegannya di \"sengaja\" (script.json)."; exit 1; }; fi
 [ $m = cek ] && exit 0
-node mesin/render.mjs $ep $m; bash mesin/cek.sh $B/$m.mp4 $B/lembar.jpg
+[ -n "$V" ] || node mesin/render.mjs $ep $m; bash mesin/cek.sh $B/$m.mp4 $B/lembar.jpg

@@ -39,3 +39,19 @@ Isi `"adegan"` di `script.json`; contoh lengkap di `contoh/`. Adegan khusus teta
 - `"sengaja": ["nama"]` buat adegan yang loncatannya memang disengaja.
 
 Suara, hasil render, dan video nggak ikut masuk repo.
+
+## Seri Anomali Kos (an01 sampai an05)
+
+Tokoh utamanya Elpi (tabung gas 3 kg campur ayam). Tetangga kosnya juga dua benda yang nggak nyambung: Kipasih (kipas angin + cewek judes), Bu Cobek (cobek + ibu kos), Poling (pocong + guling), Lelo (lele + ojol), Rice cooker + ayam, Nagodong (naga + odong-odong), UFO + gerobak bakso.
+
+| ep | cerita | yang dibalik di ujung |
+|---|---|---|
+| an01 | Guling yang anget | Elpi yang jadi gulingnya |
+| an02 | Ojol yang helmnya isi air | tujuannya warung pecel lele |
+| an03 | Odong-odong yang napas | dua ribu dapet tiga menit, Elpi masukin lima puluh ribu |
+| an04 | Bakso jam tiga pagi | yang dianter pembelinya, bukan baksonya |
+| an05 | Rice cooker yang merem | dia lagi ngeram |
+
+Bedanya sama seri Damar: bahan realistis (`mesin/bahan.js`: karat, cat ngelupas, tanah liat, kain), lampu film misteri (`mesin/core.js`: misteri, gelap, bulan, pagi), lokasi siap pakai (`mesin/lokasi.js`), penulis adegan pendek (`mesin/babak.js`), dan suara tegang (`mesin/tegang.py`). Video 24 fps, `"langsung": true` di `script.json` bikin gerak diperiksa langsung dari draft.
+
+Cara bikin sama: `bash mesin/buat.sh an01 draft`. Jangan jalanin dua proses suara barengan, modelnya makan sekitar 7 GB memori.
