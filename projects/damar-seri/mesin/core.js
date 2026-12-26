@@ -106,3 +106,4 @@ export function person(kind, o = {}) {
 }
 function shade(c, k) { return '#' + new THREE.Color(c).multiplyScalar(k).getHexString() }
 function zdepth(y) { const k = cl((y - 1.2) / 1.64, 0, .999) * 41, i = k | 0; return mix(J.zip[i], J.zip[i + 1], k - i) + .010 }
+export { mkTube, layTube, ik, limb, blink, shade, soft, HAIR };
