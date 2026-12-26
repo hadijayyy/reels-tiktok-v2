@@ -1,6 +1,6 @@
 {"title":"Odong-odong yang Napas",
 "minimal":100,
-"sengaja":[],
+"sengaja":["petir","telepon","mau","hitung","lewat","mantan"],
 "voices":{"elpi": ["Indonesian man in his thirties, deep low gravelly voice, serious thriller documentary narrator, tense and intimate, close to the microphone", "Malam itu gw tahu, ada yang nggak beres di kamar ini. Gw tutup pintunya pelan-pelan, terus gw dengerin."], "kipasih": ["Young Indonesian woman, dry deadpan sarcastic tone, cool and flat, clear low feminine voice", "Udah, tenang dulu. Lo tuh selalu panik duluan sebelum mikir."], "bucobek": ["Middle-aged Indonesian woman, raspy stern landlady, strong and suspicious, clear voice", "Kamu jangan macam-macam di kos saya. Tiap malam ada saja yang ribut."], "naga": ["Very deep booming old man voice, slow, weary, huge and polite", "Tenang saja, Mas. Saya sudah lama sekali menjalani pekerjaan ini."]},
 "lines":[
 {"id": "n1", "who": "elpi", "say": "Jangan naik odong-odong yang napas.", "caps": ["Jangan naik odong-odong", "*yang napas."]},
