@@ -28,4 +28,5 @@ f=X("subuh"); nada(f+.05,[60,64,67],.05,.3); buka(cap("n25",1)+.02,.12); seram(f
 i0=X("retak"); detak(i0,X("bayi")-.1,70,.34,1.4); [put(fx,klik(),i0+.12+i*.21+.05*(i%2),.16,.1*(i%3-1)) for i in range(9) if i0+.12+i*.21<X("bayi")-.1]; dengung(i0,X("bayi")-.05,36,.05)
 v=X("bayi"); put(fx,pop(420,.14),v+.12,.32); put(fx,klik(),v+.10,.20); [ting(v+.25+i*.09,.045,1900+i*260,.1) for i in range(4)]; seram(v,X("mirip"),(48,55,60,64),.034); dengung(X("mirip"),X("papa")-.05,33,.05); gebrak(s("c3")+.1,.18,60); nada(e("d3")+.02,[57,60,63],.05)
 a1=X("papa"); nada(e("a1")+.08,[60,64,67,72,76],.08,.16); seram(e("a1")+.1,X("layu")+.8,(48,55,60,64),.030); a=X("akhir"); malam(a,X("layu")+1.6); layu(X("layu")+.35,.06)
+v=cap("n38",1); [tali(v+i*.30,.07,.05) for i in range(int(max(1,(e("n39")-v)/.30)))]; gesek(v,X("mandi")-.05,74,78,.024); gebrak(v-.05,.26,48)
 selesai()

@@ -25,4 +25,5 @@ seram(X("jelas"),X("ting"),(45,52,57,60),.034); ufo(X("jelas"),X("pulang"),.018,
 u=X("pulang"); ufo(u,X("ting"),.040); angin(u,X("ting"),.030); [(tarik(u+.05+k*.65,.5,.04),put(fx,ruang(thud(80,.2),.5,.3),u+.75+k*.65,.18,.2)) for k in range(3)]
 y=X("ting"); malam(y,X("jatuh"),.007); tingting(e("n25")-.15,.12,5,-.3); dengung(y+.8,X("jatuh"),31,.06); o=X("jatuh"); hh=s("n26")+1.05; tarik(o,hh-o,.10); gebrak(hh,.62,40); put(fx,ns(1.1,300,5200)*np.exp(-tt(1.1)*4.5),hh,.26); [put(fx,ruang(tong(420+90*k,.08),.4,.3),hh+.12+k*.11,.10*.88**k,-.3+.08*k) for k in range(8)]
 a=X("akhir"); malam(a,X("layu")+1.6); [put(fx,ruang(tong(500+70*k,.07),.3,.2),a+.25+k*.23,.05,.2) for k in range(3)]; nada(e("c2")+.12,[57,60,64,67],.06); layu(X("layu")+.35,.06)
+put(fx,kain_ if "kain_" in globals() else klik(),X("stiker")+.1,.10); gebrak(s("n33")-.05,.26,52); nada(e("n33")+.05,[57,60,63],.05)
 selesai()

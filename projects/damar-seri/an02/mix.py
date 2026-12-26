@@ -19,4 +19,5 @@ w=X("twist"); goreng(w,X("ingat"),.010,.2); gebrak(s("k3")-.06,.30,50); goreng(c
 seram(X("ingat"),X("pesan2"),(45,52,57,60),.036); gebrak(cap("n21",0),.16,60); nada(s("n22"),[57,60,64,69],.07); goreng(X("pesan2"),X("pulang"),.026,.2); put(fx,klik(),e("d4")+.05,.10)
 jalan(X("pulang"),X("lima"),.024,60,66); seram(X("pulang"),X("besok"),(45,52,57,60),.034); [nada(X("lima")+.35+k*.16,[69+k*2],.045) for k in range(5)]; malam(X("besok"),X("layu")+1.6); nada(X("besok")+.1,[57,60,64],.05)
 z=X("akhir"); motor(z,z+1.0,.030,66,46); dengung(z,s("d5")-.2,33,.05); gelembung(z+.4,e("n26"),6,.040); nada(s("d5")-.1,[57,60,64,67],.06); layu(X("layu")+.35,.06)
+put(fx,klik(),X("profil")+.1,.14,.2); gebrak(cap("n31",1)-.05,.28,50); nada(e("n31")+.03,[57,60,63],.05)
 selesai()

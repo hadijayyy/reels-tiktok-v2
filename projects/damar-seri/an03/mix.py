@@ -28,4 +28,5 @@ o=X("mau"); detak(o,X("mendarat")-.2,58,.40,1.4); dengung(o,X("mendarat"),29,.09
 u=X("mendarat"); put(fx,thud(62,.5),u+.75,.40); roda(u+.8,u+1.5,.05); malam(u,X("twist"),.007); lagu(u+.2,s("n27")+.1,.022,110,1.0); nada(X("capek")+.1,[57,60,64],.05); napas(s("g5")-.5,.45,.05,.16); seram(X("tanya"),s("d6"),(45,51,57),.028); dengung(s("d6")-.1,X("twist")-.05,33,.06)
 w=X("twist"); gebrak(s("k4")-.06,.32,50); gebrak(cap("k4",1)-.03,.24,58); nada(e("k4")+.05,[57,60,63,68],.09,.22)
 i=X("hitung"); seram(i,X("cobek"),(45,52,57,60),.036); lagu(i,X("cobek"),.022,130); [put(fx,klik(),i+.15+z*.10,.07,.2) for z in range(15)]; z=X("cobek"); malam(z,X("layu")+1.6); gebrak(z+.02,.20,58); lagu(s("d7")-.05,X("layu")+1.3,.016,120,.2); layu(X("layu")+.35,.06)
+v=e("n37")-.25; [put(fx,ns(.09,500,4000)*np.hanning(len(tt(.09))),v+i*.075,.10,.2) for i in range(10)]; [put(fx,np.sin(2*np.pi*(430+60*np.sin(2*np.pi*14*tt(.28)))*tt(.28))*np.hanning(len(tt(.28))),X("burung")+z,.05,.1) for z in (.1,.5)]; lagu(X("tidur"),X("telepon"),.020,96,1.1)
 selesai()
