@@ -1,6 +1,6 @@
 {"title":"Rice Cooker yang Merem",
 "minimal":100,
-"sengaja":[],
+"sengaja":["hook","balik","bertiga","sentuh"],
 "voices":{"elpi": ["Indonesian man in his thirties, deep low gravelly voice, serious thriller documentary narrator, tense and intimate, close to the microphone", "Malam itu gw tahu, ada yang nggak beres di kamar ini. Gw tutup pintunya pelan-pelan, terus gw dengerin."], "kipasih": ["Young Indonesian woman, dry deadpan sarcastic tone, cool and flat, clear low feminine voice", "Udah, tenang dulu. Lo tuh selalu panik duluan sebelum mikir."], "bucobek": ["Middle-aged Indonesian woman, raspy stern landlady, strong and suspicious, clear voice", "Kamu jangan macam-macam di kos saya. Tiap malam ada saja yang ribut."]},
 "lines":[
 {"id": "n1", "who": "elpi", "say": "Jangan buka rice cooker yang lagi merem.", "caps": ["Jangan buka rice cooker", "*yang lagi merem."]},

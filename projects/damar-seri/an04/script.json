@@ -1,6 +1,6 @@
 {"title":"Bakso Jam Tiga Pagi",
 "minimal":100,
-"sengaja":[],
+"sengaja":["jebak","kabur","ting","jatuh","tiga","stiker"],
 "voices":{"elpi": ["Indonesian man in his thirties, deep low gravelly voice, serious thriller documentary narrator, tense and intimate, close to the microphone", "Malam itu gw tahu, ada yang nggak beres di kamar ini. Gw tutup pintunya pelan-pelan, terus gw dengerin."], "kipasih": ["Young Indonesian woman, dry deadpan sarcastic tone, cool and flat, clear low feminine voice", "Udah, tenang dulu. Lo tuh selalu panik duluan sebelum mikir."], "bucobek": ["Middle-aged Indonesian woman, raspy stern landlady, strong and suspicious, clear voice", "Kamu jangan macam-macam di kos saya. Tiap malam ada saja yang ribut."], "poling": ["Indonesian man, soft sleepy hollow voice, very slow, polite and lonely, almost whispering", "Permisi, Mas. Saya cuma numpang tidur sebentar. Saya nggak ganggu."], "lelo": ["Middle-aged Indonesian man, gentle trembling sad voice, holding back tears, humble", "Saya sudah narik dua belas tahun, Mas. Baru kali ini tangan saya gemetar."], "ufo": ["Calm monotone male customer service voice, precise, slightly robotic, polite", "Terima kasih sudah menunggu. Pesanan Anda sedang kami proses."]},
 "lines":[
 {"id": "n1", "who": "elpi", "say": "Jangan pesen bakso jam tiga pagi.", "caps": ["Jangan pesen bakso", "*jam tiga pagi."]},
