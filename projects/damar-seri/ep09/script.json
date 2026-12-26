@@ -1,0 +1,23 @@
+{"title":"Target Udah Ketemu",
+"sengaja":["pasrah", "karton"],
+"voices":{"danu": ["Pria Indonesia 33 tahun, panitia acara, suara sopan, buru-buru, sungkan", "Permisi, Bapak Ibu, mohon maaf, jalurnya lewat sebelah kanan ya."], "lurah": ["Pria tua Indonesia 58 tahun, suara lembut, pelan, lelah, ramah", "Terima kasih sudah datang semuanya. Bapak pulang duluan ya, sudah sore."]},
+"lines":[
+{"id": "n1", "who": "damar", "say": "Ada orang masang alat pelacak di sendal gw.", "caps": ["Ada orang", "*masang alat pelacak", "di sendal gw."]},
+{"id": "p1", "who": "danu", "say": "Ketemu, Pak. Yang kiri.", "caps": ["Ketemu, Pak.", "Yang kiri."]},
+{"id": "n2", "who": "damar", "say": "Gw diincar agen rahasia.", "caps": ["*Gw diincar", "*agen rahasia."]},
+{"id": "n3", "who": "damar", "say": "Dua orang. Batiknya sama. Seragam.", "caps": ["Dua orang.", "Batiknya sama.", "*Seragam."]},
+{"id": "p2", "who": "danu", "say": "Maaf, Mas. Kakinya boleh saya foto?", "caps": ["Maaf, Mas.", "Kakinya boleh", "saya foto?"]},
+{"id": "d1", "who": "damar", "say": "Saya nggak bisa nolak juga, kan.", "caps": ["Saya nggak bisa", "nolak juga, kan."]},
+{"id": "n4", "who": "damar", "say": "Kenapa gw? Gw nggak tau apa-apa.", "caps": ["Kenapa gw?", "Gw nggak tau apa-apa."]},
+{"id": "n5", "who": "damar", "say": "Kecuali... waktu SMA gw pernah buka folder guru. Isinya resep opor.", "caps": ["Kecuali...", "waktu SMA gw pernah", "*buka folder guru.", "Isinya resep opor."]},
+{"id": "n6", "who": "damar", "say": "Pasti itu kode.", "caps": ["Pasti itu kode."]},
+{"id": "r1", "who": "rara", "say": "Mar, sendal lo kok kinclong sebelah?", "caps": ["Mar, sendal lo", "kok kinclong sebelah?"]},
+{"id": "d2", "who": "damar", "say": "Jangan diliatin. Itu alatnya.", "caps": ["Jangan diliatin.", "*Itu alatnya."]},
+{"id": "p3", "who": "danu", "say": "Siap, Pak. Nggak bakal lepas.", "caps": ["Siap, Pak.", "Nggak bakal lepas."]},
+{"id": "p4", "who": "danu", "say": "Mas, Bapak nunggu di gerbang. Dari tadi nggak bisa pulang.", "caps": ["Mas, Bapak nunggu", "di gerbang.", "Dari tadi", "nggak bisa pulang."]},
+{"id": "d3", "who": "damar", "say": "Kalau gw nggak balik, sate gw buat siapa aja.", "caps": ["Kalau gw nggak balik,", "sate gw", "buat siapa aja."]},
+{"id": "d4", "who": "damar", "say": "Saya ikut. Tapi lepasin tamu yang lain.", "caps": ["Saya ikut.", "*Tapi lepasin", "*tamu yang lain."]},
+{"id": "l1", "who": "lurah", "say": "Nggak usah ikut, Mas, sendal kiri saya aja.", "caps": ["Nggak usah ikut, Mas,", "sendal kiri saya aja."]}
+],
+"seq":["#lacak", 0.2, "n1", 0.45, "#bisik", 0.35, "p1", 0.4, "#agen", 0.45, "n2", 0.55, "#geser", 3.3, "#muter", 0.2, "n3", 0.5, "#minta", 0.35, "p2", 0.45, "#pasrah", 0.65, "d1", 0.75, "#chat", 2.6, "#kenapa", 0.35, "n4", 0.45, "#karton", 0.2, "n5", 1.05, "#kode", 0.45, "n6", 0.4, "#kinclong", 0.4, "r1", 0.45, "#alatnya", 0.35, "d2", 0.45, "#suap", 2.2, "#siap", 0.25, "p3", 0.45, "#jemput", 0.4, "p4", 0.5, "#jalan", 3.0, "#pidato", 0.35, "d3", 0.7, "#borgol", 0.45, "d4", 0.65, "#akhir", 0.45, "l1", 0.12, "#layu", 2.6],
+"pilih":{},"pitch":{},"belah":[]}

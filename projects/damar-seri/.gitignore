@@ -1,0 +1,4 @@
+build/
+audio/
+*.wav
+node_modules/

@@ -1,0 +1,22 @@
+{"title":"Pintu Tiga",
+"sengaja":["dok"],
+"voices":{"endang": ["Wanita Indonesia 48 tahun, petugas kantor, suara datar, tegas, bosan, seperti membaca pengumuman", "Yang sudah dipanggil silakan masuk. Berkasnya disiapkan dari sekarang ya."], "mamat": ["Pria Indonesia 55 tahun, suara berat, pasrah, napas panjang, sopan", "Ya sudah, saya coba lagi saja. Namanya juga usaha, Mas."], "bekal": ["Wanita tua Indonesia 60 tahun, suara lembut, pelan, keibuan, hangat", "Sudah makan belum, Mas? Ini Ibu bawa banyak dari rumah."]},
+"lines":[
+{"id": "n1", "who": "damar", "say": "Udah sebelas orang masuk pintu itu.", "caps": ["Udah sebelas orang", "masuk pintu itu."]},
+{"id": "n2", "who": "damar", "say": "Nggak ada yang balik.", "caps": ["*Nggak ada yang balik."]},
+{"id": "e1", "who": "endang", "say": "Nomor, lima puluh tiga. Yang nggak lengkap, saya coret.", "caps": ["Nomor lima puluh tiga.", "Yang nggak lengkap,", "saya coret."]},
+{"id": "n3", "who": "damar", "say": "Gw lagi ikut permainan maut.", "caps": ["Gw lagi ikut", "*permainan maut."]},
+{"id": "n4", "who": "damar", "say": "Rara yang ngedaftarin gw. Bilangnya kelurahan.", "caps": ["Rara yang", "ngedaftarin gw.", "Bilangnya kelurahan."]},
+{"id": "m1", "who": "mamat", "say": "Doain ya, Mas. Ini ketiga kalinya saya ke sini.", "caps": ["Doain ya, Mas.", "Ini ketiga kalinya", "saya ke sini."]},
+{"id": "n5", "who": "damar", "say": "Dia udah dua kali selamat.", "caps": ["*Dia udah", "*dua kali selamat."]},
+{"id": "n6", "who": "damar", "say": "Tisunya merah semua.", "caps": ["Tisunya", "*merah semua."]},
+{"id": "n7", "who": "damar", "say": "Gw tiga tahun kalah lomba makan kerupuk. Yang ini nggak boleh.", "caps": ["Gw tiga tahun kalah", "lomba makan kerupuk.", "Yang ini nggak boleh."]},
+{"id": "e2", "who": "endang", "say": "Ka te pe-nya saya bawa dulu ya, Mas.", "caps": ["KTP-nya saya bawa", "dulu ya, Mas."]},
+{"id": "b1", "who": "bekal", "say": "Buat di dalem, Mas. Suka lama.", "caps": ["Buat di dalem, Mas.", "Suka lama."]},
+{"id": "e3", "who": "endang", "say": "Nomor enam puluh empat.", "caps": ["Nomor enam puluh empat."]},
+{"id": "d1", "who": "damar", "say": "Dengerin gw. Kita nggak harus masuk satu-satu.", "caps": ["Dengerin gw.", "Kita nggak harus", "masuk satu-satu."]},
+{"id": "d2", "who": "damar", "say": "Hari ini, kita semua pulang ke rumah.", "caps": ["Hari ini,", "*kita semua", "*pulang ke rumah."]},
+{"id": "e4", "who": "endang", "say": "Mas, kalau udah cap jempol keluarnya lewat pintu samping.", "caps": ["Mas, kalau udah", "cap jempol", "keluarnya lewat", "pintu samping."]}
+],
+"seq":["#pintu", 0.18, "n1", 0.12, "#dok", 1.12, "#sepi", 0.14, "n2", 0.42, "#endang", 0.16, "e1", 0.4, "#atas", 0.22, "n3", 0.6, "#chat", 0.12, "n4", 0.55, "#nomor", 1.25, "#mamat", 0.34, "m1", 0.35, "#hormat", 0.18, "n5", 0.55, "#masuk", 2.1, "#tiarap", 1.35, "#celah", 1.85, "#tisu", 0.22, "n6", 0.62, "#karton", 0.18, "n7", 0.5, "#chat2", 3.15, "#ktp", 0.16, "e2", 0.42, "#permen", 0.3, "b1", 0.5, "#kunyah", 1.75, "#toa", 0.26, "e3", 0.62, "#naik", 0.28, "d1", 0.35, "#nengok", 1.75, "#hadang", 0.26, "d2", 0.7, "#akhir", 0.62, "e4", 0.16, "#layu", 2.1],
+"pilih":{"e1":9},"pitch":{},"belah":[]}
